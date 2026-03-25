@@ -8,9 +8,8 @@ describe('RiverRaidControlsHint', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RiverRaidControlsHint]
-    })
-    .compileComponents();
+      imports: [RiverRaidControlsHint],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RiverRaidControlsHint);
     component = fixture.componentInstance;

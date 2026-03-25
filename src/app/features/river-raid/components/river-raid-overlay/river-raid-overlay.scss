@@ -65,7 +65,10 @@ $text-muted: var(--neutral-500);
         cursor: pointer;
         border-radius: 4px;
         font-family: inherit;
-        transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background-color 0.3s;
 
         &:hover {
           transform: scale(1.05);
@@ -87,7 +90,14 @@ $text-muted: var(--neutral-500);
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
 }

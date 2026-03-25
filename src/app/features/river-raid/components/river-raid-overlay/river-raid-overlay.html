@@ -4,15 +4,16 @@
       @if (engine.status() === 'IDLE') {
         <h1 class="title-neon">RIVER RAID</h1>
       } @else if (engine.status() === 'GAME_OVER') {
-        <h1 class="title-crash">CRASHED!</h1>
+        <h1 class="title-crash">DESTRUÍDO!</h1>
         <div class="final-score">
-          <small>FINAL SCORE</small>
+          <small>PONTUAÇÃO FINAL</small>
           <span>{{ engine.score() }}</span>
+          <small>RECORDE: {{ engine.highScore() }}</small>
         </div>
       }
 
-      <button class="btn-start" (click)="engine.startGame()">
-        {{ engine.status() === 'IDLE' ? 'START MISSION' : 'RETRY MISSION' }}
+      <button #btnAction type="button" class="btn-start" (click)="engine.startGame()">
+        {{ engine.status() === 'IDLE' ? 'INICIAR MISSÃO' : 'TENTAR DE NOVO' }}
       </button>
 
       <app-river-raid-controls-hint />

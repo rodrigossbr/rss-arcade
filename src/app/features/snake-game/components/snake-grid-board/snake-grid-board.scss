@@ -1,7 +1,6 @@
 $board-bg: var(--neutral-50);
 $cell-bg: var(--neutral-100);
 $border-color: var(--neutral-300);
-
 $snake-body: var(--primary-500);
 $snake-head: var(--primary-700);
 $food-color: var(--accent-500);
@@ -17,7 +16,9 @@ $food-color: var(--accent-500);
     background: $board-bg;
     border: 2px solid $border-color;
     border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), var(--glow-primary);
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.5),
+      var(--glow-primary);
     transition: all 0.3s ease;
 
     .board {
@@ -56,7 +57,8 @@ $food-color: var(--accent-500);
 }
 
 @keyframes pulse-food {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     filter: brightness(1);
   }
@@ -69,7 +71,7 @@ $food-color: var(--accent-500);
 
 :host-context(body.light-theme) {
   .board-wrapper {
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 
     .board {
       background: var(--neutral-300);

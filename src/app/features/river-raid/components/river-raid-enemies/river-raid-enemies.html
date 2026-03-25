@@ -1,10 +1,11 @@
 @for (entity of engine.enemies(); track entity.id) {
-  <div class="entity"
-       [ngClass]="entity.type"
-       [style.width.px]="entity.width"
-       [style.height.px]="entity.height"
-       [style.transform]="'translate(' + entity.x + 'px, ' + entity.y + 'px)'">
-
+  <div
+    class="entity"
+    [ngClass]="entity.type"
+    [style.width.px]="entity.width"
+    [style.height.px]="entity.height"
+    [style.transform]="'translate(' + entity.x + 'px, ' + entity.y + 'px)'"
+  >
     @if (entity.type === 'ENEMY_SHIP') {
       <span class="sprite ship">🚢</span>
     } @else if (entity.type === 'ENEMY_HELI') {

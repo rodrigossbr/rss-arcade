@@ -1,30 +1,30 @@
-import {Component, computed, inject} from '@angular/core';
-import {RiverRaidEngineService} from '@feature/river-raid/services/river-raid-engine.service';
-import {CommonModule} from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine.service';
 
 @Component({
   selector: 'app-river-raid-hud',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './river-raid-hud.html',
   styleUrl: './river-raid-hud.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RiverRaidHud {
-  engine = inject(RiverRaidEngineService);
+  protected readonly engine = inject(RiverRaidEngineService);
 
-  readonly formattedScore = computed(() => {
+  protected readonly formattedScore = computed(() => {
     return this.engine.score().toString().padStart(6, '0');
   });
 
-  // Calcula a cor da barra baseado na quantidade
-  readonly fuelColor = computed(() => {
-    const f = this.engine.fuel();
-    if (f > 50) return '#4ade80'; // Verde
-    if (f > 25) return '#facc15'; // Amarelo
-    return '#ef4444';             // Vermelho
+  protected readonly formattedHighScore = computed(() => {
+    return this.engine.highScore().toString().padStart(6, '0');
   });
 
-  // Define se deve piscar (Crítico < 20%)
-  isFuelCritical() {
-    return this.engine.fuel() < 20;
-  }
+  protected readonly fuelColor = computed(() => {
+    const f = this.engine.fuel();
+    if (f > 50) return '#4ade80';
+    if (f > 25) return '#facc15';
+    return '#ef4444';
+  });
+
+  protected readonly isFuelCritical = computed(() => this.engine.fuel() < 20);
 }

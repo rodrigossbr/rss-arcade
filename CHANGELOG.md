@@ -1,0 +1,61 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-17
+
+### Added
+- **GitHub Pages automatic deployment** workflow (`.github/workflows/deploy-pages.yml`) with `build:gh-pages` (`--base-href /rss-arcade/`), SPA fallback (`404.html`), and `.nojekyll`.
+- **CI workflow** (`.github/workflows/ci.yml`) running Prettier check (`npm run format:check`), ESLint, Stylelint, Vitest with V8 coverage (`npm run test:ci`), and production builds on pushes and pull requests to `main`.
+- **ESLint 10 (`angular-eslint` + `typescript-eslint`)**, **Stylelint 18 (`stylelint-config-standard-scss`)**, and **Vitest V8 coverage** (`@vitest/coverage-v8`) configuration.
+- **MIT `LICENSE`** file and standardized bilingual documentation (`README.md` and `README.pt-br.md`) with live demo and license badges.
+- **Global `AudioSettingsStore`** under `core/audio/` powered by `@rssbr/state-store@2.0.0` (`localStorage` + cross-tab sync), decoupling `@core/audio` from feature stores.
+- **Persistent River Raid High Score (`RiverRaidSettingsStore`)** using `@rssbr/state-store@2.0.0`, displayed in both the HUD and Game Over overlay, plus keyboard start/retry via `Enter` and automatic button focus.
+- **Win condition (`WON`)** in Snake when all cells on the board are filled, with dedicated victory overlay.
+- **Comprehensive unit tests** covering `SnakeGameEngineService`, `RiverRaidEngineService`, `RiverRaidSettingsStore`, `ThemeService`, `AudioService`, `AudioSettingsStore`, `SnakeGameSettingsStore`, and `TooltipDirective` DOM cleanup.
+
+### Changed
+- **Upgraded Angular to `22.3.4`**, Angular CLI/Build to `22.3.2`, TypeScript to `~6.0.0`, and `@rssbr/state-store` to `^2.0.0` (eliminating all 16 legacy npm audit vulnerabilities).
+- **Refactored `RiverRaidEngineService`**:
+  - Removed no-op `NgZone` wrappers (application runs fully **Zoneless** on Angular 22 with Signals).
+  - Added frame-rate-independent **delta time (`dt`)** normalized to 60 FPS so gameplay speed is consistent on 60Hz, 120Hz, and 144Hz monitors.
+  - Replaced `any` in collision detection with a strongly typed `BoundingBox` interface and removed `console.warn` and `F5` forced reload.
+- **Unified UI language to PT-BR** across Snake HUD, River Raid HUD/overlay/controls, and the theme selector (`Modo Arcade`, `Modo Escuro`, `Modo Claro`), and enabled distinct card color variants (`snake-card` / `river-raid-card`) on the home dashboard.
+- **Optimized Snake grid rendering (`SnakeGridBoard`)** from `O(900 × N)` to `O(1)` per cell using a `computed()` `Set` of occupied coordinates.
+- **Modernized Angular components & directives**:
+  - Enabled `ChangeDetectionStrategy.OnPush` across all components.
+  - Migrated `ThemeService` (`inject(DOCUMENT)` + `effect`), `ArcadeThemeSelector` (`@let` with `state$` + `AsyncPipe`), `ArcadeBackButton` (`output()`), `CardGame` (`input()`), `SnakeGameBoard` (`host` listeners), `RiverRaidHud` (removed `CommonModule`/`*ngIf`), and `TooltipDirective` (`input()`, `host`, `inject()`).
+- **Renamed typos across the codebase**: `Snack*` / `Skake*` → `Snake*` (`SnakeGameEngineService`, `SnakeGameSettingsStore`, `SnakeGameState`, `SnakeGameScreenOverlay`, `SnakeGridBoard`) and `RIVER_RIDE_ROUTES` → `RIVER_RAID_ROUTES`.
+- **Loaded `Fira Code`, `VT323`, and `Inter` fonts** via `<link>` in `index.html` (with `preconnect`), updated `<html lang="pt-BR">` and `<title>Rodrigo's Arcade</title>`, and removed CSS `@import url(...)` from `styles.scss`.
+- Cleaned up `package.json` keywords and regenerated `package-lock.json` pointing exclusively to the public npm registry (`https://registry.npmjs.org/`).
+
+### Fixed
+- **Fixed missing `--*-rgb` and `--primary-contrast` CSS custom properties** in `styles.scss` (`inject-palette` now emits RGB channels via `sass:color` for all palette tones, restoring all neon glows, shadows, translucent HUD/overlays, and button contrast colors across all 3 themes).
+- **Fixed HTML semantics and accessibility**:
+  - Replaced invalid nested `<button>` inside `<a>` in `CardGame` with `<span class="btn-play">`, applied `.locked` / `.card-content` classes properly, and disabled navigation/focus on locked cards.
+  - Converted `ArcadeThemeSelector` items to accessible `<button type="button">` with `aria-label`, `aria-pressed`, keyboard focus ring, and removed duplicate native `[title]` tooltips.
+  - Added `type="button"` and `aria-pressed` to Snake settings toggles and action buttons.
+- **Prevented infinite loop** in Snake `spawnFood()` when no free cells remain on the board.
+- **Fixed background interval leak** when navigating away from Snake by calling `stopGame()` in `SnakeGameBoard.ngOnDestroy()`.
+- **Fixed `Subscription` leak** in Snake engine by replacing manual RxJS subscriptions with reactive `computed()` signals over `SnakeGameSettingsStore`.
+- **Fixed DOM memory leak** in `TooltipDirective` by implementing `OnDestroy` to remove orphaned tooltips from `document.body` and preventing duplicate tooltips.
+- **Scoped River Raid keyboard listeners to `RiverRaidBoard`** (`host` bindings) so pressing `Enter` on Home or Snake never starts River Raid in the background.
+- **Fixed Signal mutation bugs** in `RiverRaidEngineService` (`shoot()` and `spawnEnemyAt()` previously mutated arrays in place) and ensured `setGameOver()` resets `gameLoopId` and `keysPressed`.
+- **Fixed `AudioService.play()`** defensive handling when `HTMLMediaElement.play()` returns `undefined` in test/legacy environments.
+
+### Removed
+- Removed unused `ObjectUtils` (`src/app/shared/utils/`) and unused imports (`NgClass`, `RiverRaidControlsHint`, `CommonModule`, `OnDestroy`).
+
+## [0.0.1] - 2026-01-01
+
+### Added
+- Initial release of **Rodrigo's Arcade** with **Snake Classic**, **River Raid (Atari Tribute)**, Arcade/Dark/Light theme switcher, audio engine, and retro dashboard.
+
+[Unreleased]: https://github.com/rodrigossbr/rss-arcade/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/rodrigossbr/rss-arcade/releases/tag/v1.0.0
+[0.0.1]: https://github.com/rodrigossbr/rss-arcade/releases/tag/v0.0.1

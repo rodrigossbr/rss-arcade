@@ -15,7 +15,9 @@ $color-grid: rgba(var(--primary-500-rgb, 255, 255, 255), 0.05);
 
 .arcade-wrapper {
   position: relative;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), var(--glow-primary);
+  box-shadow:
+    0 0 60px rgba(0, 0, 0, 0.8),
+    var(--glow-primary);
   border: 12px solid $color-cabinet;
   border-radius: 8px;
   background-color: $color-cabinet;
@@ -27,9 +29,12 @@ $color-grid: rgba(var(--primary-500-rgb, 255, 255, 255), 0.05);
   background-color: $color-river;
   overflow: hidden;
   border: 4px solid $color-border;
-  background-image: linear-gradient($color-grid 1px, transparent 1px),
-  linear-gradient(90deg, $color-grid 1px, transparent 1px);
-  background-size: 100% 40px, 40px 100%;
+  background-image:
+    linear-gradient($color-grid 1px, transparent 1px),
+    linear-gradient(90deg, $color-grid 1px, transparent 1px);
+  background-size:
+    100% 40px,
+    40px 100%;
 
   transition: background-color 0.5s ease;
 }
@@ -68,7 +73,8 @@ $color-grid: rgba(var(--primary-500-rgb, 255, 255, 255), 0.05);
 }
 
 @keyframes shake {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0);
   }
   25% {
@@ -84,17 +90,17 @@ $color-grid: rgba(var(--primary-500-rgb, 255, 255, 255), 0.05);
 
 :host-context(body.arcade-theme) .game-viewport {
   &::before {
-    content: " ";
+    content: ' ';
     display: block;
     position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
-    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    inset: 0;
+    background:
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
     z-index: 200;
-    background-size: 100% 4px, 3px 100%;
+    background-size:
+      100% 4px,
+      3px 100%;
     pointer-events: none;
   }
 }

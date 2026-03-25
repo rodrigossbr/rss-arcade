@@ -29,7 +29,9 @@ $text-muted: var(--neutral-500);
     &:hover:not(.locked) {
       transform: translateY(-8px);
       border-color: $primary;
-      box-shadow: 0 10px 30px rgba(var(--primary-500-rgb), 0.2), var(--glow-primary);
+      box-shadow:
+        0 10px 30px rgba(var(--primary-500-rgb), 0.2),
+        var(--glow-primary);
 
       .btn-play {
         background: $primary;
@@ -90,8 +92,11 @@ $text-muted: var(--neutral-500);
     }
 
     .btn-play {
+      display: block;
+      box-sizing: border-box;
       width: 100%;
       padding: 12px;
+      text-align: center;
       background: var(--neutral-300);
       color: var(--neutral-700);
       border: none;
@@ -120,8 +125,12 @@ $text-muted: var(--neutral-500);
         opacity: 0.5;
       }
 
-      h2 { color: var(--neutral-500); }
-      p { color: var(--neutral-300); }
+      h2 {
+        color: var(--neutral-500);
+      }
+      p {
+        color: var(--neutral-300);
+      }
 
       .btn-play {
         background: var(--neutral-100);

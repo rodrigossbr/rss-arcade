@@ -1,330 +1,325 @@
-import {inject, Injectable, NgZone, OnDestroy, signal} from '@angular/core';
-import {EntityType, GameEntity, Player, RiverSlice} from '../models/river-raid.model';
+import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
+import {
+  BoundingBox,
+  EntityType,
+  GameEntity,
+  Player,
+  RiverSlice,
+} from '../models/river-raid.model';
+import { RiverRaidSettingsStore } from '../stores/river-raid-settings.store';
+
+const TARGET_FRAME_MS = 1000 / 60;
+const MAX_DELTA_MULTIPLIER = 2.5;
+const SHOT_COOLDOWN_MS = 250;
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class RiverRaidEngineService implements OnDestroy {
-  private ngZone = inject(NgZone);
+  private readonly settingsStore = inject(RiverRaidSettingsStore);
 
-  readonly GAME_WIDTH = 600;
-  readonly GAME_HEIGHT = 800;
-  readonly SCROLL_SPEED = 5;
-  readonly SLICE_HEIGHT = 20;
-  readonly BULLET_SPEED = 12;
+  public readonly GAME_WIDTH = 600;
+  public readonly GAME_HEIGHT = 800;
+  public readonly SCROLL_SPEED = 5;
+  public readonly SLICE_HEIGHT = 20;
+  public readonly BULLET_SPEED = 12;
 
-  readonly status = signal<'IDLE' | 'PLAYING' | 'GAME_OVER'>('IDLE');
-  readonly score = signal(0);
-  readonly fuel = signal(100);
+  public readonly status = signal<'IDLE' | 'PLAYING' | 'GAME_OVER'>('IDLE');
+  public readonly score = signal(0);
+  public readonly highScore = computed(() => this.settingsStore.state().highScore);
+  public readonly fuel = signal(100);
 
-  readonly player = signal<Player>({
+  public readonly player = signal<Player>({
     x: 300 - 20,
     y: 650,
     width: 40,
     height: 30,
     speedX: 0,
-    maxSpeed: 4
+    maxSpeed: 4,
   });
 
-  readonly riverSlices = signal<RiverSlice[]>([]);
-  readonly enemies = signal<GameEntity[]>([]);
-  readonly bullets = signal<GameEntity[]>([]);
+  public readonly riverSlices = signal<RiverSlice[]>([]);
+  public readonly enemies = signal<GameEntity[]>([]);
+  public readonly bullets = signal<GameEntity[]>([]);
 
   private gameLoopId: number | null = null;
-  private keysPressed = new Set<string>();
+  private lastFrameTime: number | null = null;
+  private readonly keysPressed = new Set<string>();
 
   private nextSliceId = 0;
   private nextEntityId = 0;
   private lastShotTime = 0;
 
-  private riverCenter = 50; // Centro em % (0 a 100)
-  private riverWidth = 60;  // Largura em %
-  private riverTrend = 0;   // Tendência da curva
+  private riverCenter = 50;
+  private riverWidth = 60;
+  private riverTrend = 0;
 
-  constructor() {
-    this.setupInputs();
-  }
-
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     this.stopGame();
-    this.removeInputs();
   }
 
-  // =================================================================
-  // CONTROLE DE FLUXO (START / STOP)
-  // =================================================================
+  public startGame(): void {
+    if (this.status() === 'PLAYING') {
+      return;
+    }
 
-  public startGame() {
-    if (this.status() === 'PLAYING') return;
-
-    // 1. Resetar Variáveis
+    this.cancelLoop();
     this.score.set(0);
     this.fuel.set(100);
     this.riverSlices.set([]);
     this.enemies.set([]);
     this.bullets.set([]);
     this.keysPressed.clear();
-    this.status.set('PLAYING');
+    this.lastFrameTime = null;
+    this.lastShotTime = 0;
 
-    // 2. Resetar Player
-    this.player.set({...this.player(), x: this.GAME_WIDTH / 2 - 20, speedX: 0});
+    this.player.set({
+      ...this.player(),
+      x: this.GAME_WIDTH / 2 - 20,
+      speedX: 0,
+    });
 
-    // 3. Resetar Procedural
     this.nextSliceId = 0;
     this.nextEntityId = 0;
     this.riverCenter = 50;
     this.riverWidth = 70;
     this.riverTrend = 0;
 
-    // 4. Gerar Rio Inicial
     this.generateInitialMap();
+    this.status.set('PLAYING');
 
-    // 5. Iniciar Loop (Fora do Angular Zone para performance máxima)
-    this.ngZone.runOutsideAngular(() => {
-      this.gameLoop();
-    });
-  }
-
-  public stopGame() {
-    if (this.gameLoopId) {
-      cancelAnimationFrame(this.gameLoopId);
-      this.gameLoopId = null;
-    }
-    this.status.set('IDLE');
-  }
-
-  private setGameOver() {
-    this.status.set('GAME_OVER');
-    if (this.gameLoopId) cancelAnimationFrame(this.gameLoopId);
-  }
-
-  // =================================================================
-  // GAME LOOP (60 FPS)
-  // =================================================================
-
-  private gameLoop = () => {
-    if (this.status() !== 'PLAYING') return;
-
-    // 1. Movimento e Ações
-    this.updatePlayer();
-
-    // --- NOVO: Auto-Fire ---
-    // Se o ESPAÇO estiver pressionado, tenta atirar
-    if (this.keysPressed.has('Space')) {
-      this.shoot();
-    }
-
-    this.updateMap();
-    this.updateEnemies();
-    this.updateBullets();
-
-    // 2. Física
-    this.checkCollisions();
-
-    // 3. Regras
-    this.updateFuel();
-
-    // Próximo Frame
     this.gameLoopId = requestAnimationFrame(this.gameLoop);
   }
 
-  // =================================================================
-  // LÓGICA DE MOVIMENTO E FÍSICA
-  // =================================================================
+  public stopGame(): void {
+    this.cancelLoop();
+    this.keysPressed.clear();
+    this.status.set('IDLE');
+  }
 
-  private updatePlayer() {
+  private cancelLoop(): void {
+    if (this.gameLoopId !== null) {
+      cancelAnimationFrame(this.gameLoopId);
+      this.gameLoopId = null;
+    }
+    this.lastFrameTime = null;
+  }
+
+  private setGameOver(): void {
+    this.cancelLoop();
+    this.keysPressed.clear();
+    this.status.set('GAME_OVER');
+
+    const currentScore = this.score();
+    if (currentScore > this.settingsStore.getState().highScore) {
+      this.settingsStore.updatePartialState({ highScore: currentScore });
+    }
+  }
+
+  private readonly gameLoop = (timestamp: number): void => {
+    if (this.status() !== 'PLAYING') {
+      return;
+    }
+
+    const dt = this.computeDeltaMultiplier(timestamp);
+    this.stepFrame(dt, timestamp);
+
+    if (this.status() === 'PLAYING') {
+      this.gameLoopId = requestAnimationFrame(this.gameLoop);
+    }
+  };
+
+  private computeDeltaMultiplier(timestamp: number): number {
+    if (this.lastFrameTime === null) {
+      this.lastFrameTime = timestamp;
+      return 1;
+    }
+    const elapsedMs = Math.max(0, timestamp - this.lastFrameTime);
+    this.lastFrameTime = timestamp;
+    return Math.min(elapsedMs / TARGET_FRAME_MS, MAX_DELTA_MULTIPLIER);
+  }
+
+  private stepFrame(dt: number, now: number): void {
+    const nextPlayer = this.computeNextPlayer(dt);
+    let nextScore = this.score();
+    let nextFuel = this.fuel();
+    let crashed = false;
+
+    const spawnedEnemies: GameEntity[] = [];
+    const { slices: nextSlices, distancePoints } = this.computeNextMap(dt, spawnedEnemies);
+    nextScore += distancePoints;
+
+    const nextEnemies = this.computeNextEnemies(dt, spawnedEnemies);
+    const nextBullets = this.computeNextBullets(dt, nextPlayer, now);
+
+    if (this.hasWallCollision(nextPlayer, nextSlices)) {
+      crashed = true;
+    }
+
+    if (!crashed) {
+      for (const bullet of nextBullets) {
+        if (!bullet.active) continue;
+        for (const enemy of nextEnemies) {
+          if (!enemy.active) continue;
+          if (this.isColliding(bullet, enemy, 2)) {
+            bullet.active = false;
+            enemy.active = false;
+            nextScore += enemy.type === 'FUEL' ? 50 : 150;
+          }
+        }
+      }
+
+      for (const enemy of nextEnemies) {
+        if (!enemy.active) continue;
+        if (this.isColliding(nextPlayer, enemy, 10)) {
+          if (enemy.type === 'FUEL') {
+            enemy.active = false;
+            nextFuel = 100;
+          } else {
+            crashed = true;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!crashed) {
+      if (nextFuel <= 0) {
+        crashed = true;
+      } else {
+        nextFuel = Math.max(0, nextFuel - 0.08 * dt);
+      }
+    }
+
+    const activeEnemies = nextEnemies.filter((enemy) => enemy.active);
+    const activeBullets = nextBullets.filter((bullet) => bullet.active);
+
+    if (nextPlayer !== this.player()) {
+      this.player.set(nextPlayer);
+    }
+    if (nextScore !== this.score()) {
+      this.score.set(nextScore);
+    }
+    this.fuel.set(nextFuel);
+    this.riverSlices.set(nextSlices);
+    this.enemies.set(activeEnemies);
+    this.bullets.set(activeBullets);
+
+    if (crashed) {
+      this.setGameOver();
+    }
+  }
+
+  private computeNextPlayer(dt: number): Player {
     const p = this.player();
     let currentSpeed = 0;
 
-    // Input
     if (this.keysPressed.has('ArrowLeft')) currentSpeed = -p.maxSpeed;
     if (this.keysPressed.has('ArrowRight')) currentSpeed = p.maxSpeed;
 
-    let newX = p.x + currentSpeed;
-
-    // Limites Laterais da Tela
+    let newX = p.x + currentSpeed * dt;
     if (newX < 0) newX = 0;
     if (newX > this.GAME_WIDTH - p.width) newX = this.GAME_WIDTH - p.width;
 
-    // Atualiza apenas se moveu
-    if (newX !== p.x) {
-      this.ngZone.run(() => this.player.update(curr => ({...curr, x: newX})));
-    }
+    return newX !== p.x ? { ...p, x: newX } : p;
   }
 
-  private updateMap() {
-    // --- ATUALIZA O RIO ---
-    let slices = [...this.riverSlices()];
+  private computeNextMap(
+    dt: number,
+    spawnedEnemies: GameEntity[],
+  ): { slices: RiverSlice[]; distancePoints: number } {
+    const scrollDelta = this.SCROLL_SPEED * dt;
+    const slices = this.riverSlices()
+      .map((slice) => ({ ...slice, y: slice.y + scrollDelta }))
+      .filter((slice) => slice.y < this.GAME_HEIGHT);
 
-    // Move tudo para baixo
-    slices.forEach(slice => slice.y += this.SCROLL_SPEED);
+    let distancePoints = 0;
+    let highestSliceY = slices.length > 0 ? slices[slices.length - 1].y : this.GAME_HEIGHT;
 
-    // Remove quem saiu da tela (embaixo)
-    slices = slices.filter(slice => slice.y < this.GAME_HEIGHT);
-
-    // Cria novos pedaços no topo se necessário
-    const highestSliceY = slices.length > 0 ? slices[slices.length - 1].y : this.GAME_HEIGHT;
-
-    if (highestSliceY > -this.SLICE_HEIGHT) {
-      // Cria logo acima do último
-      const newSlice = this.createProceduralSlice(-this.SLICE_HEIGHT);
+    while (highestSliceY > -this.SLICE_HEIGHT) {
+      const nextY = highestSliceY - this.SLICE_HEIGHT;
+      const newSlice = this.createProceduralSlice(nextY, spawnedEnemies);
       slices.push(newSlice);
-
-      // Pontos por distância percorrida (suave)
-      this.ngZone.run(() => this.score.update(s => s + 1));
+      highestSliceY = nextY;
+      distancePoints += 1;
     }
 
-    this.ngZone.run(() => this.riverSlices.set(slices));
+    return { slices, distancePoints };
   }
 
-  private updateEnemies() {
-    let enemies = [...this.enemies()];
-
-    enemies.forEach(e => {
-      // Todos descem com o rio
-      e.y += this.SCROLL_SPEED;
-
-      // Lógica Específica: Helicóptero
-      if (e.type === 'ENEMY_HELI') {
-        e.x += e.speedX;
-        // Bate e Volta simples nas laterais (apenas para não sair da tela)
-        if (e.x < 50 || e.x > this.GAME_WIDTH - 80) {
-          e.speedX *= -1;
+  private computeNextEnemies(dt: number, spawnedEnemies: GameEntity[]): GameEntity[] {
+    const scrollDelta = this.SCROLL_SPEED * dt;
+    const moved = this.enemies()
+      .map((enemy) => {
+        let nextX = enemy.x;
+        let nextSpeedX = enemy.speedX;
+        if (enemy.type === 'ENEMY_HELI') {
+          nextX += enemy.speedX * dt;
+          if (nextX < 50 || nextX > this.GAME_WIDTH - 80) {
+            nextSpeedX = -enemy.speedX;
+          }
         }
-      }
-    });
+        return {
+          ...enemy,
+          x: nextX,
+          y: enemy.y + scrollDelta,
+          speedX: nextSpeedX,
+        };
+      })
+      .filter((enemy) => enemy.y < this.GAME_HEIGHT && enemy.active);
 
-    // Remove quem saiu da tela ou morreu
-    enemies = enemies.filter(e => e.y < this.GAME_HEIGHT && e.active);
-
-    this.ngZone.run(() => this.enemies.set(enemies));
+    return spawnedEnemies.length > 0 ? [...moved, ...spawnedEnemies] : moved;
   }
 
-  private updateBullets() {
-    let bullets = [...this.bullets()];
+  private computeNextBullets(dt: number, player: Player, now: number): GameEntity[] {
+    const bulletDelta = this.BULLET_SPEED * dt;
+    const moved = this.bullets()
+      .map((bullet) => ({ ...bullet, y: bullet.y - bulletDelta }))
+      .filter((bullet) => bullet.y > -20 && bullet.active);
 
-    // Sobem rápido
-    bullets.forEach(b => b.y -= this.BULLET_SPEED);
-
-    // Remove se saiu da tela ou colidiu
-    bullets = bullets.filter(b => b.y > -20 && b.active);
-
-    this.ngZone.run(() => this.bullets.set(bullets));
-  }
-
-  private updateFuel() {
-    const current = this.fuel();
-    if (current <= 0) {
-      this.handleCrash('Sem Combustível');
-    } else {
-      // Gasta ~0.1% de combustível por frame (ajuste conforme dificuldade)
-      this.ngZone.run(() => this.fuel.set(Math.max(0, current - 0.08)));
+    if (this.keysPressed.has('Space') && now - this.lastShotTime >= SHOT_COOLDOWN_MS) {
+      this.lastShotTime = now;
+      moved.push({
+        id: this.nextEntityId++,
+        type: 'BULLET',
+        x: player.x + player.width / 2 - 3,
+        y: player.y,
+        width: 6,
+        height: 12,
+        speedX: 0,
+        active: true,
+      });
     }
+
+    return moved;
   }
 
-  // =================================================================
-  // SISTEMA DE TIRO
-  // =================================================================
-  private shoot() {
-    if (this.status() !== 'PLAYING') return;
+  private hasWallCollision(player: Player, slices: RiverSlice[]): boolean {
+    const horizontalPadding = 12;
+    const verticalPadding = 8;
 
-    const now = Date.now();
-    // Delay de 250ms entre tiros (Cadência de tiro)
-    if (now - this.lastShotTime < 250) return;
-
-    this.lastShotTime = now;
-    const p = this.player();
-
-    const bullet: GameEntity = {
-      id: this.nextEntityId++,
-      type: 'BULLET',
-      x: p.x + p.width / 2 - 3, // Centralizado no bico do avião
-      y: p.y,
-      width: 6,
-      height: 12,
-      speedX: 0,
-      active: true
-    };
-
-    // Adiciona direto ao array atual
-    const currentBullets = this.bullets();
-    currentBullets.push(bullet);
-    this.bullets.set(currentBullets);
-  }
-
-  // =================================================================
-  // COLISÕES (A PARTE CRÍTICA)
-  // =================================================================
-
-  private checkCollisions() {
-    const p = this.player();
-    const slices = this.riverSlices();
-    const enemies = this.enemies();
-    const bullets = this.bullets();
-
-    // --- CONFIGURAÇÃO DE TOLERÂNCIA (O Segredo) ---
-    // Quanto maior esse número, mais você pode "entrar" na parede sem morrer.
-    // Como a div tem 40px e o avião visualmente uns 20px, vamos tirar 10px de cada lado.
-    const HORIZONTAL_PADDING = 12;
-    const VERTICAL_PADDING = 8;
-
-    // 1. JOGADOR vs RIO (Paredes)
-    // Filtra todas as fatias que o jogador toca verticalmente
-    const collidingSlices = slices.filter(s =>
-      p.y + p.height - VERTICAL_PADDING > s.y &&
-      p.y + VERTICAL_PADDING < s.y + s.height
+    const collidingSlices = slices.filter(
+      (s) =>
+        player.y + player.height - verticalPadding > s.y &&
+        player.y + verticalPadding < s.y + s.height,
     );
 
     for (const slice of collidingSlices) {
       const leftWallX = (this.GAME_WIDTH * slice.leftBank) / 100;
-      const rightWallX = this.GAME_WIDTH - ((this.GAME_WIDTH * slice.rightBank) / 100);
+      const rightWallX = this.GAME_WIDTH - (this.GAME_WIDTH * slice.rightBank) / 100;
 
-      // Verificação:
-      // A ESQUERDA do jogador (+ tolerância) está dentro da parede esquerda?
-      const hitLeft = (p.x + HORIZONTAL_PADDING) < leftWallX;
-
-      // A DIREITA do jogador (- tolerância) está dentro da parede direita?
-      const hitRight = (p.x + p.width - HORIZONTAL_PADDING) > rightWallX;
+      const hitLeft = player.x + horizontalPadding < leftWallX;
+      const hitRight = player.x + player.width - horizontalPadding > rightWallX;
 
       if (hitLeft || hitRight) {
-        this.handleCrash('Bateu na Margem');
-        return;
+        return true;
       }
     }
 
-    // 2. BALA vs INIMIGO (Mantemos preciso)
-    bullets.forEach(b => {
-      if (!b.active) return;
-      enemies.forEach(e => {
-        if (!e.active) return;
-
-        // Tiros têm pouca tolerância (precisão)
-        if (this.isColliding(b, e, 2)) {
-          b.active = false;
-          e.active = false;
-          this.ngZone.run(() => {
-            if (e.type === 'FUEL') this.score.update(s => s + 50);
-            else this.score.update(s => s + 150);
-          });
-        }
-      });
-    });
-
-    // 3. JOGADOR vs INIMIGO (Muito tolerante)
-    enemies.forEach(e => {
-      // Usamos a mesma tolerância alta das paredes para os inimigos
-      if (e.active && this.isColliding(p, e, 10)) {
-        if (e.type === 'FUEL') {
-          e.active = false;
-          this.ngZone.run(() => this.fuel.set(100));
-        } else {
-          this.handleCrash('Colisão com ' + e.type);
-        }
-      }
-    });
+    return false;
   }
 
-  private isColliding(a: any, b: any, padding: number): boolean {
+  private isColliding(a: BoundingBox, b: BoundingBox, padding: number): boolean {
     return (
       a.x + padding < b.x + b.width - padding &&
       a.x + a.width - padding > b.x + padding &&
@@ -333,64 +328,45 @@ export class RiverRaidEngineService implements OnDestroy {
     );
   }
 
-  private handleCrash(reason: string) {
-    console.warn('GAME OVER:', reason);
-    this.ngZone.run(() => this.setGameOver());
-    // Aqui você chamaria this.audio.play('explode')
-  }
-
-  // =================================================================
-  // GERAÇÃO PROCEDURAL (O CÉREBRO DO RIO)
-  // =================================================================
-
-  private generateInitialMap() {
+  private generateInitialMap(): void {
     const slices: RiverSlice[] = [];
-    // Gera telas suficientes para preencher a altura
+    const initialEnemies: GameEntity[] = [];
     const totalSlices = Math.ceil(this.GAME_HEIGHT / this.SLICE_HEIGHT) + 5;
 
-    // Gera começando de baixo (onde o player está) para cima
     for (let i = 0; i < totalSlices; i++) {
-      // Zona segura inicial (5 fatias retas)
       if (i < 10) {
         this.riverCenter = 50;
         this.riverWidth = 70;
       }
-      const y = this.GAME_HEIGHT - (i * this.SLICE_HEIGHT);
-      slices.push(this.createProceduralSlice(y));
+      const y = this.GAME_HEIGHT - i * this.SLICE_HEIGHT;
+      slices.push(this.createProceduralSlice(y, i >= 10 ? initialEnemies : null));
     }
     this.riverSlices.set(slices);
+    this.enemies.set(initialEnemies);
   }
 
-  private createProceduralSlice(yPosition: number): RiverSlice {
-    // 1. Algoritmo de "Random Walk" suavizado
-    const change = (Math.random() * 2 - 1);
-    this.riverTrend += change * 0.4; // Ajuste a suavidade da curva aqui
+  private createProceduralSlice(yPosition: number, enemySink: GameEntity[] | null): RiverSlice {
+    const change = Math.random() * 2 - 1;
+    this.riverTrend += change * 0.4;
 
-    // Limita a tendência para não curvar demais
     if (this.riverTrend > 1.5) this.riverTrend = 1.5;
     if (this.riverTrend < -1.5) this.riverTrend = -1.5;
 
-    // Aplica a tendência
     this.riverCenter += this.riverTrend;
-
-    // 2. Varia a largura do rio
     this.riverWidth += (Math.random() * 2 - 1) * 0.5;
 
-    // 3. Limites Hardcore (Não deixa sair da tela ou fechar)
-    if (this.riverWidth < 25) this.riverWidth = 25; // Mínimo
-    if (this.riverWidth > 85) this.riverWidth = 85; // Máximo
+    if (this.riverWidth < 25) this.riverWidth = 25;
+    if (this.riverWidth > 85) this.riverWidth = 85;
 
     if (this.riverCenter - this.riverWidth / 2 < 5) this.riverCenter += 1;
     if (this.riverCenter + this.riverWidth / 2 > 95) this.riverCenter -= 1;
 
-    // 4. Calcula Margens
     const halfWidth = this.riverWidth / 2;
     const leftBank = Math.max(0, this.riverCenter - halfWidth);
     const rightBank = Math.max(0, 100 - (this.riverCenter + halfWidth));
 
-    // 5. Tenta criar inimigos (Chance de 4%)
-    if (Math.random() < 0.04) {
-      this.spawnEnemyAt(yPosition, leftBank, rightBank);
+    if (enemySink !== null && Math.random() < 0.04) {
+      this.spawnEnemyAt(yPosition, leftBank, rightBank, enemySink);
     }
 
     return {
@@ -398,19 +374,24 @@ export class RiverRaidEngineService implements OnDestroy {
       y: yPosition,
       height: this.SLICE_HEIGHT,
       leftBank,
-      rightBank
+      rightBank,
     };
   }
 
-  private spawnEnemyAt(y: number, leftBankPerc: number, rightBankPerc: number) {
-    // Converte % para Pixels para saber onde é seguro spawnar
-    const leftLimit = (this.GAME_WIDTH * leftBankPerc / 100) + 10;
-    const rightLimit = this.GAME_WIDTH - ((this.GAME_WIDTH * rightBankPerc / 100) + 10);
+  private spawnEnemyAt(
+    y: number,
+    leftBankPerc: number,
+    rightBankPerc: number,
+    enemySink: GameEntity[],
+  ): void {
+    const leftLimit = (this.GAME_WIDTH * leftBankPerc) / 100 + 10;
+    const rightLimit = this.GAME_WIDTH - ((this.GAME_WIDTH * rightBankPerc) / 100 + 10);
     const safeZoneWidth = rightLimit - leftLimit;
 
-    if (safeZoneWidth < 60) return; // Rio muito estreito aqui, não spawna nada
+    if (safeZoneWidth < 60) {
+      return;
+    }
 
-    // Escolhe o tipo
     const rand = Math.random();
     let type: EntityType = 'ENEMY_SHIP';
     let width = 40;
@@ -424,59 +405,36 @@ export class RiverRaidEngineService implements OnDestroy {
     } else if (rand < 0.6) {
       type = 'ENEMY_HELI';
       width = 40;
-      speedX = 2; // Helicóptero se move!
+      speedX = 2;
     }
 
-    // Posição X aleatória dentro da zona segura
     const x = leftLimit + Math.random() * (safeZoneWidth - width);
 
-    const enemy: GameEntity = {
+    enemySink.push({
       id: this.nextEntityId++,
       type,
       x,
-      y, // Spawn na posição Y da fatia
+      y,
       width,
       height,
       speedX,
-      active: true
-    };
-
-    const currentEnemies = this.enemies();
-    currentEnemies.push(enemy);
-    // Não precisa dar .set() aqui, o loop principal vai pegar
+      active: true,
+    });
   }
 
-  // =================================================================
-  // INPUT LISTENERS
-  // =================================================================
-
-  private handleKeyDown = (e: KeyboardEvent) => {
+  public handleKeyDown(e: KeyboardEvent): void {
     if (this.status() === 'PLAYING') {
+      if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Space') {
+        e.preventDefault();
+      }
       this.keysPressed.add(e.code);
-
-      // --- REMOVIDO: if (e.code === 'Space') this.shoot(); ---
-      // Agora o gameLoop cuida disso olhando o keysPressed
-
-    } else if (this.status() === 'GAME_OVER' && e.code === 'F5') {
-      window.location.reload();
-    }
-  };
-
-  private handleKeyUp = (e: KeyboardEvent) => {
-    this.keysPressed.delete(e.code);
-  };
-
-  private setupInputs() {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', this.handleKeyDown);
-      window.addEventListener('keyup', this.handleKeyUp);
+    } else if (e.code === 'Enter') {
+      e.preventDefault();
+      this.startGame();
     }
   }
 
-  private removeInputs() {
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('keydown', this.handleKeyDown);
-      window.removeEventListener('keyup', this.handleKeyUp);
-    }
+  public handleKeyUp(e: KeyboardEvent): void {
+    this.keysPressed.delete(e.code);
   }
 }

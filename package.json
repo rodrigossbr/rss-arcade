@@ -1,6 +1,6 @@
 {
   "name": "rss-arcade",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "author": "Rodrigo S. Santos <rodrigoss.br@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-arcade#readme",
@@ -19,8 +19,6 @@
     "snake-game",
     "river-raid-clone",
     "css-theming",
-    "monorepo",
-    "nx",
     "web-arcade",
     "frontend-portfolio",
     "component-architecture"
@@ -29,8 +27,15 @@
     "ng": "ng",
     "start": "ng serve --open",
     "build": "ng build",
+    "build:gh-pages": "ng build --configuration production --base-href /rss-arcade/",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false",
+    "lint": "npm run lint:code && npm run lint:styles",
+    "lint:code": "ng lint",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "format": "prettier --write \"src/**/*.{ts,html,scss,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,html,scss,json}\""
   },
   "prettier": {
     "printWidth": 100,
@@ -47,23 +52,31 @@
   "private": true,
   "packageManager": "npm@11.6.1",
   "dependencies": {
-    "@angular/common": "^21.2.4",
-    "@angular/compiler": "^21.2.4",
-    "@angular/core": "^21.2.4",
-    "@angular/forms": "^21.2.4",
-    "@angular/platform-browser": "^21.2.4",
-    "@angular/router": "^21.2.4",
-    "@rssbr/state-store": "^0.0.2",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@rssbr/state-store": "^2.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.2",
-    "@angular/cli": "^21.2.2",
-    "@angular/compiler-cli": "^21.2.4",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
-    "typescript": "~5.9.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^4.0.8"
   }
 }

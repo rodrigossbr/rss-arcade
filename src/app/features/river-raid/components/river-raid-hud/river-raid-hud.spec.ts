@@ -8,9 +8,8 @@ describe('RiverRaidHud', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RiverRaidHud]
-    })
-    .compileComponents();
+      imports: [RiverRaidHud],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RiverRaidHud);
     component = fixture.componentInstance;

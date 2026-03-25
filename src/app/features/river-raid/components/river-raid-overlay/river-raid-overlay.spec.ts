@@ -8,9 +8,8 @@ describe('RiverRaidOverlay', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RiverRaidOverlay]
-    })
-    .compileComponents();
+      imports: [RiverRaidOverlay],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RiverRaidOverlay);
     component = fixture.componentInstance;

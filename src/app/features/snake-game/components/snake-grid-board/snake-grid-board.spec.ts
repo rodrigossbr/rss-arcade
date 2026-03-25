@@ -1,18 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SnakeGridBoard } from './snake-grid-board';
 
-import { SkakeGameBoard } from './skake-game-board';
-
-describe('SkakeGameBoard', () => {
-  let component: SkakeGameBoard;
-  let fixture: ComponentFixture<SkakeGameBoard>;
+describe('SnakeGridBoard', () => {
+  let component: SnakeGridBoard;
+  let fixture: ComponentFixture<SnakeGridBoard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SkakeGameBoard]
-    })
-    .compileComponents();
+      imports: [SnakeGridBoard],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(SkakeGameBoard);
+    fixture = TestBed.createComponent(SnakeGridBoard);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

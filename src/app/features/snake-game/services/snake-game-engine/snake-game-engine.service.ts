@@ -1,45 +1,36 @@
-import {computed, inject, Injectable, OnDestroy, signal} from '@angular/core';
-import {Subscription} from 'rxjs';
-import {SnackGameSettingsStore} from '../../stores/snack-game-settings-store/snack-game-settings-store';
-import {SnakeGameAudioService} from '../audio/snake-game-audio.service';
-import {Direction, GameStatus, Point} from '@core/models';
+import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
+import { Direction, GameStatus, Point } from '@core/models';
+import { SnakeGameSettingsStore } from '../../stores/snake-game-settings-store/snake-game-settings-store';
+import { SnakeGameAudioService } from '../audio/snake-game-audio.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class SnackGameEngineService implements OnDestroy {
-  private readonly gameSettingsStore = inject(SnackGameSettingsStore);
-  private audio = inject(SnakeGameAudioService);
+export class SnakeGameEngineService implements OnDestroy {
+  private readonly gameSettingsStore = inject(SnakeGameSettingsStore);
+  private readonly audio = inject(SnakeGameAudioService);
 
   public readonly BOARD_SIZE = 30;
   public readonly INITIAL_SPEED = 150;
-  public readonly INITIAL_SNAKE: Point[] = [{x: 10, y: 10}];
+  public readonly INITIAL_SNAKE: readonly Point[] = [{ x: 10, y: 10 }];
 
-  public readonly snake = signal<Point[]>(this.INITIAL_SNAKE);
-  public readonly food = signal<Point>({x: 5, y: 5});
+  public readonly snake = signal<Point[]>([...this.INITIAL_SNAKE]);
+  public readonly food = signal<Point>({ x: 5, y: 5 });
   public readonly direction = signal<Direction>('RIGHT');
   public readonly status = signal<GameStatus>('IDLE');
   public readonly score = computed(() => (this.snake().length - 1) * 10);
   public readonly isGameOver = computed(() => this.status() === 'GAME_OVER');
   public readonly isPaused = computed(() => this.status() === 'PAUSED');
-  public readonly highScore = signal<number>(0);
-  public readonly hasWallCollision = signal<boolean>(false);
+  public readonly isWon = computed(() => this.status() === 'WON');
+  public readonly highScore = computed(() => this.gameSettingsStore.state().highScore);
+  public readonly hasWallCollision = computed(() => this.gameSettingsStore.state().wallCollision);
 
-  // @ts-ignore
-  private gameLoopId: NodeJS.Timeout | null = null;
+  private gameLoopId: ReturnType<typeof setInterval> | null = null;
   private nextDirection: Direction = 'RIGHT';
-  private moveControl: boolean = true;
-  private subscription = new Subscription();
+  private moveControl = true;
 
   public constructor() {
     this.resetGame();
-
-    this.subscription.add(
-      this.gameSettingsStore.state$.subscribe(state => {
-        this.highScore.set(state?.highScore ?? 0);
-        this.hasWallCollision.set(!!state?.wallCollision);
-      })
-    );
   }
 
   public ngOnDestroy(): void {
@@ -47,9 +38,11 @@ export class SnackGameEngineService implements OnDestroy {
   }
 
   public startGame(): void {
-    if (this.status() === 'PLAYING') return;
+    if (this.status() === 'PLAYING') {
+      return;
+    }
 
-    if (this.status() === 'GAME_OVER') {
+    if (this.status() === 'GAME_OVER' || this.status() === 'WON') {
       this.resetGame();
     }
 
@@ -73,14 +66,16 @@ export class SnackGameEngineService implements OnDestroy {
   }
 
   public toggleWallCollision(): void {
-    if (this.status() === 'IDLE' || this.status() === 'GAME_OVER') {
+    if (this.status() === 'IDLE' || this.status() === 'GAME_OVER' || this.status() === 'WON') {
       const current = this.gameSettingsStore.getState().wallCollision;
-      this.gameSettingsStore.updatePartialState({wallCollision: !current});
+      this.gameSettingsStore.updatePartialState({ wallCollision: !current });
     }
   }
 
   public changeDirection(newDir: Direction): void {
-    if (this.status() !== 'PLAYING') return;
+    if (this.status() !== 'PLAYING') {
+      return;
+    }
 
     const currentDir = this.direction();
 
@@ -95,26 +90,26 @@ export class SnackGameEngineService implements OnDestroy {
     }
   }
 
-  public toggleMute() {
-    return this.audio.toggleMute();
+  public toggleMute(): void {
+    this.audio.toggleMute();
   }
 
   public isMuted(): boolean {
     return this.audio.isMuted;
   }
 
-  private snakeMove() {
+  private snakeMove(): void {
     if (this.moveControl) {
       this.audio.play('move');
     }
     this.moveControl = !this.moveControl;
   }
 
-  private snakeDie() {
+  private snakeDie(): void {
     this.audio.play('die');
   }
 
-  private snakeEat() {
+  private snakeEat(): void {
     this.audio.play('eat');
   }
 
@@ -126,7 +121,7 @@ export class SnackGameEngineService implements OnDestroy {
 
     if (this.checkCollision(newHead)) {
       this.snakeDie();
-      this.handleGameOver();
+      this.finishGame('GAME_OVER');
       return;
     }
 
@@ -134,28 +129,31 @@ export class SnackGameEngineService implements OnDestroy {
 
     if (this.isEatingFood(newHead)) {
       this.snakeEat();
-      this.spawnFood(newSnake);
-    } else {
-      newSnake.pop();
+      this.snake.set(newSnake);
+      if (!this.spawnFood(newSnake)) {
+        this.finishGame('WON');
+      }
+      return;
     }
 
+    newSnake.pop();
     this.snake.set(newSnake);
   }
 
-  private handleGameOver(): void {
+  private finishGame(finalStatus: 'GAME_OVER' | 'WON'): void {
     this.stopGameLoop();
-    this.status.set('GAME_OVER');
+    this.status.set(finalStatus);
 
     const currentScore = this.score();
     const currentRecord = this.gameSettingsStore.getState().highScore;
 
     if (currentScore > currentRecord) {
-      this.gameSettingsStore.updatePartialState({highScore: currentScore});
+      this.gameSettingsStore.updatePartialState({ highScore: currentScore });
     }
   }
 
   private stopGameLoop(): void {
-    if (this.gameLoopId) {
+    if (this.gameLoopId !== null) {
       clearInterval(this.gameLoopId);
       this.gameLoopId = null;
     }
@@ -163,15 +161,16 @@ export class SnackGameEngineService implements OnDestroy {
 
   private resetGame(): void {
     this.stopGameLoop();
-    this.snake.set([...this.INITIAL_SNAKE]);
+    const initialSnake = this.INITIAL_SNAKE.map((segment) => ({ ...segment }));
+    this.snake.set(initialSnake);
     this.direction.set('RIGHT');
     this.nextDirection = 'RIGHT';
     this.status.set('IDLE');
-    this.spawnFood(this.INITIAL_SNAKE);
+    this.spawnFood(initialSnake);
   }
 
   private calculateNewHead(head: Point, dir: Direction): Point {
-    const move = {...head};
+    const move = { ...head };
 
     switch (dir) {
       case 'UP':
@@ -218,24 +217,24 @@ export class SnackGameEngineService implements OnDestroy {
     return head.x === this.food().x && head.y === this.food().y;
   }
 
-  private spawnFood(currentSnake: Point[]): void {
-    let newFood: Point;
-    let isValidPosition = false;
+  private spawnFood(currentSnake: Point[]): boolean {
+    const occupied = new Set(currentSnake.map((segment) => `${segment.x},${segment.y}`));
+    const freeCells: Point[] = [];
 
-    while (!isValidPosition) {
-      newFood = {
-        x: Math.floor(Math.random() * this.BOARD_SIZE),
-        y: Math.floor(Math.random() * this.BOARD_SIZE)
-      };
-
-      const isOnSnake = currentSnake.some(
-        segment => segment.x === newFood.x && segment.y === newFood.y
-      );
-
-      if (!isOnSnake) {
-        isValidPosition = true;
-        this.food.set(newFood);
+    for (let y = 0; y < this.BOARD_SIZE; y++) {
+      for (let x = 0; x < this.BOARD_SIZE; x++) {
+        if (!occupied.has(`${x},${y}`)) {
+          freeCells.push({ x, y });
+        }
       }
     }
+
+    if (freeCells.length === 0) {
+      return false;
+    }
+
+    const selected = freeCells[Math.floor(Math.random() * freeCells.length)];
+    this.food.set(selected);
+    return true;
   }
 }

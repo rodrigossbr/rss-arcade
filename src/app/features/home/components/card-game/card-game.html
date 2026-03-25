@@ -1,14 +1,20 @@
-<a [routerLink]="routerLink" class="game-card snake-card" [ngClass]="{ disabled: disabled }">
+<a
+  [routerLink]="disabled() ? null : routerLink()"
+  class="game-card"
+  [ngClass]="[variant(), disabled() ? 'locked' : '']"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  [attr.tabindex]="disabled() ? -1 : null"
+>
   <div class="card-preview">
-    <span class="icon">
-      {{ icon }}
+    <span class="icon" aria-hidden="true">
+      {{ icon() }}
     </span>
   </div>
-  <div class="card-info">
-    <h2>{{ title }}</h2>
-    <p>{{ description }}</p>
-    @if (!disabled) {
-      <button class="btn-play">JOGAR AGORA</button>
+  <div class="card-content">
+    <h2>{{ title() }}</h2>
+    <p>{{ description() }}</p>
+    @if (!disabled()) {
+      <span class="btn-play">JOGAR AGORA</span>
     }
   </div>
 </a>

@@ -1,13 +1,17 @@
-<div class="theme-container">
+<div class="theme-container" role="group" aria-label="Seleção de tema">
+  @let currentTheme = (currentTheme$ | async)?.current;
   @for (theme of themes; track theme.id) {
-    <div class="theme-item"
-         [title]="theme.label"
-         (click)="select(theme.id)"
-         [class.active]="(currentTheme$ | async)?.current === theme.id"
-         [rss-tooltip]="theme.label"
-         rss-tooltip-pos="bottom"
+    <button
+      type="button"
+      class="theme-item"
+      [attr.aria-label]="theme.label"
+      [attr.aria-pressed]="currentTheme === theme.id"
+      (click)="select(theme.id)"
+      [class.active]="currentTheme === theme.id"
+      [rss-tooltip]="theme.label"
+      rss-tooltip-pos="bottom"
     >
-      <span class="circle" [style.background-color]="theme.color"></span>
-    </div>
+      <span class="circle" aria-hidden="true" [style.background-color]="theme.color"></span>
+    </button>
   }
 </div>

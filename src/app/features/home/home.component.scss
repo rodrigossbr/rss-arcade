@@ -8,7 +8,9 @@ $text: var(--neutral-900);
   background: $bg;
   color: $text;
   font-family: 'Courier New', Courier, monospace;
-  transition: background 0.5s ease, color 0.5s ease;
+  transition:
+    background 0.5s ease,
+    color 0.5s ease;
 
   .arcade-container {
     max-width: 1200px;
@@ -49,8 +51,13 @@ $text: var(--neutral-900);
 }
 
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
 :host-context(body.light-theme) {

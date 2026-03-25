@@ -1,15 +1,21 @@
 <div class="settings">
-
-  <button class="btn-toggle"
-          (click)="game.toggleWallCollision()"
-          [class.active]="game.hasWallCollision()">
+  <button
+    type="button"
+    class="btn-toggle"
+    (click)="game.toggleWallCollision()"
+    [class.active]="game.hasWallCollision()"
+    [attr.aria-pressed]="game.hasWallCollision()"
+  >
     Paredes: {{ game.hasWallCollision() ? 'ON' : 'OFF' }}
   </button>
 
-  <button class="btn-toggle"
-          (click)="game.toggleMute()"
-          [class.muted]="game.isMuted()">
+  <button
+    type="button"
+    class="btn-toggle"
+    (click)="game.toggleMute()"
+    [class.muted]="game.isMuted()"
+    [attr.aria-pressed]="game.isMuted()"
+  >
     Som: {{ game.isMuted() ? 'OFF' : 'ON' }}
   </button>
-
 </div>

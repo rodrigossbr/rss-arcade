@@ -1,17 +1,19 @@
-export type EntityType = 'PLAYER' | 'BULLET' | 'ENEMY_HELI' | 'ENEMY_SHIP' | 'FUEL';
-
-export interface GameEntity {
-  id: number;
-  type: EntityType;
+export interface BoundingBox {
   x: number;
   y: number;
   width: number;
   height: number;
-  speedX: number; // Para inimigos que se movem lateralmente
-  active: boolean; // Se false, removemos do jogo (ex: explodiu)
 }
 
-// ... Mantenha as interfaces RiverSlice e Player que já existiam ...
+export type EntityType = 'PLAYER' | 'BULLET' | 'ENEMY_HELI' | 'ENEMY_SHIP' | 'FUEL';
+
+export interface GameEntity extends BoundingBox {
+  id: number;
+  type: EntityType;
+  speedX: number;
+  active: boolean;
+}
+
 export interface RiverSlice {
   id: number;
   y: number;
@@ -20,11 +22,7 @@ export interface RiverSlice {
   rightBank: number;
 }
 
-export interface Player {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+export interface Player extends BoundingBox {
   speedX: number;
   maxSpeed: number;
 }

@@ -1,59 +1,80 @@
-import {Directive, ElementRef, HostListener, Input, Renderer2} from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Directive, ElementRef, inject, input, OnDestroy, Renderer2 } from '@angular/core';
 
 export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 
 @Directive({
-  selector: '[rss-tooltip]'
+  selector: '[rss-tooltip]',
+  host: {
+    '(mouseenter)': 'onMouseEnter()',
+    '(mouseleave)': 'onMouseLeave()',
+  },
 })
-export class TooltipDirective {
-  @Input('rss-tooltip') tooltipText: string = '';
-  @Input('rss-tooltip-pos') position: TooltipPosition = 'top';
+export class TooltipDirective implements OnDestroy {
+  public readonly tooltipText = input<string>('', { alias: 'rss-tooltip' });
+  // eslint-disable-next-line @angular-eslint/no-input-rename
+  public readonly position = input<TooltipPosition>('top', { alias: 'rss-tooltip-pos' });
+
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
 
   private tooltipElement: HTMLElement | null = null;
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
-
-  @HostListener('mouseenter')
-  onMouseEnter() {
-    if (!this.tooltipText) return;
-    this.createTooltip();
-  }
-
-  @HostListener('mouseleave')
-  onMouseLeave() {
+  public ngOnDestroy(): void {
     this.removeTooltip();
   }
 
-  private createTooltip() {
-    // 1. Criar o elemento
+  protected onMouseEnter(): void {
+    const text = this.tooltipText();
+    if (!text) {
+      return;
+    }
+    this.createTooltip(text);
+  }
+
+  protected onMouseLeave(): void {
+    this.removeTooltip();
+  }
+
+  private createTooltip(tooltipText: string): void {
+    this.removeTooltip();
+
     this.tooltipElement = this.renderer.createElement('span');
-    const text = this.renderer.createText(this.tooltipText);
+    const text = this.renderer.createText(tooltipText);
     this.renderer.appendChild(this.tooltipElement, text);
 
-    // 2. Adicionar classes e estilos
     this.renderer.addClass(this.tooltipElement, 'rss-tooltip-ui');
-    this.renderer.addClass(this.tooltipElement, `tooltip-${this.position}`);
-    this.renderer.appendChild(document.body, this.tooltipElement);
+    this.renderer.addClass(this.tooltipElement, `tooltip-${this.position()}`);
+    this.renderer.appendChild(this.document.body, this.tooltipElement);
 
-    // 3. Posicionar
     this.setPosition();
   }
 
-  private setPosition() {
+  private setPosition(): void {
+    if (!this.tooltipElement) {
+      return;
+    }
+
     const hostPos = this.el.nativeElement.getBoundingClientRect();
-    const tooltipPos = this.tooltipElement!.getBoundingClientRect();
+    const tooltipPos = this.tooltipElement.getBoundingClientRect();
+    const scrollPos =
+      window.scrollY ||
+      this.document.documentElement.scrollTop ||
+      this.document.body.scrollTop ||
+      0;
 
-    const scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    let top: number;
+    let left: number;
+    const pos = this.position();
 
-    let top, left;
-
-    if (this.position === 'top') {
+    if (pos === 'top') {
       top = hostPos.top - tooltipPos.height - 10;
-      left = (hostPos.left + 12) + (hostPos.width - tooltipPos.width) / 2;
-    } else if (this.position === 'bottom') {
+      left = hostPos.left + 12 + (hostPos.width - tooltipPos.width) / 2;
+    } else if (pos === 'bottom') {
       top = hostPos.bottom + 10;
-      left = (hostPos.left + 12) + (hostPos.width - tooltipPos.width) / 2;
-    } else if (this.position === 'left') {
+      left = hostPos.left + 12 + (hostPos.width - tooltipPos.width) / 2;
+    } else if (pos === 'left') {
       top = hostPos.top + (hostPos.height - tooltipPos.height) / 2;
       left = hostPos.left - tooltipPos.width - 5;
     } else {
@@ -65,9 +86,9 @@ export class TooltipDirective {
     this.renderer.setStyle(this.tooltipElement, 'left', `${left}px`);
   }
 
-  private removeTooltip() {
+  private removeTooltip(): void {
     if (this.tooltipElement) {
-      this.renderer.removeChild(document.body, this.tooltipElement);
+      this.renderer.removeChild(this.document.body, this.tooltipElement);
       this.tooltipElement = null;
     }
   }

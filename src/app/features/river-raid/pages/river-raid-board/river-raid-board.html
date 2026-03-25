@@ -1,11 +1,11 @@
-<app-arcade-back-button />
+<app-arcade-back-button (backClick)="engine.stopGame()" />
 
 <div class="arcade-wrapper">
-
-  <div class="game-viewport"
-       [style.width.px]="engine.GAME_WIDTH"
-       [style.height.px]="engine.GAME_HEIGHT">
-
+  <div
+    class="game-viewport"
+    [style.width.px]="engine.GAME_WIDTH"
+    [style.height.px]="engine.GAME_HEIGHT"
+  >
     <app-river-raid-slices />
     <app-river-raid-enemies />
     <app-river-raid-player-jet />

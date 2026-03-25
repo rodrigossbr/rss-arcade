@@ -8,9 +8,8 @@ describe('SnakeGameHud', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SnakeGameHud]
-    })
-    .compileComponents();
+      imports: [SnakeGameHud],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SnakeGameHud);
     component = fixture.componentInstance;

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **ESLint 10 (`angular-eslint` + `typescript-eslint`)**, **Stylelint 18 (`stylelint-config-standard-scss`)**, and **Vitest V8 coverage** (`@vitest/coverage-v8`) configuration.
 - **MIT `LICENSE`** file and standardized bilingual documentation (`README.md` and `README.pt-br.md`) with live demo and license badges.
 - **Global `AudioSettingsStore`** under `core/audio/` powered by `@rssbr/state-store@2.0.0` (`localStorage` + cross-tab sync), decoupling `@core/audio` from feature stores.
+- **Retro Web Audio synthesizer for River Raid (`RiverRaidAudioService`)** generating authentic Atari-style sound effects (shoot, enemy explosion, refuel arpeggio, throttled low-fuel alert beep, and crash explosion), integrated with the global `AudioSettingsStore`, overlay `Som: ON/OFF` toggle, and `M` shortcut.
 - **Persistent River Raid High Score (`RiverRaidSettingsStore`)** using `@rssbr/state-store@2.0.0`, displayed in both the HUD and Game Over overlay, plus keyboard start/retry via `Enter` and automatic button focus.
 - **Win condition (`WON`)** in Snake when all cells on the board are filled, with dedicated victory overlay.
 - **Comprehensive unit tests** covering `SnakeGameEngineService`, `RiverRaidEngineService`, `RiverRaidSettingsStore`, `ThemeService`, `AudioService`, `AudioSettingsStore`, `SnakeGameSettingsStore`, and `TooltipDirective` DOM cleanup.

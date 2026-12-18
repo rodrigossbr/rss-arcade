@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-engine/snake-game-engine.service';
 
 @Component({
@@ -6,7 +6,6 @@ import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-
   imports: [],
   templateUrl: './snake-game-settings.html',
   styleUrl: './snake-game-settings.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SnakeGameSettings {
   protected readonly game = inject(SnakeGameEngineService);

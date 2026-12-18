@@ -1,14 +1,12 @@
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { SnakeGameScreenOverlay } from '@feature/snake-game/components/snake-game-screen-overlay/snake-game-screen-overlay';
 import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-engine/snake-game-engine.service';
 
 @Component({
   selector: 'app-snake-grid-board',
-  imports: [SnakeGameScreenOverlay, NgClass],
+  imports: [SnakeGameScreenOverlay],
   templateUrl: './snake-grid-board.html',
   styleUrl: './snake-grid-board.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SnakeGridBoard {
   protected readonly game = inject(SnakeGameEngineService);

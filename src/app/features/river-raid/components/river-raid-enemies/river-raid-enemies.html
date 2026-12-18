@@ -1,7 +1,6 @@
 @for (entity of engine.enemies(); track entity.id) {
   <div
-    class="entity"
-    [ngClass]="entity.type"
+    [class]="'entity ' + entity.type"
     [style.width.px]="entity.width"
     [style.height.px]="entity.height"
     [style.transform]="'translate(' + entity.x + 'px, ' + entity.y + 'px)'"

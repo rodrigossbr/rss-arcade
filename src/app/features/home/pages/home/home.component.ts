@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CardGame, CardGameVariant } from '@feature/home/components/card-game/card-game';
 
 interface CardGameDef {
@@ -14,7 +14,6 @@ interface CardGameDef {
   imports: [CardGame],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
   protected readonly cardsGames: CardGameDef[] = [

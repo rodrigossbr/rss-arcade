@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ThemeEnum } from '../models/theme-state.model';
+import { ThemeEnum } from '../../models/theme-state.model';
 import { ThemeService } from './theme-service';
 
 describe('ThemeService', () => {

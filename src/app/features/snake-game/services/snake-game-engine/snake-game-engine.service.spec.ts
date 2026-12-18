@@ -44,12 +44,45 @@ describe('SnakeGameEngineService', () => {
     service.pauseGame();
     expect(service.status()).toBe('PAUSED');
     expect(service.isPaused()).toBe(true);
+    const pausedSnake = service.snake();
+    vi.advanceTimersByTime(service.INITIAL_SPEED * 3);
+    expect(service.snake()).toEqual(pausedSnake);
 
     service.pauseGame();
     expect(service.status()).toBe('PLAYING');
 
     service.stopGame();
     expect(service.status()).toBe('IDLE');
+  });
+
+  it('should reset the game state when stopped', () => {
+    service.snake.set([
+      { x: 12, y: 10 },
+      { x: 11, y: 10 },
+    ]);
+    service.direction.set('DOWN');
+    service.startGame();
+
+    service.stopGame();
+
+    expect(service.status()).toBe('IDLE');
+    expect(service.snake()).toEqual(service.INITIAL_SNAKE);
+    expect(service.direction()).toBe('RIGHT');
+    expect(service.score()).toBe(0);
+  });
+
+  it('should stop and reset the game when destroyed', () => {
+    service.snake.set([
+      { x: 12, y: 10 },
+      { x: 11, y: 10 },
+    ]);
+    service.startGame();
+
+    service.ngOnDestroy();
+
+    expect(service.status()).toBe('IDLE');
+    expect(service.snake()).toEqual(service.INITIAL_SNAKE);
+    expect(service.score()).toBe(0);
   });
 
   it('should grow snake, increase score, and update high score on game over with wall collision', () => {

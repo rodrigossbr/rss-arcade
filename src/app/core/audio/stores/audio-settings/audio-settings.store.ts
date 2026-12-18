@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StateStoreService } from '@rssbr/state-store';
-import { AudioSettingsState } from '../models/audio-settings-state.model';
+import { AudioSettingsState } from '../../models/audio-settings-state.model';
 
 @Injectable({
   providedIn: 'root',

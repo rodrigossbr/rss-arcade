@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, output } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   templateUrl: './arcade-back-button.html',
   styleUrl: './arcade-back-button.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ArcadeBackButton {
   public readonly backClick = output<void>();

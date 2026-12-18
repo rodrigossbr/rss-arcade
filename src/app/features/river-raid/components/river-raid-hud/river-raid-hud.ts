@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine.service';
+import { Component, computed, inject } from '@angular/core';
+import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine/river-raid-engine.service';
 
 @Component({
   selector: 'app-river-raid-hud',
   imports: [],
   templateUrl: './river-raid-hud.html',
   styleUrl: './river-raid-hud.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RiverRaidHud {
   protected readonly engine = inject(RiverRaidEngineService);

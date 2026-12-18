@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { effect, inject, Injectable } from '@angular/core';
 import { StateStoreService } from '@rssbr/state-store';
-import { ThemeEnum, ThemeState } from '../models/theme-state.model';
+import { ThemeEnum, ThemeState } from '../../models/theme-state.model';
 
 const ALL_THEMES = Object.values(ThemeEnum);
 

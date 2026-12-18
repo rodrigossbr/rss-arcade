@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { SnakeGameSettings } from '@feature/snake-game/components/snake-game-settings/snake-game-settings';
 import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-engine/snake-game-engine.service';
 
@@ -7,7 +7,6 @@ import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-
   imports: [SnakeGameSettings],
   templateUrl: './snake-game-screen-overlay.html',
   styleUrl: './snake-game-screen-overlay.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SnakeGameScreenOverlay {
   protected readonly game = inject(SnakeGameEngineService);

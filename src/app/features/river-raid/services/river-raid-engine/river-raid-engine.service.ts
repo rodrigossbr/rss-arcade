@@ -5,8 +5,9 @@ import {
   GameEntity,
   Player,
   RiverSlice,
-} from '../models/river-raid.model';
-import { RiverRaidSettingsStore } from '../stores/river-raid-settings.store';
+} from '../../models/river-raid.model';
+import { RiverRaidSettingsStore } from '../../stores/river-raid-settings/river-raid-settings.store';
+import { RiverRaidAudioService } from '../audio/river-raid-audio.service';
 
 const TARGET_FRAME_MS = 1000 / 60;
 const MAX_DELTA_MULTIPLIER = 2.5;
@@ -17,6 +18,7 @@ const SHOT_COOLDOWN_MS = 250;
 })
 export class RiverRaidEngineService implements OnDestroy {
   private readonly settingsStore = inject(RiverRaidSettingsStore);
+  private readonly audio = inject(RiverRaidAudioService);
 
   public readonly GAME_WIDTH = 600;
   public readonly GAME_HEIGHT = 800;
@@ -27,6 +29,7 @@ export class RiverRaidEngineService implements OnDestroy {
   public readonly status = signal<'IDLE' | 'PLAYING' | 'GAME_OVER'>('IDLE');
   public readonly score = signal(0);
   public readonly highScore = computed(() => this.settingsStore.state().highScore);
+  public readonly isMuted = this.audio.isMuted;
   public readonly fuel = signal(100);
 
   public readonly player = signal<Player>({
@@ -72,6 +75,7 @@ export class RiverRaidEngineService implements OnDestroy {
     this.keysPressed.clear();
     this.lastFrameTime = null;
     this.lastShotTime = 0;
+    this.audio.resetThrottle();
 
     this.player.set({
       ...this.player(),
@@ -95,6 +99,10 @@ export class RiverRaidEngineService implements OnDestroy {
     this.cancelLoop();
     this.keysPressed.clear();
     this.status.set('IDLE');
+  }
+
+  public toggleMute(): void {
+    this.audio.toggleMute();
   }
 
   private cancelLoop(): void {
@@ -165,6 +173,8 @@ export class RiverRaidEngineService implements OnDestroy {
             bullet.active = false;
             enemy.active = false;
             nextScore += enemy.type === 'FUEL' ? 50 : 150;
+            this.audio.play('explode');
+            break;
           }
         }
       }
@@ -175,6 +185,7 @@ export class RiverRaidEngineService implements OnDestroy {
           if (enemy.type === 'FUEL') {
             enemy.active = false;
             nextFuel = 100;
+            this.audio.play('refuel');
           } else {
             crashed = true;
             break;
@@ -188,6 +199,9 @@ export class RiverRaidEngineService implements OnDestroy {
         crashed = true;
       } else {
         nextFuel = Math.max(0, nextFuel - 0.08 * dt);
+        if (nextFuel > 0 && nextFuel < 20) {
+          this.audio.play('lowFuel', now);
+        }
       }
     }
 
@@ -206,6 +220,7 @@ export class RiverRaidEngineService implements OnDestroy {
     this.bullets.set(activeBullets);
 
     if (crashed) {
+      this.audio.play('crash');
       this.setGameOver();
     }
   }
@@ -279,6 +294,7 @@ export class RiverRaidEngineService implements OnDestroy {
 
     if (this.keysPressed.has('Space') && now - this.lastShotTime >= SHOT_COOLDOWN_MS) {
       this.lastShotTime = now;
+      this.audio.play('shoot');
       moved.push({
         id: this.nextEntityId++,
         type: 'BULLET',
@@ -423,6 +439,11 @@ export class RiverRaidEngineService implements OnDestroy {
   }
 
   public handleKeyDown(e: KeyboardEvent): void {
+    if (e.code === 'KeyM') {
+      this.toggleMute();
+      return;
+    }
+
     if (this.status() === 'PLAYING') {
       if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Space') {
         e.preventDefault();

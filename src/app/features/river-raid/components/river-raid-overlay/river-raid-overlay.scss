@@ -54,6 +54,13 @@ $text-muted: var(--neutral-500);
         }
       }
 
+      .overlay-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
       .btn-start {
         background: var(--neutral-900);
         color: var(--neutral-50);
@@ -75,6 +82,34 @@ $text-muted: var(--neutral-500);
           box-shadow: 0 0 20px rgba(var(--primary-500-rgb), 0.4);
           background-color: var(--primary-500);
           color: var(--primary-contrast);
+        }
+      }
+
+      .btn-sound {
+        background: transparent;
+        color: var(--neutral-700);
+        border: 1px solid var(--neutral-300);
+        padding: 8px 18px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-family: inherit;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          background-color 0.2s;
+
+        &:hover {
+          border-color: var(--primary-500);
+          color: var(--neutral-900);
+        }
+
+        &.muted {
+          border-color: var(--warn-500);
+          color: var(--warn-500);
         }
       }
 

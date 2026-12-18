@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ThemeEnum } from '@core/theme/models/theme-state.model';
-import { ThemeService } from '@core/theme/services/theme-service';
+import { ThemeService } from '@core/theme/services/theme/theme-service';
 import { ArcadeThemeSelector } from './arcade-theme-selector';
 
 describe('ArcadeThemeSelector', () => {

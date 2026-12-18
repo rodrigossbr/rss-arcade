@@ -4,11 +4,9 @@
       @for (col of cols; track col) {
         <div
           class="cell"
-          [ngClass]="{
-            snake: isSnake(col, row),
-            food: isFood(col, row),
-            'snake-head': isSnakeHead(col, row),
-          }"
+          [class.snake]="isSnake(col, row)"
+          [class.food]="isFood(col, row)"
+          [class.snake-head]="isSnakeHead(col, row)"
         ></div>
       }
     }

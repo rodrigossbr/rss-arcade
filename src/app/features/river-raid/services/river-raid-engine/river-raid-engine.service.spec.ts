@@ -26,10 +26,8 @@ describe('RiverRaidEngineService', () => {
   });
 
   const flushFrame = (timestamp: number): void => {
-    const cb = rafCallbacks.shift();
-    if (cb) {
-      cb(timestamp);
-    }
+    const pending = rafCallbacks.splice(0);
+    pending.forEach((cb) => cb(timestamp));
   };
 
   it('should start with initial safe river slices and stop cleanly', () => {
@@ -99,6 +97,41 @@ describe('RiverRaidEngineService', () => {
     expect(service.score()).toBeGreaterThanOrEqual(150);
   });
 
+  it('should destroy only one enemy with each bullet', () => {
+    service.startGame();
+    const player = service.player();
+    const enemy = {
+      type: 'ENEMY_SHIP' as const,
+      x: player.x,
+      y: player.y - 25,
+      width: 40,
+      height: 30,
+      speedX: 0,
+      active: true,
+    };
+    service.enemies.set([
+      { ...enemy, id: 1001 },
+      { ...enemy, id: 1002 },
+    ]);
+    service.bullets.set([
+      {
+        id: 1003,
+        type: 'BULLET',
+        x: player.x + 15,
+        y: player.y - 10,
+        width: 6,
+        height: 12,
+        speedX: 0,
+        active: true,
+      },
+    ]);
+
+    flushFrame(16);
+
+    expect(service.enemies()).toHaveLength(1);
+    expect(service.score()).toBe(150);
+  });
+
   it('should bounce helicopter enemy horizontally and crash player on enemy collision', () => {
     service.startGame();
     const player = service.player();
@@ -166,8 +199,13 @@ describe('RiverRaidEngineService', () => {
     expect(service.highScore()).toBe(service.score());
   });
 
-  it('should start mission when handleKeyDown receives Enter while IDLE', () => {
+  it('should start mission when handleKeyDown receives Enter while IDLE and toggle mute with M', () => {
     expect(service.status()).toBe('IDLE');
+    expect(service.isMuted()).toBe(false);
+
+    service.handleKeyDown(new KeyboardEvent('keydown', { code: 'KeyM' }));
+    expect(service.isMuted()).toBe(true);
+
     service.handleKeyDown(new KeyboardEvent('keydown', { code: 'Enter' }));
     expect(service.status()).toBe('PLAYING');
   });

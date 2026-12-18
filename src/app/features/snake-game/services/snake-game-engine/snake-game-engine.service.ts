@@ -24,6 +24,7 @@ export class SnakeGameEngineService implements OnDestroy {
   public readonly isWon = computed(() => this.status() === 'WON');
   public readonly highScore = computed(() => this.gameSettingsStore.state().highScore);
   public readonly hasWallCollision = computed(() => this.gameSettingsStore.state().wallCollision);
+  public readonly isMuted = this.audio.isMuted;
 
   private gameLoopId: ReturnType<typeof setInterval> | null = null;
   private nextDirection: Direction = 'RIGHT';
@@ -34,7 +35,7 @@ export class SnakeGameEngineService implements OnDestroy {
   }
 
   public ngOnDestroy(): void {
-    this.stopGameLoop();
+    this.stopGame();
   }
 
   public startGame(): void {
@@ -60,8 +61,7 @@ export class SnakeGameEngineService implements OnDestroy {
   }
 
   public stopGame(): void {
-    this.stopGameLoop();
-    this.status.set('IDLE');
+    this.resetGame();
     this.audio.stop();
   }
 
@@ -92,10 +92,6 @@ export class SnakeGameEngineService implements OnDestroy {
 
   public toggleMute(): void {
     this.audio.toggleMute();
-  }
-
-  public isMuted(): boolean {
-    return this.audio.isMuted;
   }
 
   private snakeMove(): void {

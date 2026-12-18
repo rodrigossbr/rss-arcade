@@ -1,7 +1,7 @@
 <a
   [routerLink]="disabled() ? null : routerLink()"
-  class="game-card"
-  [ngClass]="[variant(), disabled() ? 'locked' : '']"
+  [class]="'game-card ' + variant()"
+  [class.locked]="disabled()"
   [attr.aria-disabled]="disabled() ? 'true' : null"
   [attr.tabindex]="disabled() ? -1 : null"
 >

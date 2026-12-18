@@ -4,7 +4,6 @@ import { By } from '@angular/platform-browser';
 import { TooltipDirective } from './tooltip.directive';
 
 @Component({
-  standalone: true,
   imports: [TooltipDirective],
   template: `
     <div id="default" [rss-tooltip]="'Texto do Tooltip'">Botão Padrão</div>

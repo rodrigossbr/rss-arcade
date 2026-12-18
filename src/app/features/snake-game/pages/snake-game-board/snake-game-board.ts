@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { ArcadeBackButton } from '@app/shared';
 import { SnakeGameControlsHint } from '@feature/snake-game/components/snake-game-controls-hint/snake-game-controls-hint';
 import { SnakeGameHud } from '@feature/snake-game/components/snake-game-hud/snake-game-hud';
@@ -10,7 +10,6 @@ import { SnakeGameEngineService } from '../../services/snake-game-engine/snake-g
   imports: [ArcadeBackButton, SnakeGameHud, SnakeGameControlsHint, SnakeGridBoard],
   templateUrl: './snake-game-board.html',
   styleUrl: './snake-game-board.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:keydown)': 'handleKeyboardEvent($event)',
   },

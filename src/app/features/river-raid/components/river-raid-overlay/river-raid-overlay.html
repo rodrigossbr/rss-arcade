@@ -12,9 +12,21 @@
         </div>
       }
 
-      <button #btnAction type="button" class="btn-start" (click)="engine.startGame()">
-        {{ engine.status() === 'IDLE' ? 'INICIAR MISSÃO' : 'TENTAR DE NOVO' }}
-      </button>
+      <div class="overlay-actions">
+        <button #btnAction type="button" class="btn-start" (click)="engine.startGame()">
+          {{ engine.status() === 'IDLE' ? 'INICIAR MISSÃO' : 'TENTAR DE NOVO' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-sound"
+          [class.muted]="engine.isMuted()"
+          [attr.aria-pressed]="engine.isMuted()"
+          (click)="engine.toggleMute()"
+        >
+          Som: {{ engine.isMuted() ? 'OFF' : 'ON' }}
+        </button>
+      </div>
 
       <app-river-raid-controls-hint />
     </div>

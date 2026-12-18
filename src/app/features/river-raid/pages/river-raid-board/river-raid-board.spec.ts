@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
-import { RiverRaidEngineService } from '../../services/river-raid-engine.service';
+import { RiverRaidEngineService } from '../../services/river-raid-engine/river-raid-engine.service';
 import { RiverRaidBoard } from './river-raid-board';
 
 describe('RiverRaidBoard', () => {

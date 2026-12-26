@@ -1,5 +1,7 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { CardGame, CardGameVariant } from '@feature/home/components/card-game/card-game';
+import packageJson from '../../../../../../package.json';
 
 interface CardGameDef {
   title: string;
@@ -11,11 +13,14 @@ interface CardGameDef {
 
 @Component({
   selector: 'app-home',
-  imports: [CardGame],
+  imports: [CardGame, NgOptimizedImage],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  protected readonly appVersion = packageJson.version;
+  protected readonly currentYear = new Date().getFullYear();
+
   protected readonly cardsGames: CardGameDef[] = [
     {
       title: 'Snake Game',
@@ -32,8 +37,15 @@ export class HomeComponent {
       routerLink: '/river-raid',
     },
     {
+      title: 'Damas',
+      description: 'Damas Brasileiras contra IA Minimax ou 2 jogadores!',
+      icon: '♟️',
+      variant: 'checkers-card',
+      routerLink: '/checkers',
+    },
+    {
       title: 'Em Breve',
-      description: 'Novos jogos estão sendo desenvolvidos.',
+      description: 'Próximo lançamento: Tetris está em desenvolvimento!',
       icon: '🔒',
       variant: 'space-invaders-card',
     },

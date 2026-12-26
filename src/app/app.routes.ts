@@ -5,17 +5,24 @@ export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
-    title: 'Rodrigo Arcade',
+    title: 'RSS Arcade',
   },
   {
     path: 'river-raid',
+    title: 'River Raid | RSS Arcade',
     loadChildren: () =>
       import('@feature/river-raid/river-raid.routes').then((m) => m.RIVER_RAID_ROUTES),
   },
   {
     path: 'snake',
+    title: 'Snake | RSS Arcade',
     loadChildren: () =>
       import('@feature/snake-game/snake-game.routes').then((m) => m.SNAKE_GAME_ROUTES),
+  },
+  {
+    path: 'checkers',
+    title: 'Damas | RSS Arcade',
+    loadChildren: () => import('@feature/checkers/checkers.routes').then((m) => m.CHECKERS_ROUTES),
   },
   {
     path: '**',

@@ -1,0 +1,98 @@
+$overlay-bg: rgba(var(--neutral-50-rgb, 0, 0, 0), 0.88);
+$text-main: var(--neutral-900);
+$text-muted: var(--neutral-500);
+$color-primary: var(--primary-500);
+$color-accent: var(--accent-500);
+$color-warn: var(--warn-500);
+
+:host {
+  .overlay {
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    text-align: center;
+    background: $overlay-bg;
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    z-index: 100;
+    animation: fade-in 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    h1 {
+      font-size: 3.1rem;
+      margin: 0;
+      color: $color-accent;
+      text-shadow: 0 0 20px rgba(var(--accent-500-rgb), 0.45);
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      font-family: var(--font-main), monospace;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 8px 0;
+      color: $text-main;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+
+      &.victory {
+        color: var(--success-500);
+      }
+
+      &.defeat {
+        color: $color-warn;
+      }
+    }
+
+    p {
+      color: $text-muted;
+      font-size: 1rem;
+      margin: 8px 0 22px;
+      font-family: var(--font-main), monospace;
+    }
+
+    .btn-primary {
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-main);
+      background: var(--brand-gradient);
+      color: var(--primary-contrast);
+      border: none;
+      box-shadow: 0 6px 18px rgba(var(--primary-500-rgb), 0.35);
+
+      &:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 8px 22px rgba(var(--primary-500-rgb), 0.5);
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+:host-context(body.light-theme) .overlay h1 {
+  color: var(--primary-700);
+  text-shadow: none;
+}

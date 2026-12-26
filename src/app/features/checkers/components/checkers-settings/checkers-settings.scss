@@ -1,0 +1,72 @@
+$btn-border: var(--neutral-300);
+$btn-text: var(--neutral-500);
+$active-color: var(--primary-300);
+$active-bg: rgba(var(--primary-500-rgb), 0.14);
+
+:host {
+  display: block;
+  width: 100%;
+
+  .settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-toggle {
+    background: transparent;
+    border: 2px solid $btn-border;
+    color: $btn-text;
+    font-size: 0.8rem;
+    font-family: var(--font-main), monospace;
+    padding: 8px 16px;
+    min-width: 124px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+
+    &.compact {
+      min-width: 88px;
+      padding: 7px 12px;
+    }
+
+    &:hover:not(.muted) {
+      border-color: var(--neutral-900);
+      color: var(--neutral-900);
+      background: rgba(var(--neutral-900-rgb), 0.06);
+    }
+
+    &.active {
+      border-color: $active-color;
+      color: $active-color;
+      background: $active-bg;
+      box-shadow: 0 0 10px rgba(var(--primary-500-rgb), 0.2);
+    }
+
+    &.muted {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+  }
+}
+
+:host-context(body.light-theme) .btn-toggle.active {
+  border-color: var(--primary-700);
+  color: var(--primary-700);
+}
+
+:host-context(body.arcade-theme) .btn-toggle.active {
+  text-shadow: var(--glow-primary);
+  box-shadow: var(--glow-primary);
+}

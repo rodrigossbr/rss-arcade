@@ -1,24 +1,26 @@
 <div align="center">
-  <h1>🕹️ Rodrigo's Arcade</h1>
-  <p><strong>Interactive portfolio of classic retro games built natively in the browser with modern Angular, reactive state management, and real-time 60 FPS rendering</strong></p>
+  <img src="./public/img/logo-arcade.svg" alt="RSS Arcade" width="160" />
+  <h1>RSS Arcade</h1>
+  <p><strong>Interactive portfolio of classic retro games built natively in the browser with modern Angular, reactive state management, Minimax AI, and real-time 60 FPS rendering</strong></p>
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-  [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/)
+  [![Version](https://img.shields.io/badge/Version-1.1.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![SCSS](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com/)
-  [![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+  [![Vitest](https://img.shields.io/badge/Vitest-4%20(97%25%20cov)-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
   [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 </div>
 
 ---
 
-An interactive portfolio of retro games developed natively in the browser using modern **Angular**. This project demonstrates scalable modular architecture, reactive state management with Signals and `@rssbr/state-store`, dynamic retro theming, and performance optimization for real-time frame rendering.
+**RSS Arcade** is an interactive portfolio of classic retro games developed natively in the browser using modern **Angular 22 (Zoneless + Signals)**. The project demonstrates scalable modular architecture, reactive state persistence with `@rssbr/state-store`, dynamic RSS theming (**Arcade**, **Dark**, and **Light**), synthesized Web Audio sound effects, adversarial search AI (**Minimax + Alpha-Beta Pruning**), and high-FPS real-time rendering.
 
 <div align="center">
-  <img src="./docs/prints/home.png" alt="Homepage" width="80%">
-  <p><em>Arcade dashboard — initial game selection screen.</em></p>
+  <img src="./docs/prints/home.jpg" alt="RSS Arcade Homepage" width="85%">
+  <p><em>RSS Arcade dashboard — game selection screen with the new visual identity and dynamic themes.</em></p>
 </div>
 
 ---
@@ -35,12 +37,12 @@ Play directly in your browser on **GitHub Pages**:
 
 | Layer / Purpose | Technology | Version |
 | :--- | :--- | :--- |
-| **Framework** | [Angular](https://angular.dev/) (Standalone, Zoneless, OnPush, Signals, Lazy Loading) | `22.3` |
+| **Framework** | [Angular](https://angular.dev/) (Standalone, Zoneless, Signals, Lazy Loading) | `22.3` |
 | **State Management** | [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store) (Open-source reactive state library) | `2.0.0` |
-| **Language** | TypeScript | `6.0` |
-| **Styling** | SCSS (Dynamic Retro / Dark / Light palettes with RGB tokens) | — |
-| **Quality & Testing** | Vitest + V8 Coverage, ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
-| **CI / Deployment** | GitHub Actions (CI + automatic GitHub Pages deploy) | — |
+| **Language** | TypeScript (`strict`) | `6.0` |
+| **Styling & Identity** | SCSS (Dynamic **Arcade** / **Dark** / **Light** palettes with RSS Cobalt → Cyan → Emerald tokens) | — |
+| **Quality & Testing** | Vitest + V8 Coverage (**97%+ lines**, 93 tests), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
+| **CI / Deployment** | GitHub Actions (CI + automatic GitHub Pages deploy on `master`) | — |
 
 ---
 
@@ -48,7 +50,7 @@ Play directly in your browser on **GitHub Pages**:
 
 ### 1. Snake Classic 🐍
 The classic snake game, reimagined with a grid-based architecture, audio feedback, and reactive state control.
-- **Highlights:** Scoring system, wall collision toggle, power-ups, sound effects with mute toggle, and progressive difficulty.
+- **Highlights:** Scoring system, wall collision toggle, win condition, sound effects with mute toggle, persisted high score, and progressive difficulty.
 
 <div align="center">
   <img src="./docs/prints/snake.png" alt="Snake Gameplay" width="800">
@@ -59,17 +61,27 @@ A continuous physics engine with infinite vertical scrolling inspired by the Ata
 - **Mechanics:** Procedural river/map generation (never repeats) and continuous auto-fire system.
 - **Engineering Highlights:**
   - Frame-rate-independent 60 FPS loop using `requestAnimationFrame` + delta time (`dt`) on **Zoneless Angular + Signals** (consistent speed on 60Hz, 120Hz, and 144Hz monitors).
-  - Persistent high score via `@rssbr/state-store`.
+  - Persistent high score via `@rssbr/state-store` and retro Web Audio synthesizer SFX.
   - AABB collision detection with *Hitbox Padding* for fairer and smoother gameplay.
-  - Modular entity system (Enemies, Fuel, Projectiles).
-  - GPU-optimized animations (`will-change: transform`).
+  - Modular entity system (Enemies, Fuel, Projectiles) and GPU-optimized animations (`will-change: transform`).
 
 <div align="center">
   <img src="./docs/prints/river-raid.png" alt="River Raid Gameplay" width="800">
 </div>
 
-### 3. Checkers ♟️ *(In Development)*
-- **Focus:** Artificial Intelligence and decision-making algorithms using **Minimax**.
+### 3. Checkers (Damas Brasileiras) ♟️
+Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta Pruning** and a local 2-player mode.
+- **Rules:** Mandatory capture with majority rule, backward captures for regular pieces, multi-jump chains, flying kings, and 40-move draw detection.
+- **Engineering Highlights:**
+  - Deterministic **Minimax + Alpha-Beta Pruning** AI with 3 difficulty levels (Easy, Medium, Hard), move ordering, and positional heuristics.
+  - Step-by-step AI multi-jump execution, Undo move history (`Z`), persisted win/streak stats via `@rssbr/state-store`, synthesized Web Audio SFX, and WCAG AA accessible 8×8 board controls.
+
+<div align="center">
+  <img src="./docs/prints/checkers.png" alt="Checkers Gameplay" width="800">
+</div>
+
+### 4. Tetris 🧱 *(In Development)*
+- **Focus:** Tetromino rotation, line-clear scoring, progressive gravity curve, and responsive controls.
 
 ---
 
@@ -78,24 +90,29 @@ A continuous physics engine with infinite vertical scrolling inspired by the Ata
 Structured with focus on scalability and separation of concerns (Modular Monolith):
 
 ```text
+public/
+├── favicon.svg            # RSS Arcade vector favicon
+└── img/
+    └── logo-arcade.svg    # RSS Arcade vector brand mark
 src/
 ├── assets/sounds/         # Retro game audio assets (.ogg)
-├── styles/                # Shared SCSS palettes and global retro theme
+├── styles/                # Shared SCSS palettes (Arcade / Dark / Light)
 └── app/
-    ├── core/              # Singleton services, Audio engine, and global Store
+    ├── core/              # Singleton services, Web Audio engine, Theme service & global Stores
     ├── features/          # Independent lazy-loaded game modules
-    │   ├── home/          # Arcade Dashboard interface
+    │   ├── home/          # RSS Arcade Dashboard & game cards
     │   ├── snake-game/    # Grid engine, audio, and Snake UI
-    │   └── river-raid/    # Physics engine and River Raid UI
-    └── shared/            # Reusable components (e.g., Arcade Back Button)
+    │   ├── river-raid/    # Physics engine, synth audio, and River Raid UI
+    │   └── checkers/      # Brazilian Checkers rules, Minimax AI, synth audio, and UI
+    └── shared/            # Reusable components & directives (Back button, Theme selector, Tooltip)
 ```
 
 ### Key Patterns Used
 
-- **Angular Signals:** Reactive, performant, and leak-free state management.
-- **Standalone Components:** NgModule-free architecture for cleaner code and smaller bundles.
-- **Lazy Loading:** Each game is loaded on demand via Angular Router.
-- **SCSS:** Component-scoped styling with variables and retro/neon palettes.
+- **Angular Signals & Zoneless:** Reactive, high-performance, and leak-free state management.
+- **Standalone Components & Lazy Loading:** NgModule-free architecture with on-demand route chunks per game.
+- **Dynamic RSS Theming:** CSS custom properties with RGB channels generated via Sass across Arcade, Dark, and Light themes.
+- **Automated Quality Gates:** Prettier, ESLint (TS + Angular Templates + A11y), Stylelint, and Vitest V8 coverage reports.
 
 ---
 
@@ -116,11 +133,12 @@ npm install
 npm start
 ```
 
-### 3. Build & Tests
+### 3. Build, Lint & Tests
 
 ```bash
+npm run format:check    # Verify Prettier formatting
 npm run lint            # ESLint (TS + HTML + Accessibility) + Stylelint (SCSS)
-npm run test:ci         # Run unit tests once with V8 coverage (Vitest)
+npm run test:ci         # Run unit tests once with V8 coverage report (HTML + LCOV)
 npm run build           # Production build
 npm run build:gh-pages  # Production build with /rss-arcade/ base-href for GitHub Pages
 ```
@@ -139,7 +157,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for the full history of changes.
     <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
   </a>
   <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
+    <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
   </a>
   <p>© 2026 All rights reserved.</p>
 </div>

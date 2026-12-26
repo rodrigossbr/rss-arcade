@@ -5,14 +5,20 @@
 @use 'styles/palettes' as palette;
 
 :root {
-  --font-main: 'Fira Code', 'Courier New', courier, monospace;
+  --font-main: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, 'Courier New', monospace;
+  --brand-cobalt: #1d4ed8;
+  --brand-cyan: #0ea5e9;
+  --brand-emerald: #10b981;
+  --brand-gradient: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 52%, #10b981 100%);
+  --brand-gradient-vivid: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 50%, #10b981 100%);
 }
 
 html,
 body {
   height: 100%;
   margin: 0;
-  font-family: var(--font-main), monospace;
+  font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -50,14 +56,15 @@ body {
   &.arcade-theme {
     @include inject-palette('arcade');
 
-    --font-main: 'VT323', monospace;
-    --glow-primary: 0 0 10px var(--primary-500);
-    --glow-accent: 0 0 10px var(--accent-500);
+    --font-main: 'Fira Code', 'Inter', monospace;
+    --glow-primary: 0 0 14px rgba(14, 165, 233, 0.45);
+    --glow-accent: 0 0 14px rgba(16, 185, 129, 0.45);
   }
 
   &.dark-theme {
     @include inject-palette('dark');
 
+    --font-main: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
     --glow-primary: none;
     --glow-accent: none;
   }
@@ -65,7 +72,7 @@ body {
   &.light-theme {
     @include inject-palette('light');
 
-    --font-main: 'Inter', sans-serif;
+    --font-main: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
     --glow-primary: none;
     --glow-accent: none;
   }

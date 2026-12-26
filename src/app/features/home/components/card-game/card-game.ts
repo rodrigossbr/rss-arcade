@@ -1,7 +1,8 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-export type CardGameVariant = 'snake-card' | 'river-raid-card' | 'space-invaders-card';
+export type CardGameVariant =
+  'snake-card' | 'river-raid-card' | 'checkers-card' | 'space-invaders-card';
 
 @Component({
   selector: 'app-card-game',

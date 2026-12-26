@@ -11,13 +11,14 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-arcade/issues"
   },
-  "description": "Uma coletânea de jogos clássicos (Snake, River Raid) desenvolvidos com Angular, focada em sistemas de temas dinâmicos e design retrô.",
+  "description": "RSS Arcade — coletânea interativa de jogos clássicos (Snake, River Raid e Damas com IA Minimax) desenvolvida em Angular com identidade visual RSS e temas dinâmicos.",
   "keywords": [
     "angular-games",
     "retro-gaming",
     "atari-2600-style",
     "snake-game",
     "river-raid-clone",
+    "checkers-minimax",
     "css-theming",
     "web-arcade",
     "frontend-portfolio",

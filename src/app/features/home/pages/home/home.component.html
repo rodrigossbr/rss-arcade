@@ -1,17 +1,59 @@
-<div class="arcade-container">
-  <header>
-    <h1 class="title">RODRIGO'S ARCADE</h1>
-  </header>
-  <div class="games-grid">
-    @for (cardGame of cardsGames; track cardGame.title) {
-      <app-card-game
-        [routerLink]="cardGame.routerLink || ''"
-        [icon]="cardGame.icon"
-        [title]="cardGame.title"
-        [description]="cardGame.description"
-        [variant]="cardGame.variant"
-        [disabled]="!cardGame.routerLink"
-      />
-    }
+<div class="home-shell">
+  <div class="arcade-container">
+    <header class="hero-header">
+      <div class="brand-row">
+        <img
+          class="brand-logo"
+          ngSrc="img/logo-arcade.svg"
+          width="74"
+          height="62"
+          priority
+          alt="Logo RSS Arcade"
+        />
+        <div class="brand-heading">
+          <h1 class="title">RSS Arcade</h1>
+          <p class="subtitle">
+            Coletânea interativa de jogos clássicos desenvolvidos nativamente em Angular
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="games-grid">
+      @for (cardGame of cardsGames; track cardGame.title) {
+        <app-card-game
+          [routerLink]="cardGame.routerLink || ''"
+          [icon]="cardGame.icon"
+          [title]="cardGame.title"
+          [description]="cardGame.description"
+          [variant]="cardGame.variant"
+          [disabled]="!cardGame.routerLink"
+        />
+      }
+    </main>
   </div>
+
+  <footer class="app-footer">
+    <div class="footer-copy">
+      <span>
+        &copy; {{ currentYear }} <strong>RSS Arcade</strong>
+        <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos reservados.
+      </span>
+      <span class="footer-author">
+        Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+      </span>
+    </div>
+
+    <div class="footer-links">
+      <a href="mailto:rodrigoss.br@gmail.com">rodrigoss.br&#64;gmail.com</a>
+      <a href="https://github.com/rodrigossbr/rss-arcade" target="_blank" rel="noopener">GitHub</a>
+      <a
+        href="https://github.com/rodrigossbr/rss-arcade/blob/master/LICENSE"
+        target="_blank"
+        rel="noopener"
+      >
+        Licença MIT
+      </a>
+    </div>
+  </footer>
 </div>

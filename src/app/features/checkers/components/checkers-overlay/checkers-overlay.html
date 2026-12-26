@@ -1,0 +1,23 @@
+@if (game.status() === 'IDLE') {
+  <div class="overlay start-screen" role="dialog" aria-label="Início do jogo de Damas">
+    <h1>DAMAS</h1>
+    <p>Damas Brasileiras com IA Minimax</p>
+    <app-checkers-settings />
+    <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
+      JOGAR AGORA
+    </button>
+  </div>
+}
+
+@if (game.status() === 'GAME_OVER') {
+  <div class="overlay game-over-screen" role="dialog" aria-label="Fim da partida de Damas">
+    <h2 [class.victory]="game.winner() === 'player'" [class.defeat]="game.winner() === 'opponent'">
+      {{ resultTitle() }}
+    </h2>
+    <p>{{ resultSubtitle() }}</p>
+    <app-checkers-settings />
+    <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
+      JOGAR NOVAMENTE
+    </button>
+  </div>
+}

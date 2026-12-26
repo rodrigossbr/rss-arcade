@@ -51,6 +51,11 @@ $active-bg: rgba(var(--primary-500-rgb), 0.1);
   }
 }
 
+:host-context(body.light-theme) .btn-toggle.active {
+  border-color: var(--primary-700);
+  color: var(--primary-700);
+}
+
 :host-context(body.arcade-theme) .btn-toggle {
   &.active {
     text-shadow: var(--glow-primary);

@@ -1,0 +1,50 @@
+<div class="settings">
+  <div class="setting-row" role="group" aria-label="Modo de jogo">
+    <button
+      type="button"
+      class="btn-toggle"
+      [class.active]="game.mode() === 'ai'"
+      [attr.aria-pressed]="game.mode() === 'ai'"
+      (click)="selectMode('ai')"
+    >
+      VS IA
+    </button>
+    <button
+      type="button"
+      class="btn-toggle"
+      [class.active]="game.mode() === 'pvp'"
+      [attr.aria-pressed]="game.mode() === 'pvp'"
+      (click)="selectMode('pvp')"
+    >
+      2 Jogadores
+    </button>
+  </div>
+
+  @if (game.mode() === 'ai') {
+    <div class="setting-row" role="group" aria-label="Dificuldade da IA">
+      @for (option of difficulties; track option.value) {
+        <button
+          type="button"
+          class="btn-toggle compact"
+          [class.active]="game.difficulty() === option.value"
+          [attr.aria-pressed]="game.difficulty() === option.value"
+          (click)="selectDifficulty(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="setting-row">
+    <button
+      type="button"
+      class="btn-toggle"
+      [class.muted]="game.isMuted()"
+      [attr.aria-pressed]="game.isMuted()"
+      (click)="game.toggleMute()"
+    >
+      Som: {{ game.isMuted() ? 'OFF' : 'ON' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+$bg-stat: var(--neutral-100);
+$border-stat: var(--neutral-300);
+$text-label: var(--neutral-500);
+$text-value: var(--neutral-900);
+$color-primary: var(--primary-500);
+$color-accent: var(--accent-500);
+$color-warn: var(--warn-500);
+
+:host {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  .hud {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: $bg-stat;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $border-stat;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+
+    .label {
+      font-size: 0.7rem;
+      color: $text-label;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: $text-value;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turn-text {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    &.active-turn {
+      border-color: $color-primary;
+      box-shadow: 0 0 12px rgba(var(--primary-500-rgb), 0.35);
+    }
+
+    &.player .value {
+      color: $color-primary;
+    }
+
+    &.opponent .value {
+      color: $color-warn;
+    }
+
+    &.record {
+      border-color: $color-accent;
+
+      .value {
+        color: $color-accent;
+      }
+    }
+
+    &.capture-alert {
+      border-color: $color-warn;
+
+      .value {
+        color: $color-warn;
+      }
+    }
+  }
+
+  .actions-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .action-btn {
+    background: $bg-stat;
+    color: $text-value;
+    border: 1px solid $border-stat;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &.muted {
+      opacity: 0.65;
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  :host .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

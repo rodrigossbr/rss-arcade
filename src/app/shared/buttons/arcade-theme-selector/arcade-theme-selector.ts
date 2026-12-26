@@ -15,9 +15,9 @@ export class ArcadeThemeSelector {
   private readonly themeService = inject(ThemeService);
 
   protected readonly themes = [
-    { id: ThemeEnum.arcadeTheme, label: 'Modo Arcade', color: '#ff0055' },
-    { id: ThemeEnum.darkTheme, label: 'Modo Escuro', color: '#3f51b5' },
-    { id: ThemeEnum.lightTheme, label: 'Modo Claro', color: '#ffffff' },
+    { id: ThemeEnum.arcadeTheme, label: 'Modo Arcade', color: '#0ea5e9' },
+    { id: ThemeEnum.darkTheme, label: 'Modo Escuro', color: '#1d4ed8' },
+    { id: ThemeEnum.lightTheme, label: 'Modo Claro', color: '#f3f6fb' },
   ];
 
   protected readonly currentTheme$ = this.themeService.state$;

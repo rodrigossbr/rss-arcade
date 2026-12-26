@@ -1,0 +1,46 @@
+<div class="board-wrapper">
+  <div class="sr-only" aria-live="polite" aria-atomic="true">
+    {{ game.statusAnnouncement() }}
+  </div>
+
+  <div class="grid-board" role="grid" aria-label="Tabuleiro de Damas 8 por 8">
+    @for (cell of cells(); track cell.key) {
+      <button
+        type="button"
+        class="square"
+        [class.dark]="cell.isDark"
+        [class.light]="!cell.isDark"
+        [class.selected]="cell.isSelected"
+        [class.valid-target]="cell.isValidTarget"
+        [class.capture-target]="cell.isCaptureTarget"
+        [class.last-move]="cell.isLastMove"
+        [class.interactive]="cell.isInteractive"
+        [disabled]="!cell.isDark"
+        [attr.aria-label]="cell.ariaLabel"
+        [attr.aria-pressed]="cell.isSelected"
+        (click)="onCellClick(cell)"
+      >
+        @if (cell.piece; as piece) {
+          <span
+            class="piece"
+            [class.player]="piece.color === 'player'"
+            [class.opponent]="piece.color === 'opponent'"
+            [class.king]="piece.isKing"
+            [class.must-capture]="cell.isMustCapturePiece"
+            aria-hidden="true"
+          >
+            @if (piece.isKing) {
+              <span class="crown">♛</span>
+            }
+          </span>
+        }
+
+        @if (cell.isValidTarget) {
+          <span class="move-dot" [class.capture]="cell.isCaptureTarget" aria-hidden="true"></span>
+        }
+      </button>
+    }
+  </div>
+
+  <app-checkers-overlay />
+</div>

@@ -1,5 +1,5 @@
-$overlay-bg: rgba(var(--neutral-50-rgb, 0, 0, 0), 0.85);
-$text-main: var(--primary-50);
+$overlay-bg: rgba(var(--neutral-50-rgb, 0, 0, 0), 0.88);
+$text-main: var(--neutral-900);
 $text-muted: var(--neutral-500);
 $color-warn: var(--warn-500);
 $color-primary: var(--primary-500);
@@ -65,14 +65,14 @@ $color-primary: var(--primary-500);
     }
 
     .btn-primary {
-      background: $color-primary;
+      background: var(--brand-gradient);
       color: var(--primary-contrast);
       border: none;
-      box-shadow: 0 4px 15px rgba(var(--primary-500-rgb), 0.3);
+      box-shadow: 0 6px 18px rgba(var(--primary-500-rgb), 0.35);
 
       &:hover {
-        filter: brightness(1.1);
-        box-shadow: 0 6px 20px rgba(var(--primary-500-rgb), 0.5);
+        filter: brightness(1.08);
+        box-shadow: 0 8px 22px rgba(var(--primary-500-rgb), 0.5);
       }
     }
 

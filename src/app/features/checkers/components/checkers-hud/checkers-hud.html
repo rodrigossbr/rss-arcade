@@ -1,0 +1,60 @@
+<div class="hud">
+  <div class="stats-row">
+    <div
+      class="stat-box player"
+      [class.active-turn]="game.currentTurn() === 'player' && game.status() === 'PLAYING'"
+    >
+      <span class="label">CLARAS</span>
+      <span class="value">{{ game.pieceCounts().player }}</span>
+    </div>
+
+    <div class="stat-box turn" [class.capture-alert]="game.mustCapture()">
+      <span class="label">TURNO</span>
+      <span class="value turn-text">{{ turnLabel() }}</span>
+    </div>
+
+    <div
+      class="stat-box opponent"
+      [class.active-turn]="game.currentTurn() === 'opponent' && game.status() === 'PLAYING'"
+    >
+      <span class="label">{{ opponentLabel() }}</span>
+      <span class="value">{{ game.pieceCounts().opponent }}</span>
+    </div>
+
+    <div class="stat-box record">
+      <span class="label">VITÓRIAS</span>
+      <span class="value">{{ game.playerWins() }}</span>
+    </div>
+  </div>
+
+  <div class="actions-row">
+    <button
+      type="button"
+      class="action-btn"
+      [disabled]="!game.canUndo()"
+      (click)="game.undoMove()"
+      aria-label="Desfazer última jogada"
+    >
+      ↶ DESFAZER
+    </button>
+    <button
+      type="button"
+      class="action-btn"
+      [disabled]="game.status() === 'IDLE'"
+      (click)="game.startGame()"
+      aria-label="Reiniciar partida"
+    >
+      ↻ REINICIAR
+    </button>
+    <button
+      type="button"
+      class="action-btn"
+      [class.muted]="game.isMuted()"
+      [attr.aria-pressed]="game.isMuted()"
+      (click)="game.toggleMute()"
+      aria-label="Alternar som"
+    >
+      {{ game.isMuted() ? '🔇 SOM OFF' : '🔊 SOM ON' }}
+    </button>
+  </div>
+</div>

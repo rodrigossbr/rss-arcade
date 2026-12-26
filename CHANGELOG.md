@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- **Checkers (Damas Brasileiras)** lazy-loaded game feature (`/checkers`) with full Brazilian Checkers rules (mandatory capture with majority rule, backward captures for regular pieces, multi-jump chains, flying kings, and 40-move draw detection).
+- **Minimax + Alpha-Beta Pruning AI (`CheckersAiService`)** with 3 difficulty levels (Fácil, Médio, Difícil), move ordering, positional heuristics, and local 2-player mode (`VS IA` / `2 Jogadores`).
+- **Checkers Undo history, persisted stats (`CheckersSettingsStore`), synthesized Web Audio SFX (`CheckersAudioService`), and WCAG AA accessible 8×8 board** with keyboard shortcuts (`Z`, `Esc`).
+- **RSS Brand Visual Identity** across all 3 dynamic themes (Arcade, Dark, Light): vector logo (`public/img/logo-arcade.svg`) and favicon (`public/favicon.svg`) featuring the signature `{ }` braces and royal-cobalt → cyan → emerald gradient wave, standardized Home header/footer with dynamic version badge from `package.json`, and refreshed cards/buttons/overlays.
+- **Upcoming Tetris teaser** preserved in the "Em Breve" Home dashboard card.
+
+### Fixed
+- **Light-theme contrast** on Snake overlay headings (`$text-main: var(--neutral-900)`), Snake active settings toggles, and River Raid fuel tank labels.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added
@@ -57,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release of **Rodrigo's Arcade** with **Snake Classic**, **River Raid (Atari Tribute)**, Arcade/Dark/Light theme switcher, audio engine, and retro dashboard.
 
-[Unreleased]: https://github.com/rodrigossbr/rss-arcade/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/rodrigossbr/rss-arcade/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/rodrigossbr/rss-arcade/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rodrigossbr/rss-arcade/releases/tag/v1.0.0
 [0.0.1]: https://github.com/rodrigossbr/rss-arcade/releases/tag/v0.0.1

@@ -18,7 +18,28 @@ describe('HomeComponent', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create and display playable games alongside the upcoming Tetris card', () => {
     expect(component).toBeTruthy();
+
+    const cards = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('app-card-game'),
+    );
+    expect(cards).toHaveLength(4);
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('RSS Arcade');
+    expect(text).toContain('Snake Game');
+    expect(text).toContain('River Raid Game');
+    expect(text).toContain('Damas');
+    expect(text).toContain('Em Breve');
+    expect(text).toContain('Tetris');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('img[src="img/logo-arcade.svg"]'),
+    ).toBeTruthy();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector(
+        'a[href="https://github.com/rodrigossbr/rss-arcade/blob/master/LICENSE"]',
+      ),
+    ).toBeTruthy();
   });
 });

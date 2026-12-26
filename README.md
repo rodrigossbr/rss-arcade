@@ -5,7 +5,7 @@
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-  [![Version](https://img.shields.io/badge/Version-1.1.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/Version-1.2.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)

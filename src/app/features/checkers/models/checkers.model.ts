@@ -52,3 +52,19 @@ export interface CheckersHistorySnapshot {
   readonly capturedByPlayer: number;
   readonly capturedByOpponent: number;
 }
+
+export interface BoardCellView {
+  readonly key: string;
+  readonly row: number;
+  readonly col: number;
+  readonly coord: string;
+  readonly isDark: boolean;
+  readonly piece: Piece | null;
+  readonly isSelected: boolean;
+  readonly isValidTarget: boolean;
+  readonly isCaptureTarget: boolean;
+  readonly isMustCapturePiece: boolean;
+  readonly isLastMove: boolean;
+  readonly isInteractive: boolean;
+  readonly ariaLabel: string;
+}

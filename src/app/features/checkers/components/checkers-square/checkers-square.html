@@ -1,0 +1,35 @@
+@let currentCell = cell();
+<button
+  type="button"
+  class="square"
+  [class.dark]="currentCell.isDark"
+  [class.light]="!currentCell.isDark"
+  [class.selected]="currentCell.isSelected"
+  [class.valid-target]="currentCell.isValidTarget"
+  [class.capture-target]="currentCell.isCaptureTarget"
+  [class.last-move]="currentCell.isLastMove"
+  [class.interactive]="currentCell.isInteractive"
+  [disabled]="!currentCell.isDark"
+  [attr.aria-label]="currentCell.ariaLabel"
+  [attr.aria-pressed]="currentCell.isSelected"
+  (click)="onClick()"
+>
+  @if (currentCell.piece; as piece) {
+    <span
+      class="piece"
+      [class.player]="piece.color === 'player'"
+      [class.opponent]="piece.color === 'opponent'"
+      [class.king]="piece.isKing"
+      [class.must-capture]="currentCell.isMustCapturePiece"
+      aria-hidden="true"
+    >
+      @if (piece.isKing) {
+        <span class="crown">♛</span>
+      }
+    </span>
+  }
+
+  @if (currentCell.isValidTarget) {
+    <span class="move-dot" [class.capture]="currentCell.isCaptureTarget" aria-hidden="true"></span>
+  }
+</button>

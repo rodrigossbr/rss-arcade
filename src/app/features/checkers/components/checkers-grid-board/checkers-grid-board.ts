@@ -1,29 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
-import { BOARD_SIZE, Piece } from '../../models/checkers.model';
+import { BOARD_SIZE, BoardCellView, Piece } from '../../models/checkers.model';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 import { CheckersOverlay } from '../checkers-overlay/checkers-overlay';
+import { CheckersSquare } from '../checkers-square/checkers-square';
 
 const COL_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
 
-export interface BoardCellView {
-  readonly key: string;
-  readonly row: number;
-  readonly col: number;
-  readonly coord: string;
-  readonly isDark: boolean;
-  readonly piece: Piece | null;
-  readonly isSelected: boolean;
-  readonly isValidTarget: boolean;
-  readonly isCaptureTarget: boolean;
-  readonly isMustCapturePiece: boolean;
-  readonly isLastMove: boolean;
-  readonly isInteractive: boolean;
-  readonly ariaLabel: string;
-}
-
 @Component({
   selector: 'app-checkers-grid-board',
-  imports: [CheckersOverlay],
+  imports: [CheckersOverlay, CheckersSquare],
   templateUrl: './checkers-grid-board.html',
   styleUrl: './checkers-grid-board.scss',
 })
@@ -83,9 +68,6 @@ export class CheckersGridBoard {
   });
 
   protected onCellClick(cell: BoardCellView): void {
-    if (!cell.isDark) {
-      return;
-    }
     this.game.selectCell(cell.row, cell.col);
   }
 

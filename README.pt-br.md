@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/img/logo-arcade.svg" alt="RSS Arcade" width="160" />
+  <img src="./public/img/logo-with-name.svg" alt="RSS Arcade" width="240" />
   <h1>RSS Arcade</h1>
   <p><strong>Portfólio interativo de jogos retrô desenvolvidos nativamente no navegador com Angular moderno, gerenciamento de estado reativo, IA Minimax e renderização em tempo real a 60 FPS</strong></p>
 

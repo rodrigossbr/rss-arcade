@@ -1,9 +1,11 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { I18nService } from '@core/i18n/i18n.service';
 import { CardGame, CardGameVariant } from '@feature/home/components/card-game/card-game';
 import packageJson from '../../../../../../package.json';
 
 interface CardGameDef {
+  key: string;
   title: string;
   description: string;
   icon: string;
@@ -18,36 +20,44 @@ interface CardGameDef {
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  protected readonly i18n = inject(I18nService);
   protected readonly appVersion = packageJson.version;
   protected readonly currentYear = new Date().getFullYear();
 
-  protected readonly cardsGames: CardGameDef[] = [
-    {
-      title: 'Snake Game',
-      description: 'O clássico. Coma, cresça e sobreviva!',
-      icon: '🐍',
-      variant: 'snake-card',
-      routerLink: '/snake',
-    },
-    {
-      title: 'River Raid Game',
-      description: 'O clássico de aviões do Atari!',
-      icon: '✈️',
-      variant: 'river-raid-card',
-      routerLink: '/river-raid',
-    },
-    {
-      title: 'Damas',
-      description: 'Damas Brasileiras contra IA Minimax ou 2 jogadores!',
-      icon: '♟️',
-      variant: 'checkers-card',
-      routerLink: '/checkers',
-    },
-    {
-      title: 'Em Breve',
-      description: 'Próximo lançamento: Tetris está em desenvolvimento!',
-      icon: '🔒',
-      variant: 'space-invaders-card',
-    },
-  ];
+  protected readonly cardsGames = computed<readonly CardGameDef[]>(() => {
+    const cards = this.i18n.t().home.cards;
+    return [
+      {
+        key: 'snake',
+        title: cards.snakeTitle,
+        description: cards.snakeDesc,
+        icon: '🐍',
+        variant: 'snake-card',
+        routerLink: '/snake',
+      },
+      {
+        key: 'river-raid',
+        title: cards.riverTitle,
+        description: cards.riverDesc,
+        icon: '✈️',
+        variant: 'river-raid-card',
+        routerLink: '/river-raid',
+      },
+      {
+        key: 'checkers',
+        title: cards.checkersTitle,
+        description: cards.checkersDesc,
+        icon: '♟️',
+        variant: 'checkers-card',
+        routerLink: '/checkers',
+      },
+      {
+        key: 'upcoming',
+        title: cards.upcomingTitle,
+        description: cards.upcomingDesc,
+        icon: '🔒',
+        variant: 'space-invaders-card',
+      },
+    ];
+  });
 }

@@ -1,6 +1,21 @@
-<div class="theme-container" role="group" aria-label="Seleção de tema">
+<div class="theme-container" role="group" [attr.aria-label]="i18n.t().themeSelector.groupAria">
+  <button
+    type="button"
+    class="lang-btn"
+    (click)="i18n.toggleLang()"
+    [attr.aria-label]="i18n.t().langToggleAria"
+    [rss-tooltip]="i18n.t().langToggleTitle"
+    rss-tooltip-pos="bottom"
+  >
+    <span [class.lang-active]="i18n.isPt()">PT</span>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <span [class.lang-active]="!i18n.isPt()">EN</span>
+  </button>
+
+  <span class="selector-divider" aria-hidden="true"></span>
+
   @let currentTheme = (currentTheme$ | async)?.current;
-  @for (theme of themes; track theme.id) {
+  @for (theme of themes(); track theme.id) {
     <button
       type="button"
       class="theme-item"

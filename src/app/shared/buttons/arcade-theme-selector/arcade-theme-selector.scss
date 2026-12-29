@@ -16,6 +16,45 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
   }
 
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--neutral-600);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-500);
+      outline-offset: 2px;
+    }
+
+    &:hover {
+      color: var(--primary-500);
+    }
+  }
+
+  .lang-sep {
+    opacity: 0.35;
+  }
+
+  .lang-active {
+    color: var(--primary-500);
+  }
+
+  .selector-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--border-ui);
+  }
+
   .theme-item {
     position: relative;
     cursor: pointer;

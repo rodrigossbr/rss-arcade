@@ -4,17 +4,21 @@
       @if (engine.status() === 'IDLE') {
         <h1 class="title-neon">RIVER RAID</h1>
       } @else if (engine.status() === 'GAME_OVER') {
-        <h1 class="title-crash">DESTRUÍDO!</h1>
+        <h1 class="title-crash">{{ i18n.t().riverRaid.destroyed }}</h1>
         <div class="final-score">
-          <small>PONTUAÇÃO FINAL</small>
+          <small>{{ i18n.t().riverRaid.finalScore }}</small>
           <span>{{ engine.score() }}</span>
-          <small>RECORDE: {{ engine.highScore() }}</small>
+          <small>{{ i18n.t().riverRaid.highScore }}: {{ engine.highScore() }}</small>
         </div>
       }
 
       <div class="overlay-actions">
         <button #btnAction type="button" class="btn-start" (click)="engine.startGame()">
-          {{ engine.status() === 'IDLE' ? 'INICIAR MISSÃO' : 'TENTAR DE NOVO' }}
+          {{
+            engine.status() === 'IDLE'
+              ? i18n.t().riverRaid.startMission
+              : i18n.t().riverRaid.tryAgain
+          }}
         </button>
 
         <button
@@ -24,7 +28,7 @@
           [attr.aria-pressed]="engine.isMuted()"
           (click)="engine.toggleMute()"
         >
-          Som: {{ engine.isMuted() ? 'OFF' : 'ON' }}
+          {{ i18n.t().riverRaid.sound }}: {{ engine.isMuted() ? 'OFF' : 'ON' }}
         </button>
       </div>
 

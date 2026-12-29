@@ -12,15 +12,13 @@
         />
         <div class="brand-heading">
           <h1 class="title">RSS Arcade</h1>
-          <p class="subtitle">
-            Coletânea interativa de jogos clássicos desenvolvidos nativamente em Angular
-          </p>
+          <p class="subtitle">{{ i18n.t().home.subtitle }}</p>
         </div>
       </div>
     </header>
 
     <main class="games-grid">
-      @for (cardGame of cardsGames; track cardGame.title) {
+      @for (cardGame of cardsGames(); track cardGame.key) {
         <app-card-game
           [routerLink]="cardGame.routerLink || ''"
           [icon]="cardGame.icon"
@@ -37,10 +35,11 @@
     <div class="footer-copy">
       <span>
         &copy; {{ currentYear }} <strong>RSS Arcade</strong>
-        <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos reservados.
+        <span class="footer-version">v{{ appVersion }}</span> &bull;
+        {{ i18n.t().home.allRightsReserved }}
       </span>
       <span class="footer-author">
-        Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+        {{ i18n.t().home.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
       </span>
     </div>
 
@@ -52,7 +51,7 @@
         target="_blank"
         rel="noopener"
       >
-        Licença MIT
+        {{ i18n.t().home.mitLicense }}
       </a>
     </div>
   </footer>

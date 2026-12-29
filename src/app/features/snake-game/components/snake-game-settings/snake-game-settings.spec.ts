@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { I18nService } from '@core/i18n/i18n.service';
 import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-engine/snake-game-engine.service';
 import { SnakeGameSettings } from './snake-game-settings';
 
@@ -13,6 +14,7 @@ describe('SnakeGameSettings', () => {
       imports: [SnakeGameSettings],
     }).compileComponents();
 
+    TestBed.inject(I18nService).setLang('pt');
     game = TestBed.inject(SnakeGameEngineService);
     fixture = TestBed.createComponent(SnakeGameSettings);
     component = fixture.componentInstance;

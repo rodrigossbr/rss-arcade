@@ -1,4 +1,5 @@
 import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { I18nService } from '@core/i18n/i18n.service';
 import { RiverRaidControlsHint } from '@feature/river-raid/components/river-raid-controls-hint/river-raid-controls-hint';
 import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine/river-raid-engine.service';
 
@@ -10,6 +11,7 @@ import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-
 })
 export class RiverRaidOverlay {
   protected readonly engine = inject(RiverRaidEngineService);
+  protected readonly i18n = inject(I18nService);
 
   @ViewChild('btnAction')
   protected set focusBtn(btn: ElementRef<HTMLButtonElement> | undefined) {

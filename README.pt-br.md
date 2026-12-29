@@ -6,7 +6,7 @@
   <p><a href="./README.md">Read in English</a></p>
 
   [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.2.0-brightgreen?style=flat-square)](./CHANGELOG.md)
-  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/)
+  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=pt)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![SCSS](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com/)
@@ -29,7 +29,7 @@ O **RSS Arcade** é um portfólio interativo de jogos retrô desenvolvidos nativ
 
 Jogue diretamente no navegador pelo **GitHub Pages**:
 
-👉 **https://rodrigossbr.github.io/rss-arcade/**
+👉 **https://rodrigossbr.github.io/rss-arcade/?lang=pt**
 
 ---
 

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { I18nService } from '@core/i18n/i18n.service';
 import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine/river-raid-engine.service';
 import { RiverRaidOverlay } from './river-raid-overlay';
 
@@ -13,6 +14,7 @@ describe('RiverRaidOverlay', () => {
       imports: [RiverRaidOverlay],
     }).compileComponents();
 
+    TestBed.inject(I18nService).setLang('pt');
     engine = TestBed.inject(RiverRaidEngineService);
     fixture = TestBed.createComponent(RiverRaidOverlay);
     component = fixture.componentInstance;

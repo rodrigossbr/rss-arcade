@@ -6,7 +6,7 @@
     [class.active]="game.hasWallCollision()"
     [attr.aria-pressed]="game.hasWallCollision()"
   >
-    Paredes: {{ game.hasWallCollision() ? 'ON' : 'OFF' }}
+    {{ i18n.t().snake.walls }}: {{ game.hasWallCollision() ? 'ON' : 'OFF' }}
   </button>
 
   <button
@@ -16,6 +16,6 @@
     [class.muted]="game.isMuted()"
     [attr.aria-pressed]="game.isMuted()"
   >
-    Som: {{ game.isMuted() ? 'OFF' : 'ON' }}
+    {{ i18n.t().snake.sound }}: {{ game.isMuted() ? 'OFF' : 'ON' }}
   </button>
 </div>

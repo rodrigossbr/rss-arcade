@@ -4,12 +4,12 @@
       class="stat-box player"
       [class.active-turn]="game.currentTurn() === 'player' && game.status() === 'PLAYING'"
     >
-      <span class="label">CLARAS</span>
+      <span class="label">{{ i18n.t().checkers.lightPieces }}</span>
       <span class="value">{{ game.pieceCounts().player }}</span>
     </div>
 
     <div class="stat-box turn" [class.capture-alert]="game.mustCapture()">
-      <span class="label">TURNO</span>
+      <span class="label">{{ i18n.t().checkers.turn }}</span>
       <span class="value turn-text">{{ turnLabel() }}</span>
     </div>
 
@@ -22,7 +22,7 @@
     </div>
 
     <div class="stat-box record">
-      <span class="label">VITÓRIAS</span>
+      <span class="label">{{ i18n.t().checkers.wins }}</span>
       <span class="value">{{ game.playerWins() }}</span>
     </div>
   </div>
@@ -33,18 +33,18 @@
       class="action-btn"
       [disabled]="!game.canUndo()"
       (click)="game.undoMove()"
-      aria-label="Desfazer última jogada"
+      [attr.aria-label]="i18n.t().checkers.undoAria"
     >
-      ↶ DESFAZER
+      {{ i18n.t().checkers.undoBtn }}
     </button>
     <button
       type="button"
       class="action-btn"
       [disabled]="game.status() === 'IDLE'"
       (click)="game.startGame()"
-      aria-label="Reiniciar partida"
+      [attr.aria-label]="i18n.t().checkers.restartAria"
     >
-      ↻ REINICIAR
+      {{ i18n.t().checkers.restartBtn }}
     </button>
     <button
       type="button"
@@ -52,9 +52,9 @@
       [class.muted]="game.isMuted()"
       [attr.aria-pressed]="game.isMuted()"
       (click)="game.toggleMute()"
-      aria-label="Alternar som"
+      [attr.aria-label]="i18n.t().checkers.toggleSoundAria"
     >
-      {{ game.isMuted() ? '🔇 SOM OFF' : '🔊 SOM ON' }}
+      {{ game.isMuted() ? i18n.t().checkers.soundOffBtn : i18n.t().checkers.soundOnBtn }}
     </button>
   </div>
 </div>

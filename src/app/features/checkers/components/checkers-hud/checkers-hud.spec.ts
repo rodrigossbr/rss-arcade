@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { I18nService } from '@core/i18n/i18n.service';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 import { CheckersHud } from './checkers-hud';
 
@@ -12,6 +13,7 @@ describe('CheckersHud', () => {
       imports: [CheckersHud],
     }).compileComponents();
 
+    TestBed.inject(I18nService).setLang('pt');
     engine = TestBed.inject(CheckersEngineService);
     fixture = TestBed.createComponent(CheckersHud);
     await fixture.whenStable();

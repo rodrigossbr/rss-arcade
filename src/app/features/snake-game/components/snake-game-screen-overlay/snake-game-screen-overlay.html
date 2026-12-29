@@ -1,19 +1,19 @@
 @if (game.status() === 'IDLE') {
   <div class="overlay start-screen">
     <h1>SNAKE</h1>
-    <p>Use as setas para mover</p>
+    <p>{{ i18n.t().snake.startHint }}</p>
     <app-snake-game-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      JOGAR AGORA
+      {{ i18n.t().snake.playNow }}
     </button>
   </div>
 }
 
 @if (game.status() === 'PAUSED') {
   <div class="overlay paused-screen">
-    <h2>PAUSADO</h2>
+    <h2>{{ i18n.t().snake.paused }}</h2>
     <button #btnAction type="button" class="btn-secondary" (click)="game.pauseGame()">
-      CONTINUAR
+      {{ i18n.t().snake.resume }}
     </button>
   </div>
 }
@@ -21,21 +21,21 @@
 @if (game.status() === 'GAME_OVER') {
   <div class="overlay game-over-screen">
     <h2>GAME OVER</h2>
-    <p>Pontuação Final: {{ game.score() }}</p>
+    <p>{{ i18n.t().snake.finalScore }}: {{ game.score() }}</p>
     <app-snake-game-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      TENTAR DE NOVO
+      {{ i18n.t().snake.tryAgain }}
     </button>
   </div>
 }
 
 @if (game.status() === 'WON') {
   <div class="overlay game-over-screen">
-    <h2>VOCÊ VENCEU!</h2>
-    <p>Pontuação Final: {{ game.score() }}</p>
+    <h2>{{ i18n.t().snake.youWin }}</h2>
+    <p>{{ i18n.t().snake.finalScore }}: {{ game.score() }}</p>
     <app-snake-game-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      JOGAR NOVAMENTE
+      {{ i18n.t().snake.playAgain }}
     </button>
   </div>
 }

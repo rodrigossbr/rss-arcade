@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { I18nService } from '@core/i18n/i18n.service';
 import { BOARD_SIZE, BoardCellView, Piece } from '../../models/checkers.model';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 import { CheckersOverlay } from '../checkers-overlay/checkers-overlay';
@@ -14,6 +15,7 @@ const COL_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
 })
 export class CheckersGridBoard {
   protected readonly game = inject(CheckersEngineService);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly cells = computed<readonly BoardCellView[]>(() => {
     const board = this.game.board();

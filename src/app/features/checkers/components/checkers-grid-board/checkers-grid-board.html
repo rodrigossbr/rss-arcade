@@ -3,7 +3,7 @@
     {{ game.statusAnnouncement() }}
   </div>
 
-  <div class="grid-board" role="grid" aria-label="Tabuleiro de Damas 8 por 8">
+  <div class="grid-board" role="grid" [attr.aria-label]="i18n.t().checkers.boardAria">
     @for (cell of cells(); track cell.key) {
       <app-checkers-square [cell]="cell" (cellClick)="onCellClick($event)" />
     }

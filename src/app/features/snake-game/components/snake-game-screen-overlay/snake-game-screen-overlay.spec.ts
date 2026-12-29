@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { I18nService } from '@core/i18n/i18n.service';
 import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-engine/snake-game-engine.service';
 import { SnakeGameScreenOverlay } from './snake-game-screen-overlay';
 
@@ -13,6 +14,7 @@ describe('SnakeGameScreenOverlay', () => {
       imports: [SnakeGameScreenOverlay],
     }).compileComponents();
 
+    TestBed.inject(I18nService).setLang('pt');
     game = TestBed.inject(SnakeGameEngineService);
     fixture = TestBed.createComponent(SnakeGameScreenOverlay);
     component = fixture.componentInstance;

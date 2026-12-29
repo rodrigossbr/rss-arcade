@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { I18nService } from '@core/i18n/i18n.service';
 import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine/river-raid-engine.service';
 
 @Component({
@@ -9,6 +10,7 @@ import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-
 })
 export class RiverRaidHud {
   protected readonly engine = inject(RiverRaidEngineService);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly formattedScore = computed(() => {
     return this.engine.score().toString().padStart(6, '0');

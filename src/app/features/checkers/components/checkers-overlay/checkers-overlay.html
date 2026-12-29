@@ -1,23 +1,31 @@
 @if (game.status() === 'IDLE') {
-  <div class="overlay start-screen" role="dialog" aria-label="Início do jogo de Damas">
-    <h1>DAMAS</h1>
-    <p>Damas Brasileiras com IA Minimax</p>
+  <div
+    class="overlay start-screen"
+    role="dialog"
+    [attr.aria-label]="i18n.t().checkers.startDialogAria"
+  >
+    <h1>{{ i18n.t().checkers.title }}</h1>
+    <p>{{ i18n.t().checkers.subtitle }}</p>
     <app-checkers-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      JOGAR AGORA
+      {{ i18n.t().checkers.playNow }}
     </button>
   </div>
 }
 
 @if (game.status() === 'GAME_OVER') {
-  <div class="overlay game-over-screen" role="dialog" aria-label="Fim da partida de Damas">
+  <div
+    class="overlay game-over-screen"
+    role="dialog"
+    [attr.aria-label]="i18n.t().checkers.gameOverDialogAria"
+  >
     <h2 [class.victory]="game.winner() === 'player'" [class.defeat]="game.winner() === 'opponent'">
       {{ resultTitle() }}
     </h2>
     <p>{{ resultSubtitle() }}</p>
     <app-checkers-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      JOGAR NOVAMENTE
+      {{ i18n.t().checkers.playAgain }}
     </button>
   </div>
 }

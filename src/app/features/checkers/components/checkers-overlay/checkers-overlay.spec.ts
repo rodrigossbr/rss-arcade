@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { I18nService } from '@core/i18n/i18n.service';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 import { CheckersOverlay } from './checkers-overlay';
 
@@ -12,6 +13,7 @@ describe('CheckersOverlay', () => {
       imports: [CheckersOverlay],
     }).compileComponents();
 
+    TestBed.inject(I18nService).setLang('pt');
     engine = TestBed.inject(CheckersEngineService);
     fixture = TestBed.createComponent(CheckersOverlay);
     await fixture.whenStable();

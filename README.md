@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/img/logo-with-name.svg" alt="RSS Arcade" width="240" />
+  <img src="./public/img/logo-with-name.png" alt="RSS Arcade" width="240" />
   <h1>RSS Arcade</h1>
   <p><strong>Interactive portfolio of classic retro games built natively in the browser with modern Angular, reactive state management, Minimax AI, and real-time 60 FPS rendering</strong></p>
 
@@ -91,9 +91,9 @@ Structured with focus on scalability and separation of concerns (Modular Monolit
 
 ```text
 public/
-├── favicon.svg            # RSS Arcade vector favicon
+├── favicon.png            # RSS Arcade brand favicon
 └── img/
-    └── logo-arcade.svg    # RSS Arcade vector brand mark
+    └── logo-arcade.png    # RSS Arcade brand mark
 src/
 ├── assets/sounds/         # Retro game audio assets (.ogg)
 ├── styles/                # Shared SCSS palettes (Arcade / Dark / Light)

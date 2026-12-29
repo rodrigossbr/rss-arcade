@@ -41,7 +41,7 @@ describe('HomeComponent', () => {
     expect(text).toContain('Em Breve');
     expect(text).toContain('Tetris');
     expect(
-      (fixture.nativeElement as HTMLElement).querySelector('img[src="img/logo-arcade.svg"]'),
+      (fixture.nativeElement as HTMLElement).querySelector('img[src="img/logo-arcade.png"]'),
     ).toBeTruthy();
     expect(
       (fixture.nativeElement as HTMLElement).querySelector(

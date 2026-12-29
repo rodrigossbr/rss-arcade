@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/img/logo-with-name.svg" alt="RSS Arcade" width="240" />
+  <img src="./public/img/logo-with-name.png" alt="RSS Arcade" width="240" />
   <h1>RSS Arcade</h1>
   <p><strong>Portfólio interativo de jogos retrô desenvolvidos nativamente no navegador com Angular moderno, gerenciamento de estado reativo, IA Minimax e renderização em tempo real a 60 FPS</strong></p>
 
@@ -91,9 +91,9 @@ O código foi estruturado focando em escalabilidade e separação de responsabil
 
 ```text
 public/
-├── favicon.svg            # Favicon vetorial do RSS Arcade
+├── favicon.png            # Favicon da marca RSS Arcade
 └── img/
-    └── logo-arcade.svg    # Logotipo vetorial da marca RSS Arcade
+    └── logo-arcade.png    # Logotipo da marca RSS Arcade
 src/
 ├── assets/sounds/         # Efeitos sonoros retrô (.ogg)
 ├── styles/                # Paletas SCSS compartilhadas (Arcade / Escuro / Claro)

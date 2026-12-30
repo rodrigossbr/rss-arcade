@@ -76,7 +76,7 @@ describe('RiverRaidAudioService', () => {
     service.play('shoot');
     service.play('explode');
     service.play('refuel');
-    service.play('lowFuel', 1000);
+    service.play('lowFuel', { now: 1000 });
     service.play('crash');
 
     expect(mockCtx.createOscillator).toHaveBeenCalled();
@@ -84,11 +84,11 @@ describe('RiverRaidAudioService', () => {
   });
 
   it('should throttle lowFuel beeps and respect global mute state', () => {
-    service.play('lowFuel', 1000);
-    service.play('lowFuel', 1200);
+    service.play('lowFuel', { now: 1000 });
+    service.play('lowFuel', { now: 1200 });
     expect(mockCtx.createOscillator).toHaveBeenCalledTimes(1);
 
-    service.play('lowFuel', 2000);
+    service.play('lowFuel', { now: 2000 });
     expect(mockCtx.createOscillator).toHaveBeenCalledTimes(2);
 
     service.toggleMute();

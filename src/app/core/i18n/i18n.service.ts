@@ -7,36 +7,6 @@ export interface ArcadeI18nState {
   lang: AppLang;
 }
 
-function parseLangParam(raw: string | null): AppLang | null {
-  if (!raw) {
-    return null;
-  }
-  const normalized = raw.trim().toLowerCase();
-  if (normalized === 'pt' || normalized.startsWith('pt-') || normalized.startsWith('pt_')) {
-    return 'pt';
-  }
-  if (normalized === 'en' || normalized.startsWith('en-') || normalized.startsWith('en_')) {
-    return 'en';
-  }
-  return null;
-}
-
-function detectUrlLang(doc: Document): AppLang | null {
-  const search = doc.defaultView?.location.search ?? '';
-  if (!search) {
-    return null;
-  }
-  return parseLangParam(new URLSearchParams(search).get('lang'));
-}
-
-function detectBrowserLang(): AppLang {
-  if (typeof navigator === 'undefined') {
-    return 'pt';
-  }
-  const browserLang = (navigator.language || '').toLowerCase();
-  return browserLang.startsWith('pt') ? 'pt' : 'en';
-}
-
 @Injectable({
   providedIn: 'root',
 })
@@ -55,7 +25,7 @@ export class I18nService extends StateStoreService<ArcadeI18nState> {
     });
 
     // Explicit `?lang=en` or `?lang=pt` from README links takes top priority over cached preference
-    const urlLang = detectUrlLang(this.document);
+    const urlLang = I18nService.detectUrlLang(this.document);
     if (urlLang !== null && urlLang !== this.state().lang) {
       this.updatePartialState({ lang: urlLang });
     }
@@ -66,7 +36,7 @@ export class I18nService extends StateStoreService<ArcadeI18nState> {
   }
 
   public override initialState(): ArcadeI18nState {
-    return { lang: detectBrowserLang() };
+    return { lang: I18nService.detectBrowserLang() };
   }
 
   public setLang(lang: AppLang): void {
@@ -88,5 +58,35 @@ export class I18nService extends StateStoreService<ArcadeI18nState> {
       url.searchParams.set('lang', lang);
       win.history.replaceState(win.history.state, '', url.toString());
     }
+  }
+
+  private static parseLangParam(raw: string | null): AppLang | null {
+    if (!raw) {
+      return null;
+    }
+    const normalized = raw.trim().toLowerCase();
+    if (normalized === 'pt' || normalized.startsWith('pt-') || normalized.startsWith('pt_')) {
+      return 'pt';
+    }
+    if (normalized === 'en' || normalized.startsWith('en-') || normalized.startsWith('en_')) {
+      return 'en';
+    }
+    return null;
+  }
+
+  private static detectUrlLang(doc: Document): AppLang | null {
+    const search = doc.defaultView?.location.search ?? '';
+    if (!search) {
+      return null;
+    }
+    return I18nService.parseLangParam(new URLSearchParams(search).get('lang'));
+  }
+
+  private static detectBrowserLang(): AppLang {
+    if (typeof navigator === 'undefined') {
+      return 'pt';
+    }
+    const browserLang = (navigator.language || '').toLowerCase();
+    return browserLang.startsWith('pt') ? 'pt' : 'en';
   }
 }

@@ -9,6 +9,7 @@ interface CardGameDef {
   title: string;
   description: string;
   icon: string;
+  badge?: string;
   variant: CardGameVariant;
   routerLink?: string;
 }
@@ -26,12 +27,14 @@ export class HomeComponent {
 
   protected readonly cardsGames = computed<readonly CardGameDef[]>(() => {
     const cards = this.i18n.t().home.cards;
+    const isPt = this.i18n.isPt();
     return [
       {
         key: 'snake',
         title: cards.snakeTitle,
         description: cards.snakeDesc,
         icon: '🐍',
+        badge: 'CLASSIC',
         variant: 'snake-card',
         routerLink: '/snake',
       },
@@ -40,14 +43,25 @@ export class HomeComponent {
         title: cards.riverTitle,
         description: cards.riverDesc,
         icon: '✈️',
+        badge: 'ATARI',
         variant: 'river-raid-card',
         routerLink: '/river-raid',
+      },
+      {
+        key: 'jungle-pit',
+        title: cards.junglePitTitle,
+        description: cards.junglePitDesc,
+        icon: '🌴',
+        badge: isPt ? '10 FASES' : '10 STAGES',
+        variant: 'jungle-pit-card',
+        routerLink: '/jungle-pit',
       },
       {
         key: 'checkers',
         title: cards.checkersTitle,
         description: cards.checkersDesc,
         icon: '♟️',
+        badge: isPt ? 'IA MINIMAX' : 'MINIMAX AI',
         variant: 'checkers-card',
         routerLink: '/checkers',
       },

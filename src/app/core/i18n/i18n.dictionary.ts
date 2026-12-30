@@ -22,6 +22,8 @@ export interface ArcadeDictionary {
       readonly riverDesc: string;
       readonly checkersTitle: string;
       readonly checkersDesc: string;
+      readonly junglePitTitle: string;
+      readonly junglePitDesc: string;
       readonly upcomingTitle: string;
       readonly upcomingDesc: string;
     };
@@ -99,6 +101,38 @@ export interface ArcadeDictionary {
     readonly hintUndo: string;
     readonly hintClear: string;
   };
+  readonly junglePit: {
+    readonly title: string;
+    readonly subtitle: string;
+    readonly score: string;
+    readonly highScore: string;
+    readonly stage: string;
+    readonly lives: string;
+    readonly time: string;
+    readonly relics: string;
+    readonly screen: string;
+    readonly startExpedition: string;
+    readonly continueStage: string;
+    readonly nextStage: string;
+    readonly retryStage: string;
+    readonly playAgain: string;
+    readonly resume: string;
+    readonly pause: string;
+    readonly paused: string;
+    readonly stageCleared: string;
+    readonly timeBonus: string;
+    readonly gameOver: string;
+    readonly victoryTitle: string;
+    readonly victorySubtitle: string;
+    readonly finalScore: string;
+    readonly selectStage: string;
+    readonly soundOn: string;
+    readonly soundOff: string;
+    readonly controlsDesktop: string;
+    readonly controlsShortcuts: string;
+    readonly canvasAria: string;
+    readonly stageNames: readonly string[];
+  };
 }
 
 export const ARCADE_DICTIONARY: Readonly<Record<AppLang, ArcadeDictionary>> = {
@@ -124,6 +158,8 @@ export const ARCADE_DICTIONARY: Readonly<Record<AppLang, ArcadeDictionary>> = {
         riverDesc: 'O clássico de aviões do Atari!',
         checkersTitle: 'Damas',
         checkersDesc: 'Damas Brasileiras contra IA Minimax ou 2 jogadores!',
+        junglePitTitle: 'Jungle Pit',
+        junglePitDesc: 'Aventura retrô estilo Pitfall com 10 fases, cipós, jacarés e túneis!',
         upcomingTitle: 'Em Breve',
         upcomingDesc: 'Próximo lançamento: Tetris está em desenvolvimento!',
       },
@@ -201,6 +237,49 @@ export const ARCADE_DICTIONARY: Readonly<Record<AppLang, ArcadeDictionary>> = {
       hintUndo: 'Desfazer',
       hintClear: 'Limpar seleção',
     },
+    junglePit: {
+      title: 'JUNGLE PIT',
+      subtitle: '10 fases retrô de selva, cipós, jacarés e túneis subterrâneos',
+      score: 'PONTOS',
+      highScore: 'RECORDE',
+      stage: 'FASE',
+      lives: 'VIDAS',
+      time: 'TEMPO',
+      relics: 'RELÍQUIAS',
+      screen: 'TELA',
+      startExpedition: 'INICIAR EXPEDIÇÃO',
+      continueStage: 'JOGAR FASE',
+      nextStage: 'PRÓXIMA FASE →',
+      retryStage: 'TENTAR NOVAMENTE',
+      playAgain: 'NOVA EXPEDIÇÃO',
+      resume: 'CONTINUAR',
+      pause: 'PAUSAR',
+      paused: 'PAUSADO',
+      stageCleared: 'FASE CONCLUÍDA!',
+      timeBonus: 'Bônus de Tempo',
+      gameOver: 'FIM DE EXPEDIÇÃO',
+      victoryTitle: 'TEMPLO CONQUISTADO!',
+      victorySubtitle: 'Você superou todas as 10 fases e recuperou o Ídolo Dourado!',
+      finalScore: 'Pontuação Final',
+      selectStage: 'Selecionar Fase',
+      soundOn: '🔊 SOM',
+      soundOff: '🔇 MUDO',
+      controlsDesktop: '⬅️ ➡️ Correr • [ESPAÇO] Pular / Soltar Cipó • ⬆️ ⬇️ Escadas',
+      controlsShortcuts: '[P] Pausar • [R] Reiniciar Fase • [M] Som',
+      canvasAria: 'Tela do jogo Jungle Pit',
+      stageNames: [
+        'Borda da Selva',
+        'Rio dos Cipós',
+        'Pântano dos Jacarés',
+        'Túneis Perdidos',
+        'Trilha das Cobras',
+        'Travessia Aérea',
+        'Catacumbas',
+        'Selva Noturna',
+        'Trilha do Vulcão',
+        'O Templo Dourado',
+      ],
+    },
   },
   en: {
     langToggleAria: 'Switch language to Portuguese',
@@ -224,6 +303,8 @@ export const ARCADE_DICTIONARY: Readonly<Record<AppLang, ArcadeDictionary>> = {
         riverDesc: 'The classic Atari jet shooter tribute!',
         checkersTitle: 'Checkers',
         checkersDesc: 'Brazilian Checkers vs Minimax AI or 2 local players!',
+        junglePitTitle: 'Jungle Pit',
+        junglePitDesc: 'Pitfall-inspired retro platformer with 10 stages, vines, crocs & tunnels!',
         upcomingTitle: 'Coming Soon',
         upcomingDesc: 'Next release: Tetris is currently in development!',
       },
@@ -300,6 +381,49 @@ export const ARCADE_DICTIONARY: Readonly<Record<AppLang, ArcadeDictionary>> = {
       hintRules: 'Click a piece to move · Mandatory capture · Flying kings',
       hintUndo: 'Undo',
       hintClear: 'Clear selection',
+    },
+    junglePit: {
+      title: 'JUNGLE PIT',
+      subtitle: '10 retro stages of vines, crocodiles, campfires & underground tunnels',
+      score: 'SCORE',
+      highScore: 'BEST',
+      stage: 'STAGE',
+      lives: 'LIVES',
+      time: 'TIME',
+      relics: 'RELICS',
+      screen: 'SCREEN',
+      startExpedition: 'START EXPEDITION',
+      continueStage: 'PLAY STAGE',
+      nextStage: 'NEXT STAGE →',
+      retryStage: 'TRY AGAIN',
+      playAgain: 'NEW EXPEDITION',
+      resume: 'RESUME',
+      pause: 'PAUSE',
+      paused: 'PAUSED',
+      stageCleared: 'STAGE CLEARED!',
+      timeBonus: 'Time Bonus',
+      gameOver: 'GAME OVER',
+      victoryTitle: 'TEMPLE CONQUERED!',
+      victorySubtitle: 'You conquered all 10 stages and recovered the Golden Idol!',
+      finalScore: 'Final Score',
+      selectStage: 'Select Stage',
+      soundOn: '🔊 SFX',
+      soundOff: '🔇 MUTE',
+      controlsDesktop: '⬅️ ➡️ Run • [SPACE] Jump / Release Vine • ⬆️ ⬇️ Ladders',
+      controlsShortcuts: '[P] Pause • [R] Restart Stage • [M] Sound',
+      canvasAria: 'Jungle Pit game canvas',
+      stageNames: [
+        'Jungle Edge',
+        'Vine River',
+        'Crocodile Swamp',
+        'Lost Tunnels',
+        'Serpent Trail',
+        'Canopy Crossing',
+        'Catacombs',
+        'Night Jungle',
+        'Volcano Trail',
+        'The Golden Temple',
+      ],
     },
   },
 };

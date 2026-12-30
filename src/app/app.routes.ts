@@ -25,6 +25,12 @@ export const routes: Routes = [
     loadChildren: () => import('@feature/checkers/checkers.routes').then((m) => m.CHECKERS_ROUTES),
   },
   {
+    path: 'jungle-pit',
+    title: 'Jungle Pit | RSS Arcade',
+    loadChildren: () =>
+      import('@feature/jungle-pit/jungle-pit.routes').then((m) => m.JUNGLE_PIT_ROUTES),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -3,18 +3,24 @@
   [class]="'game-card ' + variant()"
   [class.locked]="disabled()"
   [attr.aria-disabled]="disabled() ? 'true' : null"
+  [attr.aria-label]="title() + ' — ' + description()"
   [attr.tabindex]="disabled() ? -1 : null"
 >
   <div class="card-preview">
+    @if (badge()) {
+      <span class="neon-badge">{{ badge() }}</span>
+    }
     <span class="icon" aria-hidden="true">
       {{ icon() }}
     </span>
   </div>
   <div class="card-content">
-    <h2>{{ title() }}</h2>
+    <div class="card-title-row">
+      <h2>{{ title() }}</h2>
+      @if (!disabled()) {
+        <span class="neon-arrow" aria-hidden="true">→</span>
+      }
+    </div>
     <p>{{ description() }}</p>
-    @if (!disabled()) {
-      <span class="btn-play">{{ i18n.t().home.playNow }}</span>
-    }
   </div>
 </a>

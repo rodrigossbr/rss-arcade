@@ -200,7 +200,7 @@ export class RiverRaidEngineService implements OnDestroy {
       } else {
         nextFuel = Math.max(0, nextFuel - 0.08 * dt);
         if (nextFuel > 0 && nextFuel < 20) {
-          this.audio.play('lowFuel', now);
+          this.audio.play('lowFuel', { now });
         }
       }
     }

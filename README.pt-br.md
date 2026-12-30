@@ -5,7 +5,7 @@
 
   <p><a href="./README.md">Read in English</a></p>
 
-  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.2.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.3.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=pt)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -39,6 +39,7 @@ Jogue diretamente no navegador pelo **GitHub Pages**:
 | :--- | :--- | :--- |
 | **Framework** | [Angular](https://angular.dev/) (Standalone, Zoneless, Signals, Lazy Loading) | `22.3` |
 | **Gerenciamento de Estado** | [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store) (Biblioteca open-source de estado reativo) | `2.0.0` |
+| **Motor de Áudio** | [`@rssbr/audio`](https://www.npmjs.com/package/@rssbr/audio) (Biblioteca zero-dependency de áudio e sintetizador Web Audio API) | `1.0.3` |
 | **Linguagem** | TypeScript (`strict`) | `6.0` |
 | **Estilização & Identidade** | SCSS (Paletas dinâmicas **Arcade** / **Escuro** / **Claro** com tokens RSS Cobalto → Ciano → Esmeralda) | — |
 | **Qualidade & Testes** | Vitest + Cobertura V8 (**97%+ linhas**, 93 testes), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
@@ -69,7 +70,14 @@ Um motor de física contínua com rolagem vertical infinita inspirado no clássi
   <img src="./docs/prints/river-raid.png" alt="Gameplay do River Raid" width="800">
 </div>
 
-### 3. Damas (Damas Brasileiras) ♟️
+### 3. Jungle Pit (Tributo ao Pitfall do Atari — 10 Fases) 🌴
+Um platformer 2D retrô-moderno em HTML5 Canvas a 60 FPS inspirado no clássico *Pitfall!* do Atari 2600, com **10 fases desenhadas à mão** em 7 biomas distintos.
+- **Mecânica:** Cipós com física de pêndulo, jacarés com boca animada, troncos rolantes, fogueiras, cobras, areia movediça pulsante, escadas para túneis subterrâneos com escorpiões e morcegos, relíquias colecionáveis e o Ídolo Dourado na fase final.
+- **Destaques Técnicos:**
+  - Loop a 60 FPS em Canvas (`requestAnimationFrame` + `dt`) com *coyote time*, *jump buffer* e *hitbox padding*.
+  - Progresso de fases desbloqueadas e recorde persistidos via `@rssbr/state-store`, efeitos sonoros sintetizados via Web Audio (incluindo grito retrô no cipó) e controles para teclado e touch mobile.
+
+### 4. Damas (Damas Brasileiras) ♟️
 Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Minimax com Poda Alfa-Beta** e modo local para 2 jogadores.
 - **Regras:** Captura obrigatória com lei da maioria, captura para trás com pedras comuns, capturas múltiplas em cadeia, Dama longa (voadora) e empate por 40 lances sem progresso.
 - **Destaques Técnicos:**
@@ -80,7 +88,7 @@ Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Mi
   <img src="./docs/prints/checkers.png" alt="Gameplay do jogo de Damas" width="800">
 </div>
 
-### 4. Tetris 🧱 *(Em Desenvolvimento)*
+### 5. Tetris 🧱 *(Em Desenvolvimento)*
 - **Foco:** Rotação de tetrominós, pontuação por linhas eliminadas, curva de gravidade progressiva e controles responsivos.
 
 ---
@@ -98,11 +106,12 @@ src/
 ├── assets/sounds/         # Efeitos sonoros retrô (.ogg)
 ├── styles/                # Paletas SCSS compartilhadas (Arcade / Escuro / Claro)
 └── app/
-    ├── core/              # Serviços Singleton, engine Web Audio, serviço de Tema e Stores globais
+    ├── core/              # Serviços Singleton, i18n, serviço de Tema e tipos compartilhados
     ├── features/          # Módulos independentes carregados sob demanda
     │   ├── home/          # Dashboard do RSS Arcade e cards de jogos
     │   ├── snake-game/    # Engine de Grid, áudio e UI do Snake
     │   ├── river-raid/    # Engine de Física, áudio sintetizado e UI do River Raid
+    │   ├── jungle-pit/    # Platformer 2D Canvas de 10 fases, renderizador, áudio e UI
     │   └── checkers/      # Regras de Damas Brasileiras, IA Minimax, áudio sintetizado e UI
     └── shared/            # Componentes e diretivas reutilizáveis (Botão Voltar, Seletor de Tema, Tooltip)
 ```

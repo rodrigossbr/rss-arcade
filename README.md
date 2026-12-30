@@ -5,7 +5,7 @@
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-  [![Version](https://img.shields.io/badge/Version-1.2.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/Version-1.3.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=en)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -39,6 +39,7 @@ Play directly in your browser on **GitHub Pages**:
 | :--- | :--- | :--- |
 | **Framework** | [Angular](https://angular.dev/) (Standalone, Zoneless, Signals, Lazy Loading) | `22.3` |
 | **State Management** | [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store) (Open-source reactive state library) | `2.0.0` |
+| **Audio Engine** | [`@rssbr/audio`](https://www.npmjs.com/package/@rssbr/audio) (Zero-dependency Web Audio API synthesizer & SFX library) | `1.0.3` |
 | **Language** | TypeScript (`strict`) | `6.0` |
 | **Styling & Identity** | SCSS (Dynamic **Arcade** / **Dark** / **Light** palettes with RSS Cobalt → Cyan → Emerald tokens) | — |
 | **Quality & Testing** | Vitest + V8 Coverage (**97%+ lines**, 93 tests), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
@@ -69,7 +70,14 @@ A continuous physics engine with infinite vertical scrolling inspired by the Ata
   <img src="./docs/prints/river-raid.png" alt="River Raid Gameplay" width="800">
 </div>
 
-### 3. Checkers (Damas Brasileiras) ♟️
+### 3. Jungle Pit (Atari Pitfall Tribute — 10 Stages) 🌴
+A 60 FPS HTML5 Canvas retro-modern 2D platformer inspired by Atari 2600's *Pitfall!*, featuring **10 handcrafted stages** across 7 atmospheric biomes.
+- **Mechanics:** Pendulum swinging vines, snapping crocodiles, rolling logs, campfires, cobras, pulsing quicksand, ladders to underground brick tunnels with patrolling scorpions & cave bats, collectible relics, and the Golden Idol finale.
+- **Engineering Highlights:**
+  - Frame-rate-independent 60 FPS Canvas loop (`requestAnimationFrame` + `dt`) with coyote time, jump buffering, and AABB hitbox padding.
+  - Persistent unlocked stages & high score via `@rssbr/state-store`, synthesized Web Audio SFX (including retro vine yell), and responsive desktop + mobile touch controls.
+
+### 4. Checkers (Damas Brasileiras) ♟️
 Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta Pruning** and a local 2-player mode.
 - **Rules:** Mandatory capture with majority rule, backward captures for regular pieces, multi-jump chains, flying kings, and 40-move draw detection.
 - **Engineering Highlights:**
@@ -80,7 +88,7 @@ Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta 
   <img src="./docs/prints/checkers.png" alt="Checkers Gameplay" width="800">
 </div>
 
-### 4. Tetris 🧱 *(In Development)*
+### 5. Tetris 🧱 *(In Development)*
 - **Focus:** Tetromino rotation, line-clear scoring, progressive gravity curve, and responsive controls.
 
 ---
@@ -98,11 +106,12 @@ src/
 ├── assets/sounds/         # Retro game audio assets (.ogg)
 ├── styles/                # Shared SCSS palettes (Arcade / Dark / Light)
 └── app/
-    ├── core/              # Singleton services, Web Audio engine, Theme service & global Stores
+    ├── core/              # Singleton services, i18n, Theme service & shared types
     ├── features/          # Independent lazy-loaded game modules
     │   ├── home/          # RSS Arcade Dashboard & game cards
     │   ├── snake-game/    # Grid engine, audio, and Snake UI
     │   ├── river-raid/    # Physics engine, synth audio, and River Raid UI
+    │   ├── jungle-pit/    # 10-stage Canvas platformer engine, renderer, synth audio, and UI
     │   └── checkers/      # Brazilian Checkers rules, Minimax AI, synth audio, and UI
     └── shared/            # Reusable components & directives (Back button, Theme selector, Tooltip)
 ```

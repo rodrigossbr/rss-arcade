@@ -31,15 +31,17 @@ describe('HomeComponent', () => {
     const cards = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('app-card-game'),
     );
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(5);
 
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('RSS Arcade');
     expect(text).toContain('Snake Game');
     expect(text).toContain('River Raid Game');
+    expect(text).toContain('Jungle Pit');
     expect(text).toContain('Damas');
     expect(text).toContain('Em Breve');
     expect(text).toContain('Tetris');
+    expect(text).not.toContain('JOGAR AGORA');
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('img[src="img/logo-arcade.png"]'),
     ).toBeTruthy();

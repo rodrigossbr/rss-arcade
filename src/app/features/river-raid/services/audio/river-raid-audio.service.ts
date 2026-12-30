@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AudioDefinitions, AudioService } from '@core/audio';
+import { AudioDefinitions, AudioService } from '@rssbr/audio';
 
 export type RiverRaidSoundAction = 'shoot' | 'explode' | 'refuel' | 'lowFuel' | 'crash';
 
@@ -9,8 +9,6 @@ const LOW_FUEL_BEEP_INTERVAL_MS = 900;
   providedIn: 'root',
 })
 export class RiverRaidAudioService extends AudioService<RiverRaidSoundAction> {
-  private lastLowFuelBeepAt = 0;
-
   public constructor() {
     super();
   }
@@ -54,6 +52,7 @@ export class RiverRaidAudioService extends AudioService<RiverRaidSoundAction> {
         },
         {
           action: 'lowFuel',
+          throttleMs: LOW_FUEL_BEEP_INTERVAL_MS,
           synth: {
             tones: [{ type: 'square', frequency: 520, duration: 0.075, volume: 0.1 }],
           },
@@ -74,24 +73,5 @@ export class RiverRaidAudioService extends AudioService<RiverRaidSoundAction> {
         },
       ],
     };
-  }
-
-  public override play(action: RiverRaidSoundAction, now = Date.now()): void {
-    if (this.isMuted()) {
-      return;
-    }
-
-    if (action === 'lowFuel') {
-      if (now - this.lastLowFuelBeepAt < LOW_FUEL_BEEP_INTERVAL_MS) {
-        return;
-      }
-      this.lastLowFuelBeepAt = now;
-    }
-
-    super.play(action);
-  }
-
-  public resetThrottle(): void {
-    this.lastLowFuelBeepAt = 0;
   }
 }

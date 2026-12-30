@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AudioDefinitions, AudioService } from '@core/audio';
+import { AudioDefinitions, AudioService } from '@rssbr/audio';
 
 type actionsType = 'eat' | 'die' | 'move';
 

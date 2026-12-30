@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { I18nService } from '@core/i18n/i18n.service';
+import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
 import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine/river-raid-engine.service';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { RiverRaidOverlay } from './river-raid-overlay';
 
 describe('RiverRaidOverlay', () => {
@@ -12,9 +13,10 @@ describe('RiverRaidOverlay', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [RiverRaidOverlay],
+      providers: [provideRssI18nTranslate(ARCADE_I18N_CONFIG)],
     }).compileComponents();
 
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
     engine = TestBed.inject(RiverRaidEngineService);
     fixture = TestBed.createComponent(RiverRaidOverlay);
     component = fixture.componentInstance;

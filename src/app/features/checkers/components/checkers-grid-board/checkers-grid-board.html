@@ -3,7 +3,7 @@
     {{ game.statusAnnouncement() }}
   </div>
 
-  <div class="grid-board" role="grid" [attr.aria-label]="i18n.t().checkers.boardAria">
+  <div class="grid-board" role="grid" [attr.aria-label]="'checkers.boardAria' | i18nTranslate">
     @for (cell of cells(); track cell.key) {
       <app-checkers-square [cell]="cell" (cellClick)="onCellClick($event)" />
     }

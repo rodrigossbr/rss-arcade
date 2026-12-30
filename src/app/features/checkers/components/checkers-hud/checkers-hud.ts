@@ -1,36 +1,34 @@
 import { Component, computed, inject } from '@angular/core';
-import { I18nService } from '@core/i18n/i18n.service';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 
 @Component({
   selector: 'app-checkers-hud',
-  imports: [],
+  imports: [RssI18nTranslatePipe],
   templateUrl: './checkers-hud.html',
   styleUrl: './checkers-hud.scss',
 })
 export class CheckersHud {
   protected readonly game = inject(CheckersEngineService);
-  protected readonly i18n = inject(I18nService);
+  private readonly i18n = inject(RssI18nTranslateService);
 
-  protected readonly opponentLabel = computed(() => {
-    const c = this.i18n.t().checkers;
-    return this.game.mode() === 'ai' ? c.ai : c.player2;
-  });
+  protected readonly opponentLabel = computed(() =>
+    this.i18n.t(this.game.mode() === 'ai' ? 'checkers.ai' : 'checkers.player2'),
+  );
 
   protected readonly turnLabel = computed(() => {
-    const c = this.i18n.t().checkers;
     if (this.game.status() === 'IDLE') {
-      return c.ready;
+      return this.i18n.t('checkers.ready');
     }
     if (this.game.status() === 'GAME_OVER') {
-      return c.end;
+      return this.i18n.t('checkers.end');
     }
     if (this.game.isAiThinking()) {
-      return c.aiThinking;
+      return this.i18n.t('checkers.aiThinking');
     }
     if (this.game.currentTurn() === 'player') {
-      return this.game.mustCapture() ? c.capture : c.yourTurn;
+      return this.i18n.t(this.game.mustCapture() ? 'checkers.capture' : 'checkers.yourTurn');
     }
-    return this.game.mustCapture() ? c.captureP2 : c.turnP2;
+    return this.i18n.t(this.game.mustCapture() ? 'checkers.captureP2' : 'checkers.turnP2');
   });
 }

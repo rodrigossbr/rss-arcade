@@ -1,12 +1,10 @@
-import { Component, inject } from '@angular/core';
-import { I18nService } from '@core/i18n/i18n.service';
+import { Component } from '@angular/core';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-river-raid-controls-hint',
-  imports: [],
+  imports: [RssI18nTranslatePipe],
   templateUrl: './river-raid-controls-hint.html',
   styleUrl: './river-raid-controls-hint.scss',
 })
-export class RiverRaidControlsHint {
-  protected readonly i18n = inject(I18nService);
-}
+export class RiverRaidControlsHint {}

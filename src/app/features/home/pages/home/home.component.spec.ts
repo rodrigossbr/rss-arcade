@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { I18nService } from '@core/i18n/i18n.service';
+import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 
 import { HomeComponent } from './home.component';
 
@@ -12,10 +13,10 @@ describe('HomeComponent', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [HomeComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideRssI18nTranslate(ARCADE_I18N_CONFIG)],
     }).compileComponents();
 
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
     fixture = TestBed.createComponent(HomeComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();

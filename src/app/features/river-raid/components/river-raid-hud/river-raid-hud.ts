@@ -1,16 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
-import { I18nService } from '@core/i18n/i18n.service';
 import { RiverRaidEngineService } from '@feature/river-raid/services/river-raid-engine/river-raid-engine.service';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-river-raid-hud',
-  imports: [],
+  imports: [RssI18nTranslatePipe],
   templateUrl: './river-raid-hud.html',
   styleUrl: './river-raid-hud.scss',
 })
 export class RiverRaidHud {
   protected readonly engine = inject(RiverRaidEngineService);
-  protected readonly i18n = inject(I18nService);
 
   protected readonly formattedScore = computed(() => {
     return this.engine.score().toString().padStart(6, '0');

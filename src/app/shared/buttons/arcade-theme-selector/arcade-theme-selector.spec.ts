@@ -1,24 +1,26 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { I18nService } from '@core/i18n/i18n.service';
+import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
 import { ThemeEnum } from '@core/theme/models/theme-state.model';
 import { ThemeService } from '@core/theme/services/theme/theme-service';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { ArcadeThemeSelector } from './arcade-theme-selector';
 
 describe('ArcadeThemeSelector', () => {
   let component: ArcadeThemeSelector;
   let fixture: ComponentFixture<ArcadeThemeSelector>;
   let themeService: ThemeService;
-  let i18n: I18nService;
+  let i18n: RssI18nTranslateService;
 
   beforeEach(async () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [ArcadeThemeSelector],
+      providers: [provideRssI18nTranslate(ARCADE_I18N_CONFIG)],
     }).compileComponents();
 
     themeService = TestBed.inject(ThemeService);
-    i18n = TestBed.inject(I18nService);
-    i18n.setLang('pt');
+    i18n = TestBed.inject(RssI18nTranslateService);
+    await i18n.setLang('pt');
     fixture = TestBed.createComponent(ArcadeThemeSelector);
     component = fixture.componentInstance;
     await fixture.whenStable();

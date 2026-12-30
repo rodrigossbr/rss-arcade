@@ -1,15 +1,19 @@
-<div class="theme-container" role="group" [attr.aria-label]="i18n.t().themeSelector.groupAria">
+<div
+  class="theme-container"
+  role="group"
+  [attr.aria-label]="'themeSelector.groupAria' | i18nTranslate"
+>
   <button
     type="button"
     class="lang-btn"
-    (click)="i18n.toggleLang()"
-    [attr.aria-label]="i18n.t().langToggleAria"
-    [rss-tooltip]="i18n.t().langToggleTitle"
+    (click)="toggleLanguage()"
+    [attr.aria-label]="'langToggleAria' | i18nTranslate"
+    [rss-tooltip]="'langToggleTitle' | i18nTranslate"
     rss-tooltip-pos="bottom"
   >
-    <span [class.lang-active]="i18n.isPt()">PT</span>
+    <span [class.lang-active]="i18n.lang() === 'pt'">PT</span>
     <span class="lang-sep" aria-hidden="true">|</span>
-    <span [class.lang-active]="!i18n.isPt()">EN</span>
+    <span [class.lang-active]="i18n.lang() !== 'pt'">EN</span>
   </button>
 
   <span class="selector-divider" aria-hidden="true"></span>

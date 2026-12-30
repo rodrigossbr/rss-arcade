@@ -1,7 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
-import { I18nService } from '@core/i18n/i18n.service';
 import { CardGame, CardGameVariant } from '@feature/home/components/card-game/card-game';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import packageJson from '../../../../../../package.json';
 
 interface CardGameDef {
@@ -16,23 +16,22 @@ interface CardGameDef {
 
 @Component({
   selector: 'app-home',
-  imports: [CardGame, NgOptimizedImage],
+  imports: [CardGame, NgOptimizedImage, RssI18nTranslatePipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
-  protected readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(RssI18nTranslateService);
   protected readonly appVersion = packageJson.version;
   protected readonly currentYear = new Date().getFullYear();
 
   protected readonly cardsGames = computed<readonly CardGameDef[]>(() => {
-    const cards = this.i18n.t().home.cards;
-    const isPt = this.i18n.isPt();
+    const isPt = this.i18n.lang() === 'pt';
     return [
       {
         key: 'snake',
-        title: cards.snakeTitle,
-        description: cards.snakeDesc,
+        title: this.i18n.t('home.cards.snakeTitle'),
+        description: this.i18n.t('home.cards.snakeDesc'),
         icon: '🐍',
         badge: 'CLASSIC',
         variant: 'snake-card',
@@ -40,8 +39,8 @@ export class HomeComponent {
       },
       {
         key: 'river-raid',
-        title: cards.riverTitle,
-        description: cards.riverDesc,
+        title: this.i18n.t('home.cards.riverTitle'),
+        description: this.i18n.t('home.cards.riverDesc'),
         icon: '✈️',
         badge: 'ATARI',
         variant: 'river-raid-card',
@@ -49,8 +48,8 @@ export class HomeComponent {
       },
       {
         key: 'jungle-pit',
-        title: cards.junglePitTitle,
-        description: cards.junglePitDesc,
+        title: this.i18n.t('home.cards.junglePitTitle'),
+        description: this.i18n.t('home.cards.junglePitDesc'),
         icon: '🌴',
         badge: isPt ? '10 FASES' : '10 STAGES',
         variant: 'jungle-pit-card',
@@ -58,8 +57,8 @@ export class HomeComponent {
       },
       {
         key: 'checkers',
-        title: cards.checkersTitle,
-        description: cards.checkersDesc,
+        title: this.i18n.t('home.cards.checkersTitle'),
+        description: this.i18n.t('home.cards.checkersDesc'),
         icon: '♟️',
         badge: isPt ? 'IA MINIMAX' : 'MINIMAX AI',
         variant: 'checkers-card',
@@ -67,8 +66,8 @@ export class HomeComponent {
       },
       {
         key: 'upcoming',
-        title: cards.upcomingTitle,
-        description: cards.upcomingDesc,
+        title: this.i18n.t('home.cards.upcomingTitle'),
+        description: this.i18n.t('home.cards.upcomingDesc'),
         icon: '🔒',
         variant: 'space-invaders-card',
       },

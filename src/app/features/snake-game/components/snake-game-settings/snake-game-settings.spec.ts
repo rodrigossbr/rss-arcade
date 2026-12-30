@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { I18nService } from '@core/i18n/i18n.service';
+import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
 import { SnakeGameEngineService } from '@feature/snake-game/services/snake-game-engine/snake-game-engine.service';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { SnakeGameSettings } from './snake-game-settings';
 
 describe('SnakeGameSettings', () => {
@@ -12,9 +13,10 @@ describe('SnakeGameSettings', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [SnakeGameSettings],
+      providers: [provideRssI18nTranslate(ARCADE_I18N_CONFIG)],
     }).compileComponents();
 
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
     game = TestBed.inject(SnakeGameEngineService);
     fixture = TestBed.createComponent(SnakeGameSettings);
     component = fixture.componentInstance;

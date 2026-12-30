@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { I18nService } from '@core/i18n/i18n.service';
+import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 import { CheckersHud } from './checkers-hud';
 
@@ -11,9 +12,10 @@ describe('CheckersHud', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [CheckersHud],
+      providers: [provideRssI18nTranslate(ARCADE_I18N_CONFIG)],
     }).compileComponents();
 
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
     engine = TestBed.inject(CheckersEngineService);
     fixture = TestBed.createComponent(CheckersHud);
     await fixture.whenStable();

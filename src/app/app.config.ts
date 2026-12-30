@@ -5,8 +5,9 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { I18nService } from '@core/i18n/i18n.service';
+import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
 import { provideRssAudio } from '@rssbr/audio';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 
 import { routes } from './app.routes';
 
@@ -17,9 +18,8 @@ export const appConfig: ApplicationConfig = {
       storageKey: 'rss-arcade:audio',
       syncTabs: true,
     }),
-    provideAppInitializer(() => {
-      inject(I18nService);
-    }),
+    provideRssI18nTranslate(ARCADE_I18N_CONFIG),
+    provideAppInitializer(() => inject(RssI18nTranslateService).init()),
     provideRouter(routes),
   ],
 };

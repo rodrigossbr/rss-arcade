@@ -1,5 +1,5 @@
 <div class="settings">
-  <div class="setting-row" role="group" [attr.aria-label]="i18n.t().checkers.modeGroupAria">
+  <div class="setting-row" role="group" [attr.aria-label]="'checkers.modeGroupAria' | i18nTranslate">
     <button
       type="button"
       class="btn-toggle"
@@ -7,7 +7,7 @@
       [attr.aria-pressed]="game.mode() === 'ai'"
       (click)="selectMode('ai')"
     >
-      {{ i18n.t().checkers.vsAi }}
+      {{ 'checkers.vsAi' | i18nTranslate }}
     </button>
     <button
       type="button"
@@ -16,12 +16,16 @@
       [attr.aria-pressed]="game.mode() === 'pvp'"
       (click)="selectMode('pvp')"
     >
-      {{ i18n.t().checkers.twoPlayers }}
+      {{ 'checkers.twoPlayers' | i18nTranslate }}
     </button>
   </div>
 
   @if (game.mode() === 'ai') {
-    <div class="setting-row" role="group" [attr.aria-label]="i18n.t().checkers.difficultyGroupAria">
+    <div
+      class="setting-row"
+      role="group"
+      [attr.aria-label]="'checkers.difficultyGroupAria' | i18nTranslate"
+    >
       @for (option of difficulties(); track option.value) {
         <button
           type="button"
@@ -44,7 +48,7 @@
       [attr.aria-pressed]="game.isMuted()"
       (click)="game.toggleMute()"
     >
-      {{ i18n.t().checkers.soundLabel }}: {{ game.isMuted() ? 'OFF' : 'ON' }}
+      {{ 'checkers.soundLabel' | i18nTranslate }}: {{ game.isMuted() ? 'OFF' : 'ON' }}
     </button>
   </div>
 </div>

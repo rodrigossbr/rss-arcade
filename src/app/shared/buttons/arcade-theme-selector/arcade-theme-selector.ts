@@ -1,33 +1,33 @@
-import { Component, computed, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
-
+import { Component, computed, inject } from '@angular/core';
 import { TooltipDirective } from '@app/shared';
-import { I18nService } from '@core/i18n/i18n.service';
 import { ThemeEnum } from '@core/theme/models/theme-state.model';
 import { ThemeService } from '@core/theme/services/theme/theme-service';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-arcade-theme-selector',
-  imports: [AsyncPipe, TooltipDirective],
+  imports: [AsyncPipe, TooltipDirective, RssI18nTranslatePipe],
   templateUrl: './arcade-theme-selector.html',
   styleUrl: './arcade-theme-selector.scss',
 })
 export class ArcadeThemeSelector {
   private readonly themeService = inject(ThemeService);
-  protected readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(RssI18nTranslateService);
 
-  protected readonly themes = computed(() => {
-    const labels = this.i18n.t().themeSelector;
-    return [
-      { id: ThemeEnum.arcadeTheme, label: labels.arcade, color: '#0ea5e9' },
-      { id: ThemeEnum.darkTheme, label: labels.dark, color: '#1d4ed8' },
-      { id: ThemeEnum.lightTheme, label: labels.light, color: '#f3f6fb' },
-    ];
-  });
+  protected readonly themes = computed(() => [
+    { id: ThemeEnum.arcadeTheme, label: this.i18n.t('themeSelector.arcade'), color: '#0ea5e9' },
+    { id: ThemeEnum.darkTheme, label: this.i18n.t('themeSelector.dark'), color: '#1d4ed8' },
+    { id: ThemeEnum.lightTheme, label: this.i18n.t('themeSelector.light'), color: '#f3f6fb' },
+  ]);
 
   protected readonly currentTheme$ = this.themeService.state$;
 
   protected select(themeId: ThemeEnum): void {
     this.themeService.setTheme(themeId);
+  }
+
+  protected toggleLanguage(): void {
+    void this.i18n.toggleLang('pt', 'en');
   }
 }

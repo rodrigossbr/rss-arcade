@@ -12,7 +12,7 @@
         />
         <div class="brand-heading">
           <h1 class="title">RSS Arcade</h1>
-          <p class="subtitle">{{ i18n.t().home.subtitle }}</p>
+          <p class="subtitle">{{ 'home.subtitle' | i18nTranslate }}</p>
         </div>
       </div>
     </header>
@@ -37,10 +37,10 @@
       <span>
         &copy; {{ currentYear }} <strong>RSS Arcade</strong>
         <span class="footer-version">v{{ appVersion }}</span> &bull;
-        {{ i18n.t().home.allRightsReserved }}
+        {{ 'home.allRightsReserved' | i18nTranslate }}
       </span>
       <span class="footer-author">
-        {{ i18n.t().home.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+        {{ 'home.developedBy' | i18nTranslate }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
       </span>
     </div>
 
@@ -52,7 +52,7 @@
         target="_blank"
         rel="noopener"
       >
-        {{ i18n.t().home.mitLicense }}
+        {{ 'home.mitLicense' | i18nTranslate }}
       </a>
     </div>
   </footer>

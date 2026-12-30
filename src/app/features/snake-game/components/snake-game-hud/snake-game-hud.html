@@ -1,10 +1,10 @@
 <div class="hud">
   <div class="stat-box">
-    <span class="label">{{ i18n.t().snake.score }}</span>
+    <span class="label">{{ 'snake.score' | i18nTranslate }}</span>
     <span class="value">{{ game.score() }}</span>
   </div>
   <div class="stat-box record">
-    <span class="label">{{ i18n.t().snake.highScore }}</span>
+    <span class="label">{{ 'snake.highScore' | i18nTranslate }}</span>
     <span class="value">{{ game.highScore() }}</span>
   </div>
 </div>

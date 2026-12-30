@@ -1,4 +1,3 @@
-@let t = i18n.t().junglePit;
 <app-arcade-back-button (backClick)="engine.stopGame()" />
 
 <div class="jungle-shell">
@@ -6,31 +5,31 @@
     <header class="hud-bar">
       <div class="hud-group">
         <div class="hud-pill">
-          <span class="hud-label">{{ t.stage }}</span>
+          <span class="hud-label">{{ 'junglePit.stage' | i18nTranslate }}</span>
           <strong>{{ engine.stageNumber() }}/10</strong>
         </div>
         <div class="hud-pill">
-          <span class="hud-label">{{ t.screen }}</span>
+          <span class="hud-label">{{ 'junglePit.screen' | i18nTranslate }}</span>
           <strong>{{ engine.screenIndex() + 1 }}/{{ engine.totalScreens() }}</strong>
         </div>
         <div class="hud-pill">
-          <span class="hud-label">{{ t.score }}</span>
+          <span class="hud-label">{{ 'junglePit.score' | i18nTranslate }}</span>
           <strong>{{ engine.score() }}</strong>
         </div>
         <div class="hud-pill">
-          <span class="hud-label">{{ t.highScore }}</span>
+          <span class="hud-label">{{ 'junglePit.highScore' | i18nTranslate }}</span>
           <strong>{{ engine.highScore() }}</strong>
         </div>
         <div class="hud-pill">
-          <span class="hud-label">{{ t.relics }}</span>
+          <span class="hud-label">{{ 'junglePit.relics' | i18nTranslate }}</span>
           <strong>{{ engine.relicsCollected() }}/{{ engine.totalStageRelics() }}</strong>
         </div>
         <div class="hud-pill" [class.hud-warn]="engine.timeRemaining() <= 15">
-          <span class="hud-label">{{ t.time }}</span>
+          <span class="hud-label">{{ 'junglePit.time' | i18nTranslate }}</span>
           <strong>{{ formattedTime() }}</strong>
         </div>
         <div class="hud-pill">
-          <span class="hud-label">{{ t.lives }}</span>
+          <span class="hud-label">{{ 'junglePit.lives' | i18nTranslate }}</span>
           <strong class="hearts">
             @for (h of livesArray(); track h) {
               <span aria-hidden="true">❤️</span>
@@ -42,11 +41,11 @@
       <div class="hud-actions">
         @if (engine.status() === 'playing' || engine.status() === 'paused') {
           <button type="button" class="hud-btn" (click)="engine.togglePause()">
-            {{ engine.status() === 'paused' ? t.resume : t.pause }}
+            {{ (engine.status() === 'paused' ? 'junglePit.resume' : 'junglePit.pause') | i18nTranslate }}
           </button>
         }
         <button type="button" class="hud-btn" (click)="engine.toggleMute()">
-          {{ engine.isMuted() ? t.soundOff : t.soundOn }}
+          {{ (engine.isMuted() ? 'junglePit.soundOff' : 'junglePit.soundOn') | i18nTranslate }}
         </button>
       </div>
     </header>
@@ -58,17 +57,17 @@
         [width]="canvasWidth"
         [height]="canvasHeight"
         role="img"
-        [attr.aria-label]="t.canvasAria"
+        [attr.aria-label]="'junglePit.canvasAria' | i18nTranslate"
       ></canvas>
 
       @if (engine.status() === 'idle') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="t.title">
-          <h1 class="overlay-title">{{ t.title }}</h1>
-          <p class="overlay-subtitle">{{ t.subtitle }}</p>
+        <div class="overlay-card" role="dialog" [attr.aria-label]="'junglePit.title' | i18nTranslate">
+          <h1 class="overlay-title">{{ 'junglePit.title' | i18nTranslate }}</h1>
+          <p class="overlay-subtitle">{{ 'junglePit.subtitle' | i18nTranslate }}</p>
 
           <div class="stage-picker">
             <span class="picker-label">
-              {{ t.selectStage }}:
+              {{ 'junglePit.selectStage' | i18nTranslate }}:
               <strong>{{ engine.stageNumber() }}. {{ currentStageName() }}</strong>
             </span>
             <div class="stage-grid">
@@ -89,60 +88,77 @@
           <button type="button" class="btn-neon" (click)="engine.startStage(engine.stageNumber())">
             {{
               engine.stageNumber() === 1
-                ? t.startExpedition
-                : t.continueStage + ' ' + engine.stageNumber()
+                ? ('junglePit.startExpedition' | i18nTranslate)
+                : ('junglePit.continueStage' | i18nTranslate) + ' ' + engine.stageNumber()
             }}
           </button>
         </div>
       }
 
       @if (engine.status() === 'paused') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="t.paused">
-          <h2 class="overlay-title">{{ t.paused }}</h2>
+        <div class="overlay-card" role="dialog" [attr.aria-label]="'junglePit.paused' | i18nTranslate">
+          <h2 class="overlay-title">{{ 'junglePit.paused' | i18nTranslate }}</h2>
           <p class="overlay-subtitle">{{ engine.stageNumber() }}. {{ currentStageName() }}</p>
           <div class="overlay-actions">
             <button type="button" class="btn-neon" (click)="engine.togglePause()">
-              {{ t.resume }}
+              {{ 'junglePit.resume' | i18nTranslate }}
             </button>
             <button type="button" class="hud-btn" (click)="engine.retryCurrentStage()">
-              {{ t.retryStage }}
+              {{ 'junglePit.retryStage' | i18nTranslate }}
             </button>
           </div>
         </div>
       }
 
       @if (engine.status() === 'stage-clear') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="t.stageCleared">
-          <h2 class="overlay-title neon-green">{{ t.stageCleared }}</h2>
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'junglePit.stageCleared' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-green">{{ 'junglePit.stageCleared' | i18nTranslate }}</h2>
           <p class="overlay-subtitle">
-            {{ engine.stageNumber() }}. {{ currentStageName() }} &bull; {{ t.timeBonus }}: +{{
-              engine.lastTimeBonus()
-            }}
+            {{ engine.stageNumber() }}. {{ currentStageName() }} &bull;
+            {{ 'junglePit.timeBonus' | i18nTranslate }}: +{{ engine.lastTimeBonus() }}
           </p>
-          <p class="overlay-score">{{ t.score }}: {{ engine.score() }}</p>
+          <p class="overlay-score">
+            {{ 'junglePit.score' | i18nTranslate }}: {{ engine.score() }}
+          </p>
           <button type="button" class="btn-neon" (click)="engine.nextStage()">
-            {{ t.nextStage }}
+            {{ 'junglePit.nextStage' | i18nTranslate }}
           </button>
         </div>
       }
 
       @if (engine.status() === 'game-over') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="t.gameOver">
-          <h2 class="overlay-title neon-red">{{ t.gameOver }}</h2>
-          <p class="overlay-score">{{ t.finalScore }}: {{ engine.score() }}</p>
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'junglePit.gameOver' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-red">{{ 'junglePit.gameOver' | i18nTranslate }}</h2>
+          <p class="overlay-score">
+            {{ 'junglePit.finalScore' | i18nTranslate }}: {{ engine.score() }}
+          </p>
           <button type="button" class="btn-neon" (click)="engine.retryCurrentStage()">
-            {{ t.retryStage }}
+            {{ 'junglePit.retryStage' | i18nTranslate }}
           </button>
         </div>
       }
 
       @if (engine.status() === 'victory') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="t.victoryTitle">
-          <h2 class="overlay-title neon-gold">🏆 {{ t.victoryTitle }}</h2>
-          <p class="overlay-subtitle">{{ t.victorySubtitle }}</p>
-          <p class="overlay-score">{{ t.finalScore }}: {{ engine.score() }}</p>
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'junglePit.victoryTitle' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-gold">🏆 {{ 'junglePit.victoryTitle' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">{{ 'junglePit.victorySubtitle' | i18nTranslate }}</p>
+          <p class="overlay-score">
+            {{ 'junglePit.finalScore' | i18nTranslate }}: {{ engine.score() }}
+          </p>
           <button type="button" class="btn-neon" (click)="engine.startNewExpedition(1)">
-            {{ t.playAgain }}
+            {{ 'junglePit.playAgain' | i18nTranslate }}
           </button>
         </div>
       }
@@ -150,8 +166,8 @@
 
     <footer class="controls-bar">
       <div class="desktop-hints">
-        <span>{{ t.controlsDesktop }}</span>
-        <span class="hint-muted">{{ t.controlsShortcuts }}</span>
+        <span>{{ 'junglePit.controlsDesktop' | i18nTranslate }}</span>
+        <span class="hint-muted">{{ 'junglePit.controlsShortcuts' | i18nTranslate }}</span>
       </div>
 
       <div class="touch-controls">

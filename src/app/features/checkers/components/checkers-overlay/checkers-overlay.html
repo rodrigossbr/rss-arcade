@@ -2,13 +2,13 @@
   <div
     class="overlay start-screen"
     role="dialog"
-    [attr.aria-label]="i18n.t().checkers.startDialogAria"
+    [attr.aria-label]="'checkers.startDialogAria' | i18nTranslate"
   >
-    <h1>{{ i18n.t().checkers.title }}</h1>
-    <p>{{ i18n.t().checkers.subtitle }}</p>
+    <h1>{{ 'checkers.title' | i18nTranslate }}</h1>
+    <p>{{ 'checkers.subtitle' | i18nTranslate }}</p>
     <app-checkers-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      {{ i18n.t().checkers.playNow }}
+      {{ 'checkers.playNow' | i18nTranslate }}
     </button>
   </div>
 }
@@ -17,7 +17,7 @@
   <div
     class="overlay game-over-screen"
     role="dialog"
-    [attr.aria-label]="i18n.t().checkers.gameOverDialogAria"
+    [attr.aria-label]="'checkers.gameOverDialogAria' | i18nTranslate"
   >
     <h2 [class.victory]="game.winner() === 'player'" [class.defeat]="game.winner() === 'opponent'">
       {{ resultTitle() }}
@@ -25,7 +25,7 @@
     <p>{{ resultSubtitle() }}</p>
     <app-checkers-settings />
     <button #btnAction type="button" class="btn-primary" (click)="game.startGame()">
-      {{ i18n.t().checkers.playAgain }}
+      {{ 'checkers.playAgain' | i18nTranslate }}
     </button>
   </div>
 }

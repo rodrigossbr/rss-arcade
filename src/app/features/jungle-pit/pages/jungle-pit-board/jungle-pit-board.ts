@@ -9,14 +9,18 @@ import {
   viewChild,
 } from '@angular/core';
 import { ArcadeBackButton } from '@app/shared';
-import { I18nService } from '@core/i18n/i18n.service';
+import {
+  RssI18nKey,
+  RssI18nTranslatePipe,
+  RssI18nTranslateService,
+} from '@rssbr/i18n-translate';
 import { JunglePitConstants, JunglePitInputKey } from '../../models/jungle-pit.model';
 import { JunglePitEngineService } from '../../services/engine/jungle-pit-engine.service';
 import { JunglePitRendererService } from '../../services/renderer/jungle-pit-renderer.service';
 
 @Component({
   selector: 'app-jungle-pit-board',
-  imports: [ArcadeBackButton],
+  imports: [ArcadeBackButton, RssI18nTranslatePipe],
   templateUrl: './jungle-pit-board.html',
   styleUrl: './jungle-pit-board.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,8 +30,21 @@ import { JunglePitRendererService } from '../../services/renderer/jungle-pit-ren
   },
 })
 export class JunglePitBoard implements AfterViewInit, OnDestroy {
+  private static readonly STAGE_NAME_KEYS: readonly RssI18nKey[] = [
+    'junglePit.stageNames.s1',
+    'junglePit.stageNames.s2',
+    'junglePit.stageNames.s3',
+    'junglePit.stageNames.s4',
+    'junglePit.stageNames.s5',
+    'junglePit.stageNames.s6',
+    'junglePit.stageNames.s7',
+    'junglePit.stageNames.s8',
+    'junglePit.stageNames.s9',
+    'junglePit.stageNames.s10',
+  ];
+
   protected readonly engine = inject(JunglePitEngineService);
-  protected readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(RssI18nTranslateService);
   private readonly renderer = inject(JunglePitRendererService);
 
   protected readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('gameCanvas');
@@ -36,8 +53,8 @@ export class JunglePitBoard implements AfterViewInit, OnDestroy {
   protected readonly stageNumbers: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   protected readonly currentStageName = computed<string>(() => {
-    const names = this.i18n.t().junglePit.stageNames;
-    return names[this.engine.stageNumber() - 1] ?? '';
+    const key = JunglePitBoard.STAGE_NAME_KEYS[this.engine.stageNumber() - 1];
+    return key ? this.i18n.t(key) : '';
   });
 
   protected readonly formattedTime = computed<string>(() => {

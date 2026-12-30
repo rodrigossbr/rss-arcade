@@ -4,12 +4,12 @@
       class="stat-box player"
       [class.active-turn]="game.currentTurn() === 'player' && game.status() === 'PLAYING'"
     >
-      <span class="label">{{ i18n.t().checkers.lightPieces }}</span>
+      <span class="label">{{ 'checkers.lightPieces' | i18nTranslate }}</span>
       <span class="value">{{ game.pieceCounts().player }}</span>
     </div>
 
     <div class="stat-box turn" [class.capture-alert]="game.mustCapture()">
-      <span class="label">{{ i18n.t().checkers.turn }}</span>
+      <span class="label">{{ 'checkers.turn' | i18nTranslate }}</span>
       <span class="value turn-text">{{ turnLabel() }}</span>
     </div>
 
@@ -22,7 +22,7 @@
     </div>
 
     <div class="stat-box record">
-      <span class="label">{{ i18n.t().checkers.wins }}</span>
+      <span class="label">{{ 'checkers.wins' | i18nTranslate }}</span>
       <span class="value">{{ game.playerWins() }}</span>
     </div>
   </div>
@@ -33,18 +33,18 @@
       class="action-btn"
       [disabled]="!game.canUndo()"
       (click)="game.undoMove()"
-      [attr.aria-label]="i18n.t().checkers.undoAria"
+      [attr.aria-label]="'checkers.undoAria' | i18nTranslate"
     >
-      {{ i18n.t().checkers.undoBtn }}
+      {{ 'checkers.undoBtn' | i18nTranslate }}
     </button>
     <button
       type="button"
       class="action-btn"
       [disabled]="game.status() === 'IDLE'"
       (click)="game.startGame()"
-      [attr.aria-label]="i18n.t().checkers.restartAria"
+      [attr.aria-label]="'checkers.restartAria' | i18nTranslate"
     >
-      {{ i18n.t().checkers.restartBtn }}
+      {{ 'checkers.restartBtn' | i18nTranslate }}
     </button>
     <button
       type="button"
@@ -52,9 +52,9 @@
       [class.muted]="game.isMuted()"
       [attr.aria-pressed]="game.isMuted()"
       (click)="game.toggleMute()"
-      [attr.aria-label]="i18n.t().checkers.toggleSoundAria"
+      [attr.aria-label]="'checkers.toggleSoundAria' | i18nTranslate"
     >
-      {{ game.isMuted() ? i18n.t().checkers.soundOffBtn : i18n.t().checkers.soundOnBtn }}
+      {{ (game.isMuted() ? 'checkers.soundOffBtn' : 'checkers.soundOnBtn') | i18nTranslate }}
     </button>
   </div>
 </div>

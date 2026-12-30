@@ -1,37 +1,35 @@
 import { Component, computed, ElementRef, inject, ViewChild } from '@angular/core';
-import { I18nService } from '@core/i18n/i18n.service';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { CheckersEngineService } from '../../services/checkers-engine/checkers-engine.service';
 import { CheckersSettings } from '../checkers-settings/checkers-settings';
 
 @Component({
   selector: 'app-checkers-overlay',
-  imports: [CheckersSettings],
+  imports: [CheckersSettings, RssI18nTranslatePipe],
   templateUrl: './checkers-overlay.html',
   styleUrl: './checkers-overlay.scss',
 })
 export class CheckersOverlay {
   protected readonly game = inject(CheckersEngineService);
-  protected readonly i18n = inject(I18nService);
+  private readonly i18n = inject(RssI18nTranslateService);
 
   protected readonly resultTitle = computed(() => {
-    const c = this.i18n.t().checkers;
     const winner = this.game.winner();
     if (winner === 'draw') {
-      return c.drawTitle;
+      return this.i18n.t('checkers.drawTitle');
     }
     if (this.game.mode() === 'ai') {
-      return winner === 'player' ? c.youWinTitle : c.aiWinsTitle;
+      return this.i18n.t(winner === 'player' ? 'checkers.youWinTitle' : 'checkers.aiWinsTitle');
     }
-    return winner === 'player' ? c.lightWinsTitle : c.darkWinsTitle;
+    return this.i18n.t(winner === 'player' ? 'checkers.lightWinsTitle' : 'checkers.darkWinsTitle');
   });
 
   protected readonly resultSubtitle = computed(() => {
-    const c = this.i18n.t().checkers;
     const winner = this.game.winner();
     if (winner === 'draw') {
-      return c.drawSubtitle;
+      return this.i18n.t('checkers.drawSubtitle');
     }
-    return `${c.capturesPrefix}: ${this.game.capturedByPlayer()} × ${this.game.capturedByOpponent()}`;
+    return `${this.i18n.t('checkers.capturesPrefix')}: ${this.game.capturedByPlayer()} × ${this.game.capturedByOpponent()}`;
   });
 
   @ViewChild('btnAction')

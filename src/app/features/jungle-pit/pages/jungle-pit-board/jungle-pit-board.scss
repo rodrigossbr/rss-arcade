@@ -34,7 +34,8 @@
 
 .hud-group,
 .hud-actions,
-.overlay-actions {
+.overlay-actions,
+.diff-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -183,14 +184,16 @@
   gap: 6px;
 }
 
-.stage-chip {
-  height: 34px;
+.stage-chip,
+.diff-chip {
+  height: 32px;
+  padding: 0 10px;
   border-radius: 8px;
   border: 1px solid rgba(251, 191, 36, 0.45);
   background: rgba(15, 23, 42, 0.9);
   color: #f8fafc;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
 
   &.active {

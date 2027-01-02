@@ -1,6 +1,9 @@
 import { isPlatformBrowser } from '@angular/common';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { JunglePitDifficultiesData } from '../../data/jungle-pit-difficulties.data';
 import { JunglePitStageCatalog } from '../../data/jungle-pit-stages';
+import { JunglePitDifficultyConfig } from '../../models/difficulty-config.model';
+import { JunglePitDifficulty } from '../../models/difficulty.model';
 import {
   ActiveEnemyState,
   ActiveLogState,
@@ -42,6 +45,12 @@ export class JunglePitEngineService {
 
   public readonly highScore = computed<number>(() => this.store.state().highScore);
   public readonly maxUnlockedStage = computed<number>(() => this.store.state().maxUnlockedStage);
+  public readonly difficulty = computed<JunglePitDifficulty>(
+    () => this.store.state().difficulty ?? 'medium',
+  );
+  public readonly difficultyConfig = computed<JunglePitDifficultyConfig>(() =>
+    JunglePitDifficultiesData.getDifficulty(this.difficulty()),
+  );
   public readonly isMuted = this.audio.isMuted;
 
   private readonly keys: Record<JunglePitInputKey, boolean> = {
@@ -72,16 +81,25 @@ export class JunglePitEngineService {
     }
   }
 
+  public setDifficulty(difficulty: JunglePitDifficulty): void {
+    this.store.updatePartialState({ difficulty });
+    if (this.status() === 'idle') {
+      const cfg = JunglePitDifficultiesData.getDifficulty(difficulty);
+      this.lives.set(cfg.lives);
+      this.timeRemaining.set(Math.round(this.currentStage.timeLimit * cfg.timeMultiplier));
+    }
+  }
+
   public startNewExpedition(startStage = 1): void {
     this.score.set(0);
-    this.lives.set(JunglePitConstants.STARTING_LIVES);
+    this.lives.set(this.difficultyConfig().lives);
     this.loadStage(startStage, true);
   }
 
   public startStage(stageNum: number): void {
     if (this.lives() <= 0 || this.status() === 'game-over' || this.status() === 'victory') {
       this.score.set(0);
-      this.lives.set(JunglePitConstants.STARTING_LIVES);
+      this.lives.set(this.difficultyConfig().lives);
     }
     this.loadStage(stageNum, true);
   }
@@ -99,7 +117,7 @@ export class JunglePitEngineService {
   public retryCurrentStage(): void {
     if (this.lives() <= 0) {
       this.score.set(0);
-      this.lives.set(JunglePitConstants.STARTING_LIVES);
+      this.lives.set(this.difficultyConfig().lives);
     }
     this.loadStage(this.stageNumber(), true);
   }
@@ -247,7 +265,10 @@ export class JunglePitEngineService {
     if (nextTime <= 0) {
       this.handlePlayerHit();
       if (this.status() === 'playing') {
-        this.timeRemaining.set(Math.max(25, Math.floor(this.currentStage.timeLimit * 0.5)));
+        const scaledTime = Math.round(
+          this.currentStage.timeLimit * this.difficultyConfig().timeMultiplier,
+        );
+        this.timeRemaining.set(Math.max(25, Math.floor(scaledTime * 0.5)));
       }
       this.emitFrame();
       return;
@@ -302,7 +323,9 @@ export class JunglePitEngineService {
     this.stageNumber.set(this.currentStage.stageNumber);
     this.biome.set(this.currentStage.biome);
     this.totalScreens.set(this.currentStage.screens.length);
-    this.timeRemaining.set(this.currentStage.timeLimit);
+    this.timeRemaining.set(
+      Math.round(this.currentStage.timeLimit * this.difficultyConfig().timeMultiplier),
+    );
     this.totalStageRelics.set(JunglePitStageCatalog.countStageRelics(this.currentStage));
     this.collectedRelics.clear();
     this.relicsCollected.set(0);
@@ -381,9 +404,11 @@ export class JunglePitEngineService {
 
   private updateLogs(dt: number): void {
     const pCenterX = this.player.x + JunglePitConstants.PLAYER_W * 0.5;
+    const speedMult = this.difficultyConfig().hazardSpeedMultiplier;
     for (const log of this.activeLogs) {
-      log.x -= log.speed * dt;
-      log.rotation -= (log.speed * dt) / log.radius;
+      const scaledSpeed = log.speed * speedMult;
+      log.x -= scaledSpeed * dt;
+      log.rotation -= (scaledSpeed * dt) / log.radius;
 
       // Award jump-over bonus when player is above a passing log
       if (
@@ -408,8 +433,9 @@ export class JunglePitEngineService {
   }
 
   private updateEnemies(dt: number): void {
+    const speedMult = this.difficultyConfig().hazardSpeedMultiplier;
     for (const enemy of this.activeEnemies) {
-      enemy.x += enemy.dir * enemy.speed * dt;
+      enemy.x += enemy.dir * enemy.speed * speedMult * dt;
       if (enemy.x <= enemy.minX) {
         enemy.x = enemy.minX;
         enemy.dir = 1;
@@ -805,9 +831,12 @@ export class JunglePitEngineService {
 
     if (Math.abs(pCenterX - goalX) < 34) {
       this.stopLoop();
-      const bonus = Math.ceil(this.timeRemaining()) * 15;
+      const bonus = Math.round(
+        Math.ceil(this.timeRemaining()) * 15 * this.difficultyConfig().scoreMultiplier,
+      );
       this.lastTimeBonus.set(bonus);
-      this.addScore(1000 + bonus);
+      this.score.update((s) => s + bonus);
+      this.addScore(1000);
 
       const nextUnlocked = Math.min(
         JunglePitConstants.TOTAL_STAGES,
@@ -892,7 +921,8 @@ export class JunglePitEngineService {
   }
 
   private addScore(points: number): void {
-    const updated = this.score() + points;
+    const scaled = Math.round(points * this.difficultyConfig().scoreMultiplier);
+    const updated = this.score() + scaled;
     this.score.set(updated);
     if (updated > this.highScore()) {
       this.store.updatePartialState({ highScore: updated });

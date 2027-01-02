@@ -56,6 +56,15 @@ export class HomeComponent {
         routerLink: '/jungle-pit',
       },
       {
+        key: 'cave-rescue',
+        title: this.i18n.t('home.cards.caveRescueTitle'),
+        description: this.i18n.t('home.cards.caveRescueDesc'),
+        icon: '⛑️',
+        badge: isPt ? '10 FASES' : '10 STAGES',
+        variant: 'cave-rescue-card',
+        routerLink: '/cave-rescue',
+      },
+      {
         key: 'checkers',
         title: this.i18n.t('home.cards.checkersTitle'),
         description: this.i18n.t('home.cards.checkersDesc'),

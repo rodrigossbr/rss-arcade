@@ -75,9 +75,16 @@ Um platformer 2D retrô-moderno em HTML5 Canvas a 60 FPS inspirado no clássico 
 - **Mecânica:** Cipós com física de pêndulo, jacarés com boca animada, troncos rolantes, fogueiras, cobras, areia movediça pulsante, escadas para túneis subterrâneos com escorpiões e morcegos, relíquias colecionáveis e o Ídolo Dourado na fase final.
 - **Destaques Técnicos:**
   - Loop a 60 FPS em Canvas (`requestAnimationFrame` + `dt`) com *coyote time*, *jump buffer* e *hitbox padding*.
-  - Progresso de fases desbloqueadas e recorde persistidos via `@rssbr/state-store`, efeitos sonoros sintetizados via Web Audio (incluindo grito retrô no cipó) e controles para teclado e touch mobile.
+  - Progresso de fases desbloqueadas, dificuldade (Fácil / Médio / Difícil) e recorde persistidos via `@rssbr/state-store`, efeitos sonoros sintetizados via Web Audio (incluindo grito retrô no cipó) e controles para teclado e touch mobile.
 
-### 4. Damas (Damas Brasileiras) ♟️
+### 4. Cave Rescue (Inspirado no H.E.R.O. — 10 Fases, 3 Dificuldades) ⛑️
+Um jogo de resgate subterrâneo em HTML5 Canvas a 60 FPS inspirado no *H.E.R.O.* do Atari 2600, com **10 fases multi-salas** e **3 níveis de dificuldade persistidos** (Fácil, Médio e Difícil).
+- **Mecânica:** Voo com jetpack/hélice, laser no visor, dinamite (TNT) para abrir barreiras (com dano progressivo por laser para evitar bloqueios), lanternas que apagam e ativam modo escuro com holofote, paredes de magma, água subterrânea, morcegos, aranhas, cobras, besouros e mineiros presos.
+- **Destaques Técnicos:**
+  - Transições contínuas entre salas `20×11` com passagens alinhadas, barra de energia, explosões com screen shake e efeitos sonoros sintetizados via `@rssbr/audio`.
+  - Recorde, fases desbloqueadas e dificuldade persistidos via `@rssbr/state-store`, além de controles responsivos para desktop e touch mobile.
+
+### 5. Damas (Damas Brasileiras) ♟️
 Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Minimax com Poda Alfa-Beta** e modo local para 2 jogadores.
 - **Regras:** Captura obrigatória com lei da maioria, captura para trás com pedras comuns, capturas múltiplas em cadeia, Dama longa (voadora) e empate por 40 lances sem progresso.
 - **Destaques Técnicos:**
@@ -88,7 +95,7 @@ Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Mi
   <img src="./docs/prints/checkers.png" alt="Gameplay do jogo de Damas" width="800">
 </div>
 
-### 5. Tetris 🧱 *(Em Desenvolvimento)*
+### 6. Tetris 🧱 *(Em Desenvolvimento)*
 - **Foco:** Rotação de tetrominós, pontuação por linhas eliminadas, curva de gravidade progressiva e controles responsivos.
 
 ---
@@ -112,6 +119,7 @@ src/
     │   ├── snake-game/    # Engine de Grid, áudio e UI do Snake
     │   ├── river-strike/  # Combate aéreo de 10 fases, áudio sintetizado e UI do River Strike
     │   ├── jungle-pit/    # Platformer 2D Canvas de 10 fases, renderizador, áudio e UI
+    │   ├── cave-rescue/   # Resgate subterrâneo multi-salas de 10 fases, renderizador, áudio e UI
     │   └── checkers/      # Regras de Damas Brasileiras, IA Minimax, áudio sintetizado e UI
     └── shared/            # Componentes e diretivas reutilizáveis (Botão Voltar, Seletor de Tema, Tooltip)
 ```

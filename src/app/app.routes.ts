@@ -31,6 +31,12 @@ export const routes: Routes = [
       import('@feature/jungle-pit/jungle-pit.routes').then((m) => m.JUNGLE_PIT_ROUTES),
   },
   {
+    path: 'cave-rescue',
+    title: 'Cave Rescue | RSS Arcade',
+    loadChildren: () =>
+      import('@feature/cave-rescue/cave-rescue.routes').then((m) => m.CAVE_RESCUE_ROUTES),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

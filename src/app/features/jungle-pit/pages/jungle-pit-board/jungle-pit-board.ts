@@ -11,6 +11,8 @@ import {
 import { ArcadeBackButton, ArcadeGamepadEvent, ArcadeTouchGamepad } from '@app/shared';
 import { RssI18nKey, RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { RssMediaIfDirective } from '@rssbr/media-query';
+import { JunglePitDifficultiesData } from '../../data/jungle-pit-difficulties.data';
+import { JunglePitDifficulty } from '../../models/difficulty.model';
 import { JunglePitConstants, JunglePitInputKey } from '../../models/jungle-pit.model';
 import { JunglePitEngineService } from '../../services/engine/jungle-pit-engine.service';
 import { JunglePitRendererService } from '../../services/renderer/jungle-pit-renderer.service';
@@ -48,6 +50,13 @@ export class JunglePitBoard implements AfterViewInit, OnDestroy {
   protected readonly canvasWidth = JunglePitConstants.WIDTH;
   protected readonly canvasHeight = JunglePitConstants.HEIGHT;
   protected readonly stageNumbers: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  protected readonly difficulties: readonly {
+    id: JunglePitDifficulty;
+    labelKey: 'junglePit.easy' | 'junglePit.medium' | 'junglePit.hard';
+  }[] = JunglePitDifficultiesData.DIFFICULTIES.map((item) => ({
+    id: item.id,
+    labelKey: `junglePit.${item.id}` as const,
+  }));
 
   protected readonly currentStageName = computed<string>(() => {
     const key = JunglePitBoard.STAGE_NAME_KEYS[this.engine.stageNumber() - 1];

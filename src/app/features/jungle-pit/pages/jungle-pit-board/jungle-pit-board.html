@@ -92,6 +92,24 @@
             </div>
           </div>
 
+          <div
+            class="diff-row"
+            role="group"
+            [attr.aria-label]="'junglePit.difficultyGroupAria' | i18nTranslate"
+          >
+            @for (item of difficulties; track item.id) {
+              <button
+                type="button"
+                class="diff-chip"
+                [class.active]="engine.difficulty() === item.id"
+                [attr.aria-pressed]="engine.difficulty() === item.id"
+                (click)="engine.setDifficulty(item.id)"
+              >
+                {{ item.labelKey | i18nTranslate }}
+              </button>
+            }
+          </div>
+
           <button type="button" class="btn-neon" (click)="engine.startStage(engine.stageNumber())">
             {{
               engine.stageNumber() === 1
@@ -149,6 +167,23 @@
           <p class="overlay-score">
             {{ 'junglePit.finalScore' | i18nTranslate }}: {{ engine.score() }}
           </p>
+          <div
+            class="diff-row"
+            role="group"
+            [attr.aria-label]="'junglePit.difficultyGroupAria' | i18nTranslate"
+          >
+            @for (item of difficulties; track item.id) {
+              <button
+                type="button"
+                class="diff-chip"
+                [class.active]="engine.difficulty() === item.id"
+                [attr.aria-pressed]="engine.difficulty() === item.id"
+                (click)="engine.setDifficulty(item.id)"
+              >
+                {{ item.labelKey | i18nTranslate }}
+              </button>
+            }
+          </div>
           <button type="button" class="btn-neon" (click)="engine.retryCurrentStage()">
             {{ 'junglePit.retryStage' | i18nTranslate }}
           </button>

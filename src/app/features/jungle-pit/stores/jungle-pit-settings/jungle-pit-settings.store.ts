@@ -19,6 +19,7 @@ export class JunglePitSettingsStore extends StateStoreService<JunglePitProgressS
       highScore: 0,
       maxUnlockedStage: 1,
       bestRelics: 0,
+      difficulty: 'medium',
     };
   }
 }

@@ -33,6 +33,13 @@ describe('JunglePitBoard', () => {
     expect(el.textContent).toContain('JUNGLE PIT');
     expect(el.querySelectorAll('.stage-chip')).toHaveLength(10);
 
+    const diffButtons = Array.from(el.querySelectorAll('.diff-chip')) as HTMLButtonElement[];
+    expect(diffButtons).toHaveLength(3);
+    diffButtons[2].click();
+    fixture.detectChanges();
+    expect(engine.difficulty()).toBe('hard');
+    expect(diffButtons[2].textContent?.trim()).toBe('Difícil');
+
     // Start stage 1
     el.querySelector<HTMLButtonElement>('.btn-neon')?.click();
     fixture.detectChanges();

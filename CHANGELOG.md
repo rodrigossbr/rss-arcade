@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Renamed River Raid to River Strike** across the entire codebase, routes (`/river-strike`), state store (`RIVER_STRIKE`), i18n dictionaries, assets (`docs/prints/river-strike.png`), `package.json`, and documentation.
 
 ### Added
+- **3 persisted difficulty levels in Jungle Pit** (Easy, Medium, Hard) scaling lives, time limit, log/enemy speeds, and score multiplier.
+- **Cave Rescue** (`/cave-rescue`): H.E.R.O.-inspired HTML5 Canvas underground rescue game with **10 multi-room cavern stages**, **3 persisted difficulties** (Easy, Medium, Hard), jetpack flight, laser visor, TNT wall blasting, destructible lanterns & dark headlamp spotlight rooms, magma/water hazards, 4 animated enemy types, synthesized Web Audio SFX (`@rssbr/audio`), unlocked-stage selector, and mobile touch controls.
 - **10-stage River Strike campaign** with progressive river biomes, central islands, crossing enemy jets, armored bridges with HP bars, throttle controls (`↑`/`↓`), unlocked-stage selector, stage-clear bonus overlay, victory finale, and new synth SFX (`hit`, `stageClear`, `victory`).
 
 ### Fixed

@@ -75,9 +75,16 @@ A 60 FPS HTML5 Canvas retro-modern 2D platformer inspired by Atari 2600's *Pitfa
 - **Mechanics:** Pendulum swinging vines, snapping crocodiles, rolling logs, campfires, cobras, pulsing quicksand, ladders to underground brick tunnels with patrolling scorpions & cave bats, collectible relics, and the Golden Idol finale.
 - **Engineering Highlights:**
   - Frame-rate-independent 60 FPS Canvas loop (`requestAnimationFrame` + `dt`) with coyote time, jump buffering, and AABB hitbox padding.
-  - Persistent unlocked stages & high score via `@rssbr/state-store`, synthesized Web Audio SFX (including retro vine yell), and responsive desktop + mobile touch controls.
+  - Persistent unlocked stages, difficulty (Easy / Medium / Hard), & high score via `@rssbr/state-store`, synthesized Web Audio SFX (including retro vine yell), and responsive desktop + mobile touch controls.
 
-### 4. Checkers (Damas Brasileiras) ♟️
+### 4. Cave Rescue (H.E.R.O.-inspired — 10 Stages, 3 Difficulties) ⛑️
+A 60 FPS HTML5 Canvas underground rescue game inspired by Atari 2600's *H.E.R.O.*, featuring **10 multi-room cavern stages** and **3 persisted difficulty levels** (Easy, Medium, Hard).
+- **Mechanics:** Jetpack/rotor flight, visor laser beam, TNT dynamite wall blasting (with laser barrier chipping to prevent softlocks), hanging lanterns that plunge rooms into headlamp darkness, magma walls, underground water, bats, spiders, snakes, beetles, and trapped miners.
+- **Engineering Highlights:**
+  - Seamless multi-room transitions across aligned `20×11` cavern grids, power gauge management, screen-shake explosions, and synthesized Web Audio SFX (`@rssbr/audio`).
+  - Persistent high score, unlocked stages, and difficulty via `@rssbr/state-store`, plus responsive desktop + mobile touch controls.
+
+### 5. Checkers (Damas Brasileiras) ♟️
 Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta Pruning** and a local 2-player mode.
 - **Rules:** Mandatory capture with majority rule, backward captures for regular pieces, multi-jump chains, flying kings, and 40-move draw detection.
 - **Engineering Highlights:**
@@ -88,7 +95,7 @@ Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta 
   <img src="./docs/prints/checkers.png" alt="Checkers Gameplay" width="800">
 </div>
 
-### 5. Tetris 🧱 *(In Development)*
+### 6. Tetris 🧱 *(In Development)*
 - **Focus:** Tetromino rotation, line-clear scoring, progressive gravity curve, and responsive controls.
 
 ---
@@ -112,6 +119,7 @@ src/
     │   ├── snake-game/    # Grid engine, audio, and Snake UI
     │   ├── river-strike/  # 10-stage aerial combat engine, synth audio, and River Strike UI
     │   ├── jungle-pit/    # 10-stage Canvas platformer engine, renderer, synth audio, and UI
+    │   ├── cave-rescue/   # 10-stage multi-room jetpack rescue engine, renderer, synth audio, and UI
     │   └── checkers/      # Brazilian Checkers rules, Minimax AI, synth audio, and UI
     └── shared/            # Reusable components & directives (Back button, Theme selector, Tooltip)
 ```

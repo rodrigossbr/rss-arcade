@@ -18,12 +18,12 @@
   color: inherit;
   cursor: pointer;
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
   box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.25),
-    0 0 18px rgba(var(--card-neon-rgb), 0.2);
+    0 6px 20px rgba(0, 0, 0, 0.25),
+    0 0 16px rgba(var(--card-neon-rgb), 0.2);
 
   &:hover:not(.locked),
   &:focus-visible:not(.locked) {
@@ -31,9 +31,9 @@
     border-color: var(--card-neon);
     outline: none;
     box-shadow:
-      0 16px 34px rgba(0, 0, 0, 0.36),
-      0 0 28px rgba(var(--card-neon-rgb), 0.52),
-      inset 0 0 20px rgba(var(--card-neon-rgb), 0.14);
+      0 14px 32px rgba(0, 0, 0, 0.36),
+      0 0 26px rgba(var(--card-neon-rgb), 0.52),
+      inset 0 0 18px rgba(var(--card-neon-rgb), 0.14);
 
     .card-preview {
       filter: brightness(1.12);
@@ -54,49 +54,35 @@
   &.snake-card {
     --card-neon: #34d399;
     --card-neon-rgb: 52, 211, 153;
-
-    .card-preview {
-      background: radial-gradient(circle at 30% 20%, #10b981, #065f46 58%, #022c22 100%);
-    }
+    --card-bg: radial-gradient(circle at 30% 20%, #10b981, #065f46 58%, #022c22);
   }
-
   &.river-strike-card {
     --card-neon: #38bdf8;
     --card-neon-rgb: 56, 189, 248;
-
-    .card-preview {
-      background: radial-gradient(circle at 30% 20%, #0ea5e9, #1d4ed8 58%, #0b1636 100%);
-    }
+    --card-bg: radial-gradient(circle at 30% 20%, #0ea5e9, #1d4ed8 58%, #0b1636);
   }
-
   &.checkers-card {
     --card-neon: #a78bfa;
     --card-neon-rgb: 167, 139, 250;
-
-    .card-preview {
-      background: radial-gradient(circle at 30% 20%, #8b5cf6, #3730a3 58%, #141236 100%);
-    }
+    --card-bg: radial-gradient(circle at 30% 20%, #8b5cf6, #3730a3 58%, #141236);
   }
-
   &.jungle-pit-card {
     --card-neon: #fbbf24;
     --card-neon-rgb: 251, 191, 36;
-
-    .card-preview {
-      background: radial-gradient(circle at 30% 20%, #f59e0b, #15803d 56%, #052e16 100%);
-    }
+    --card-bg: radial-gradient(circle at 30% 20%, #f59e0b, #15803d 56%, #052e16);
   }
-
-  &.space-invaders-card {
-    --card-neon: #94a3b8;
-    --card-neon-rgb: 148, 163, 184;
+  &.cave-rescue-card {
+    --card-neon: #fb923c;
+    --card-neon-rgb: 251, 146, 60;
+    --card-bg: radial-gradient(circle at 30% 20%, #f97316, #991b1b 56%, #1c1917);
   }
 
   &.locked {
+    --card-neon: #94a3b8;
+    --card-neon-rgb: 148, 163, 184;
     opacity: 0.68;
     cursor: not-allowed;
-    border-style: dashed;
-    border-color: var(--border-ui);
+    border: 1.5px dashed var(--border-ui);
     background: var(--neutral-100);
     box-shadow: none;
 
@@ -120,6 +106,7 @@
   align-items: center;
   justify-content: center;
   font-size: 3.6rem;
+  background: var(--card-bg);
   border-bottom: 1px solid rgba(var(--card-neon-rgb), 0.35);
   transition: filter 0.25s ease;
   overflow: hidden;
@@ -204,7 +191,6 @@
   box-shadow:
     0 6px 18px rgba(15, 23, 42, 0.08),
     0 0 14px rgba(var(--card-neon-rgb), 0.18);
-
   &:hover,
   &:focus-visible {
     box-shadow:

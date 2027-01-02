@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-arcade/issues"
   },
-  "description": "RSS Arcade — coletânea interativa de jogos clássicos (Snake, River Strike de 10 fases, Jungle Pit de 10 fases e Damas com IA Minimax) desenvolvida em Angular com identidade visual RSS e temas dinâmicos.",
+  "description": "RSS Arcade — coletânea interativa de jogos clássicos (Snake, River Strike, Jungle Pit, Cave Rescue e Damas com IA Minimax) desenvolvida em Angular com identidade visual RSS e temas dinâmicos.",
   "keywords": [
     "angular-games",
     "retro-gaming",

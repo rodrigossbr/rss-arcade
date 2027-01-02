@@ -1,0 +1,233 @@
+<app-arcade-back-button (backClick)="engine.stopGame()" />
+
+<div class="cave-shell">
+  <div class="arcade-cabinet">
+    <header class="hud-bar">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'caveRescue.stage' | i18nTranslate }}</span>
+          <strong>{{ engine.stageNumber() }}/{{ totalStages }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'caveRescue.room' | i18nTranslate }}</span>
+          <strong>{{ engine.roomsVisited() }}/{{ engine.totalRooms() }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'caveRescue.score' | i18nTranslate }}</span>
+          <strong>{{ engine.score() }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'caveRescue.highScore' | i18nTranslate }}</span>
+          <strong>{{ engine.highScore() }}</strong>
+        </div>
+        <div class="hud-pill" [class.hud-warn]="powerPercent() <= 25">
+          <span class="hud-label">{{ 'caveRescue.power' | i18nTranslate }}</span>
+          <div class="power-track">
+            <div class="power-fill" [style.width.%]="powerPercent()"></div>
+          </div>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">TNT</span>
+          <strong>🧨 {{ engine.dynamite() }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'caveRescue.lives' | i18nTranslate }}</span>
+          <strong class="hearts">
+            @for (h of livesArray(); track h) {
+              <span aria-hidden="true">❤️</span>
+            }
+          </strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        @if (engine.status() === 'playing' || engine.status() === 'paused') {
+          <button type="button" class="hud-btn" (click)="engine.togglePause()">
+            {{
+              (engine.status() === 'paused' ? 'caveRescue.resume' : 'caveRescue.pause')
+                | i18nTranslate
+            }}
+          </button>
+        }
+        <button type="button" class="hud-btn" (click)="engine.toggleMute()">
+          {{ (engine.isMuted() ? 'caveRescue.soundOff' : 'caveRescue.soundOn') | i18nTranslate }}
+        </button>
+      </div>
+    </header>
+
+    <div class="viewport-stage">
+      <canvas
+        #gameCanvas
+        class="game-canvas"
+        [width]="canvasWidth"
+        [height]="canvasHeight"
+        role="img"
+        [attr.aria-label]="'caveRescue.canvasAria' | i18nTranslate"
+      ></canvas>
+
+      @if (engine.status() === 'idle') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'caveRescue.title' | i18nTranslate"
+        >
+          <h1 class="overlay-title">{{ 'caveRescue.title' | i18nTranslate }}</h1>
+          <p class="overlay-subtitle">{{ 'caveRescue.subtitle' | i18nTranslate }}</p>
+
+          <div class="stage-picker">
+            <span class="picker-label">
+              {{ 'caveRescue.selectStage' | i18nTranslate }}:
+              <strong>{{ engine.stageNumber() }}. {{ currentStageName() }}</strong>
+            </span>
+            <div class="stage-grid">
+              @for (num of stageNumbers; track num) {
+                <button
+                  type="button"
+                  class="stage-chip"
+                  [class.active]="engine.stageNumber() === num"
+                  [disabled]="num > engine.maxUnlockedStage()"
+                  (click)="engine.selectPreviewStage(num)"
+                >
+                  {{ num > engine.maxUnlockedStage() ? '🔒' : num }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div
+            class="diff-row"
+            role="group"
+            [attr.aria-label]="'caveRescue.difficultyGroupAria' | i18nTranslate"
+          >
+            @for (item of difficulties; track item.id) {
+              <button
+                type="button"
+                class="diff-chip"
+                [class.active]="engine.difficulty() === item.id"
+                [attr.aria-pressed]="engine.difficulty() === item.id"
+                (click)="engine.setDifficulty(item.id)"
+              >
+                {{ item.labelKey | i18nTranslate }}
+              </button>
+            }
+          </div>
+
+          <button type="button" class="btn-neon" (click)="engine.startStage(engine.stageNumber())">
+            {{
+              engine.stageNumber() === 1
+                ? ('caveRescue.startMission' | i18nTranslate)
+                : ('caveRescue.playStage' | i18nTranslate) + ' ' + engine.stageNumber()
+            }}
+          </button>
+        </div>
+      }
+
+      @if (engine.status() === 'paused') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'caveRescue.paused' | i18nTranslate"
+        >
+          <h2 class="overlay-title">{{ 'caveRescue.paused' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">{{ engine.stageNumber() }}. {{ currentStageName() }}</p>
+          <div class="overlay-actions">
+            <button type="button" class="btn-neon" (click)="engine.togglePause()">
+              {{ 'caveRescue.resume' | i18nTranslate }}
+            </button>
+            <button type="button" class="hud-btn" (click)="engine.retryCurrentStage()">
+              {{ 'caveRescue.retryStage' | i18nTranslate }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (engine.status() === 'stage-clear') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'caveRescue.stageCleared' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-green">{{ 'caveRescue.stageCleared' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">
+            {{ engine.stageNumber() }}. {{ currentStageName() }} &bull;
+            {{ 'caveRescue.stageBonus' | i18nTranslate }}: +{{ engine.lastStageBonus() }}
+          </p>
+          <p class="overlay-score">
+            {{ 'caveRescue.score' | i18nTranslate }}: {{ engine.score() }}
+          </p>
+          <button type="button" class="btn-neon" (click)="engine.nextStage()">
+            {{ 'caveRescue.nextStage' | i18nTranslate }}
+          </button>
+        </div>
+      }
+
+      @if (engine.status() === 'game-over') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'caveRescue.gameOver' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-red">{{ 'caveRescue.gameOver' | i18nTranslate }}</h2>
+          <p class="overlay-score">
+            {{ 'caveRescue.finalScore' | i18nTranslate }}: {{ engine.score() }}
+          </p>
+          <div
+            class="diff-row"
+            role="group"
+            [attr.aria-label]="'caveRescue.difficultyGroupAria' | i18nTranslate"
+          >
+            @for (item of difficulties; track item.id) {
+              <button
+                type="button"
+                class="diff-chip"
+                [class.active]="engine.difficulty() === item.id"
+                [attr.aria-pressed]="engine.difficulty() === item.id"
+                (click)="engine.setDifficulty(item.id)"
+              >
+                {{ item.labelKey | i18nTranslate }}
+              </button>
+            }
+          </div>
+          <button type="button" class="btn-neon" (click)="engine.retryCurrentStage()">
+            {{ 'caveRescue.retryStage' | i18nTranslate }}
+          </button>
+        </div>
+      }
+
+      @if (engine.status() === 'victory') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'caveRescue.victoryTitle' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-gold">
+            🏆 {{ 'caveRescue.victoryTitle' | i18nTranslate }}
+          </h2>
+          <p class="overlay-subtitle">{{ 'caveRescue.victorySubtitle' | i18nTranslate }}</p>
+          <p class="overlay-score">
+            {{ 'caveRescue.finalScore' | i18nTranslate }}: {{ engine.score() }}
+          </p>
+          <button type="button" class="btn-neon" (click)="engine.startNewExpedition()">
+            {{ 'caveRescue.playAgain' | i18nTranslate }}
+          </button>
+        </div>
+      }
+    </div>
+
+    <footer class="controls-bar">
+      <div class="desktop-hints" *rssMediaIf="'desktop'">
+        <span>{{ 'caveRescue.controlsDesktop' | i18nTranslate }}</span>
+        <span class="hint-muted">{{ 'caveRescue.controlsShortcuts' | i18nTranslate }}</span>
+      </div>
+
+      <app-arcade-touch-gamepad
+        mode="dpad-action"
+        [actionLabel]="'touchControls.laser' | i18nTranslate"
+        [showSecondary]="true"
+        [secondaryLabel]="'touchControls.dynamite' | i18nTranslate"
+        (controlChange)="onGamepadControl($event)"
+        (secondaryTap)="engine.plantDynamite()"
+      />
+    </footer>
+  </div>
+</div>

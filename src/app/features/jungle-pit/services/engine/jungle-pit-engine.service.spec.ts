@@ -316,4 +316,26 @@ describe('JunglePitEngineService', () => {
     engine.step(0.016);
     expect(engine.lives()).toBe(livesBeforeFire - 1);
   });
+
+  it('should scale lives, time limit, hazard speed, and score across 3 difficulties', () => {
+    engine.setDifficulty('easy');
+    engine.startNewExpedition(1);
+    expect(engine.difficulty()).toBe('easy');
+    expect(engine.lives()).toBe(5);
+    const easyTime = engine.timeRemaining();
+    const easyLogBefore = engine.getRenderSnapshot().logs[0].x;
+    engine.step(0.05);
+    const easyLogDelta = easyLogBefore - engine.getRenderSnapshot().logs[0].x;
+
+    engine.setDifficulty('hard');
+    engine.startNewExpedition(1);
+    expect(engine.difficulty()).toBe('hard');
+    expect(engine.lives()).toBe(2);
+    expect(engine.timeRemaining()).toBeLessThan(easyTime);
+    const hardLogBefore = engine.getRenderSnapshot().logs[0].x;
+    engine.step(0.05);
+    const hardLogDelta = hardLogBefore - engine.getRenderSnapshot().logs[0].x;
+    expect(hardLogDelta).toBeGreaterThan(easyLogDelta);
+    expect(engine.difficultyConfig().scoreMultiplier).toBe(1.35);
+  });
 });

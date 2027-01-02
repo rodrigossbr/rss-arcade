@@ -41,7 +41,10 @@
       <div class="hud-actions">
         @if (engine.status() === 'playing' || engine.status() === 'paused') {
           <button type="button" class="hud-btn" (click)="engine.togglePause()">
-            {{ (engine.status() === 'paused' ? 'junglePit.resume' : 'junglePit.pause') | i18nTranslate }}
+            {{
+              (engine.status() === 'paused' ? 'junglePit.resume' : 'junglePit.pause')
+                | i18nTranslate
+            }}
           </button>
         }
         <button type="button" class="hud-btn" (click)="engine.toggleMute()">
@@ -61,7 +64,11 @@
       ></canvas>
 
       @if (engine.status() === 'idle') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="'junglePit.title' | i18nTranslate">
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'junglePit.title' | i18nTranslate"
+        >
           <h1 class="overlay-title">{{ 'junglePit.title' | i18nTranslate }}</h1>
           <p class="overlay-subtitle">{{ 'junglePit.subtitle' | i18nTranslate }}</p>
 
@@ -96,7 +103,11 @@
       }
 
       @if (engine.status() === 'paused') {
-        <div class="overlay-card" role="dialog" [attr.aria-label]="'junglePit.paused' | i18nTranslate">
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'junglePit.paused' | i18nTranslate"
+        >
           <h2 class="overlay-title">{{ 'junglePit.paused' | i18nTranslate }}</h2>
           <p class="overlay-subtitle">{{ engine.stageNumber() }}. {{ currentStageName() }}</p>
           <div class="overlay-actions">
@@ -121,9 +132,7 @@
             {{ engine.stageNumber() }}. {{ currentStageName() }} &bull;
             {{ 'junglePit.timeBonus' | i18nTranslate }}: +{{ engine.lastTimeBonus() }}
           </p>
-          <p class="overlay-score">
-            {{ 'junglePit.score' | i18nTranslate }}: {{ engine.score() }}
-          </p>
+          <p class="overlay-score">{{ 'junglePit.score' | i18nTranslate }}: {{ engine.score() }}</p>
           <button type="button" class="btn-neon" (click)="engine.nextStage()">
             {{ 'junglePit.nextStage' | i18nTranslate }}
           </button>
@@ -165,66 +174,16 @@
     </div>
 
     <footer class="controls-bar">
-      <div class="desktop-hints">
+      <div class="desktop-hints" *rssMediaIf="'desktop'">
         <span>{{ 'junglePit.controlsDesktop' | i18nTranslate }}</span>
         <span class="hint-muted">{{ 'junglePit.controlsShortcuts' | i18nTranslate }}</span>
       </div>
 
-      <div class="touch-controls">
-        <div class="dpad">
-          <button
-            type="button"
-            class="touch-btn"
-            aria-label="Left"
-            (pointerdown)="onControlPress($event, 'left')"
-            (pointerup)="onControlRelease($event, 'left')"
-            (pointerleave)="onControlRelease($event, 'left')"
-          >
-            ◀
-          </button>
-          <button
-            type="button"
-            class="touch-btn"
-            aria-label="Up"
-            (pointerdown)="onControlPress($event, 'up')"
-            (pointerup)="onControlRelease($event, 'up')"
-            (pointerleave)="onControlRelease($event, 'up')"
-          >
-            ▲
-          </button>
-          <button
-            type="button"
-            class="touch-btn"
-            aria-label="Down"
-            (pointerdown)="onControlPress($event, 'down')"
-            (pointerup)="onControlRelease($event, 'down')"
-            (pointerleave)="onControlRelease($event, 'down')"
-          >
-            ▼
-          </button>
-          <button
-            type="button"
-            class="touch-btn"
-            aria-label="Right"
-            (pointerdown)="onControlPress($event, 'right')"
-            (pointerup)="onControlRelease($event, 'right')"
-            (pointerleave)="onControlRelease($event, 'right')"
-          >
-            ▶
-          </button>
-        </div>
-
-        <button
-          type="button"
-          class="touch-btn touch-jump"
-          aria-label="Jump"
-          (pointerdown)="onControlPress($event, 'jump')"
-          (pointerup)="onControlRelease($event, 'jump')"
-          (pointerleave)="onControlRelease($event, 'jump')"
-        >
-          JUMP
-        </button>
-      </div>
+      <app-arcade-touch-gamepad
+        mode="dpad-action"
+        [actionLabel]="'touchControls.jump' | i18nTranslate"
+        (controlChange)="onGamepadControl($event)"
+      />
     </footer>
   </div>
 </div>

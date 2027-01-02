@@ -30,6 +30,7 @@ $border-board: var(--neutral-300);
     border: 2px solid $border-board;
     border-radius: 6px;
     overflow: hidden;
+    touch-action: manipulation;
   }
 }
 

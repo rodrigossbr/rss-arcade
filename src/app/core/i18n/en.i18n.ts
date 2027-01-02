@@ -26,7 +26,8 @@ export default class ArcadeEnDictionary implements RssI18nDictionary {
           checkersTitle: 'Checkers',
           checkersDesc: 'Brazilian Checkers vs Minimax AI or 2 local players!',
           junglePitTitle: 'Jungle Pit',
-          junglePitDesc: 'Pitfall-inspired retro platformer with 10 stages, vines, crocs & tunnels!',
+          junglePitDesc:
+            'Pitfall-inspired retro platformer with 10 stages, vines, crocs & tunnels!',
           upcomingTitle: 'Coming Soon',
           upcomingDesc: 'Next release: Tetris is currently in development!',
         },
@@ -146,6 +147,20 @@ export default class ArcadeEnDictionary implements RssI18nDictionary {
           s9: 'Volcano Trail',
           s10: 'The Golden Temple',
         },
+      },
+      touchControls: {
+        gamepadAria: 'Virtual touch controls',
+        up: 'Up',
+        down: 'Down',
+        left: 'Left',
+        right: 'Right',
+        pause: 'Pause',
+        resume: 'Resume',
+        fire: 'FIRE',
+        jump: 'JUMP',
+        soundOn: 'Sound on',
+        soundOff: 'Sound muted',
+        swipeHint: 'Swipe on the board or use the D-pad',
       },
     };
   }

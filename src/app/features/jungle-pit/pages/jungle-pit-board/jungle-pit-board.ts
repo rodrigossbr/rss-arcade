@@ -8,19 +8,16 @@ import {
   OnDestroy,
   viewChild,
 } from '@angular/core';
-import { ArcadeBackButton } from '@app/shared';
-import {
-  RssI18nKey,
-  RssI18nTranslatePipe,
-  RssI18nTranslateService,
-} from '@rssbr/i18n-translate';
+import { ArcadeBackButton, ArcadeGamepadEvent, ArcadeTouchGamepad } from '@app/shared';
+import { RssI18nKey, RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
+import { RssMediaIfDirective } from '@rssbr/media-query';
 import { JunglePitConstants, JunglePitInputKey } from '../../models/jungle-pit.model';
 import { JunglePitEngineService } from '../../services/engine/jungle-pit-engine.service';
 import { JunglePitRendererService } from '../../services/renderer/jungle-pit-renderer.service';
 
 @Component({
   selector: 'app-jungle-pit-board',
-  imports: [ArcadeBackButton, RssI18nTranslatePipe],
+  imports: [ArcadeBackButton, ArcadeTouchGamepad, RssI18nTranslatePipe, RssMediaIfDirective],
   templateUrl: './jungle-pit-board.html',
   styleUrl: './jungle-pit-board.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -85,13 +82,17 @@ export class JunglePitBoard implements AfterViewInit, OnDestroy {
     this.engine.stopGame();
   }
 
-  protected onControlPress(event: Event, key: JunglePitInputKey): void {
-    event.preventDefault();
-    this.engine.setVirtualInput(key, true);
-  }
-
-  protected onControlRelease(event: Event, key: JunglePitInputKey): void {
-    event.preventDefault();
-    this.engine.setVirtualInput(key, false);
+  protected onGamepadControl(event: ArcadeGamepadEvent): void {
+    const keyMap: Partial<Record<ArcadeGamepadEvent['action'], JunglePitInputKey>> = {
+      left: 'left',
+      right: 'right',
+      up: 'up',
+      down: 'down',
+      action: 'jump',
+    };
+    const mapped = keyMap[event.action];
+    if (mapped) {
+      this.engine.setVirtualInput(mapped, event.pressed);
+    }
   }
 }

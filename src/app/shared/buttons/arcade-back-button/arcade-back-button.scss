@@ -51,3 +51,15 @@ $bg-color: rgba(var(--neutral-100-rgb, 15, 23, 42), 0.85);
     }
   }
 }
+
+:host-context(body.xsmall),
+:host-context(body.small) {
+  top: 10px;
+  left: 10px;
+
+  .arcade-back-btn {
+    padding: 6px 11px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+}

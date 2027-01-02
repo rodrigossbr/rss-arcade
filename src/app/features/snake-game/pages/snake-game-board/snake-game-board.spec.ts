@@ -49,4 +49,22 @@ describe('SnakeGameBoard', () => {
     fixture.destroy();
     expect(engine.status()).toBe('IDLE');
   });
+
+  it('should translate swipe gestures and virtual gamepad controls into direction changes', () => {
+    const changeDirSpy = vi.spyOn(engine, 'changeDirection');
+    engine.startGame();
+
+    const zone = (fixture.nativeElement as HTMLElement).querySelector('.board-swipe-zone');
+    const down = new Event('pointerdown', { cancelable: true }) as PointerEvent;
+    Object.defineProperty(down, 'clientX', { value: 100 });
+    Object.defineProperty(down, 'clientY', { value: 100 });
+    zone?.dispatchEvent(down);
+
+    const up = new Event('pointerup', { cancelable: true }) as PointerEvent;
+    Object.defineProperty(up, 'clientX', { value: 160 });
+    Object.defineProperty(up, 'clientY', { value: 105 });
+    zone?.dispatchEvent(up);
+
+    expect(changeDirSpy).toHaveBeenCalledWith('RIGHT');
+  });
 });

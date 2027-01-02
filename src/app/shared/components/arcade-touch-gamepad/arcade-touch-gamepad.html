@@ -1,0 +1,117 @@
+@if (isVisible()) {
+  <div
+    class="gamepad-shell"
+    role="group"
+    [attr.aria-label]="'touchControls.gamepadAria' | i18nTranslate"
+    (contextmenu)="onContextMenu($event)"
+  >
+    @if (mode() === 'horizontal-action') {
+      <div class="dpad-horizontal">
+        <button
+          type="button"
+          class="pad-btn"
+          [class.pressed]="isActionActive('left')"
+          [attr.aria-label]="'touchControls.left' | i18nTranslate"
+          (pointerdown)="onPress($event, 'left')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          ◀
+        </button>
+        <button
+          type="button"
+          class="pad-btn"
+          [class.pressed]="isActionActive('right')"
+          [attr.aria-label]="'touchControls.right' | i18nTranslate"
+          (pointerdown)="onPress($event, 'right')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          ▶
+        </button>
+      </div>
+    } @else {
+      <div class="dpad-cross">
+        <button
+          type="button"
+          class="pad-btn dpad-up"
+          [class.pressed]="isActionActive('up')"
+          [attr.aria-label]="'touchControls.up' | i18nTranslate"
+          (pointerdown)="onPress($event, 'up')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          ▲
+        </button>
+        <button
+          type="button"
+          class="pad-btn dpad-left"
+          [class.pressed]="isActionActive('left')"
+          [attr.aria-label]="'touchControls.left' | i18nTranslate"
+          (pointerdown)="onPress($event, 'left')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          ◀
+        </button>
+        <div class="dpad-center" aria-hidden="true"></div>
+        <button
+          type="button"
+          class="pad-btn dpad-right"
+          [class.pressed]="isActionActive('right')"
+          [attr.aria-label]="'touchControls.right' | i18nTranslate"
+          (pointerdown)="onPress($event, 'right')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          ▶
+        </button>
+        <button
+          type="button"
+          class="pad-btn dpad-down"
+          [class.pressed]="isActionActive('down')"
+          [attr.aria-label]="'touchControls.down' | i18nTranslate"
+          (pointerdown)="onPress($event, 'down')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          ▼
+        </button>
+      </div>
+    }
+
+    <div class="actions-cluster">
+      @if (showSecondary()) {
+        <button
+          type="button"
+          class="secondary-btn"
+          [class.active]="secondaryActive()"
+          (pointerdown)="onSecondaryTap($event)"
+        >
+          {{ secondaryLabel() }}
+        </button>
+      }
+
+      @if (mode() === 'horizontal-action' || mode() === 'dpad-action') {
+        <button
+          type="button"
+          class="action-btn"
+          [class.pressed]="isActionActive('action')"
+          [attr.aria-label]="actionLabel()"
+          (pointerdown)="onPress($event, 'action')"
+          (pointerup)="onRelease($event)"
+          (pointercancel)="onRelease($event)"
+          (lostpointercapture)="onRelease($event)"
+        >
+          {{ actionLabel() }}
+        </button>
+      }
+    </div>
+  </div>
+}

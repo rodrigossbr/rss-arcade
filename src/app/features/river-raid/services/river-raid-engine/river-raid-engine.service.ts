@@ -458,4 +458,14 @@ export class RiverRaidEngineService implements OnDestroy {
   public handleKeyUp(e: KeyboardEvent): void {
     this.keysPressed.delete(e.code);
   }
+
+  public setVirtualInput(code: 'ArrowLeft' | 'ArrowRight' | 'Space', pressed: boolean): void {
+    if (!pressed) {
+      this.keysPressed.delete(code);
+      return;
+    }
+    if (this.status() === 'PLAYING') {
+      this.keysPressed.add(code);
+    }
+  }
 }

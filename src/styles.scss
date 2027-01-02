@@ -18,6 +18,7 @@ html,
 body {
   height: 100%;
   margin: 0;
+  overscroll-behavior: none;
   font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -28,6 +29,10 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 @mixin inject-palette($theme-name) {

@@ -146,6 +146,20 @@ export default class ArcadePtDictionary implements RssI18nDictionary {
           s10: 'O Templo Dourado',
         },
       },
+      touchControls: {
+        gamepadAria: 'Controles virtuais para tela sensível ao toque',
+        up: 'Cima',
+        down: 'Baixo',
+        left: 'Esquerda',
+        right: 'Direita',
+        pause: 'Pausar',
+        resume: 'Continuar',
+        fire: 'ATIRAR',
+        jump: 'PULAR',
+        soundOn: 'Som ligado',
+        soundOff: 'Som mudo',
+        swipeHint: 'Deslize no tabuleiro ou use o direcional',
+      },
     } as const;
   }
 }

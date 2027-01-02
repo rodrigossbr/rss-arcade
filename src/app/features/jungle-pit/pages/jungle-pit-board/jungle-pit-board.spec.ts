@@ -38,10 +38,10 @@ describe('JunglePitBoard', () => {
     fixture.detectChanges();
     expect(engine.status()).toBe('playing');
 
-    // Touch controls press & release
-    const jumpBtn = el.querySelector<HTMLButtonElement>('.touch-jump');
-    jumpBtn?.dispatchEvent(new Event('pointerdown', { cancelable: true }));
-    jumpBtn?.dispatchEvent(new Event('pointerup', { cancelable: true }));
+    // Gamepad host is mounted and reacts to virtual inputs
+    expect(el.querySelector('app-arcade-touch-gamepad')).toBeTruthy();
+    engine.setVirtualInput('jump', true);
+    engine.setVirtualInput('jump', false);
 
     // Pause overlay
     engine.togglePause();

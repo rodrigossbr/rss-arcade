@@ -67,3 +67,20 @@ $color-score: var(--primary-500);
   background: rgba(var(--neutral-100-rgb), 0.8);
   backdrop-filter: blur(4px);
 }
+
+:host-context(body.xsmall) {
+  margin-bottom: 4px;
+
+  .hud {
+    gap: 10px;
+
+    .stat-box {
+      min-width: 82px;
+      padding: 6px 12px;
+
+      .value {
+        font-size: 1.35rem;
+      }
+    }
+  }
+}

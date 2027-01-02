@@ -1,6 +1,6 @@
 <div class="controls-hint">
   <span>{{ 'checkers.hintRules' | i18nTranslate }}</span>
-  <span class="shortcuts">
+  <span class="shortcuts" *rssMediaIf="'desktop'">
     <kbd>Z</kbd> {{ 'checkers.hintUndo' | i18nTranslate }} · <kbd>Esc</kbd>
     {{ 'checkers.hintClear' | i18nTranslate }}
   </span>

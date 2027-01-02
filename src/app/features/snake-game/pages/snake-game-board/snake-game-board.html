@@ -1,6 +1,25 @@
 <div class="game-container">
   <app-arcade-back-button (backClick)="stopGame()" />
   <app-snake-game-hud />
-  <app-snake-grid-board />
-  <app-snake-game-controls-hint />
+  <div
+    class="board-swipe-zone"
+    (pointerdown)="onBoardPointerDown($event)"
+    (pointerup)="onBoardPointerUp($event)"
+  >
+    <app-snake-grid-board />
+  </div>
+  <app-arcade-touch-gamepad
+    mode="dpad"
+    [showSecondary]="game.status() === 'PLAYING' || game.status() === 'PAUSED'"
+    [secondaryLabel]="
+      (game.status() === 'PAUSED' ? 'touchControls.resume' : 'touchControls.pause') | i18nTranslate
+    "
+    [secondaryActive]="game.status() === 'PAUSED'"
+    (controlChange)="onGamepadControl($event)"
+    (secondaryTap)="game.pauseGame()"
+  />
+  <app-snake-game-controls-hint *rssMediaIf="'desktop'" />
+  <p class="swipe-hint" *rssMediaIf="['touch', 'mobile']">
+    {{ 'touchControls.swipeHint' | i18nTranslate }}
+  </p>
 </div>

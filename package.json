@@ -61,6 +61,7 @@
     "@angular/router": "^22.3.4",
     "@rssbr/audio": "^1.0.3",
     "@rssbr/i18n-translate": "^1.0.1",
+    "@rssbr/media-query": "^1.0.0",
     "@rssbr/state-store": "^2.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

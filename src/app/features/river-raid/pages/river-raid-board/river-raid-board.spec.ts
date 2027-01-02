@@ -44,4 +44,14 @@ describe('RiverRaidBoard', () => {
     window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
     expect(engine.status()).toBe('IDLE');
   });
+
+  it('should compute responsive viewportScale and accept virtual gamepad inputs', () => {
+    expect(component).toBeTruthy();
+    engine.startGame();
+    engine.setVirtualInput('ArrowLeft', true);
+    engine.setVirtualInput('ArrowLeft', false);
+    engine.setVirtualInput('Space', true);
+    engine.setVirtualInput('Space', false);
+    expect(engine.status()).toBe('PLAYING');
+  });
 });

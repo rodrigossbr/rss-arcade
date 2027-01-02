@@ -1,5 +1,6 @@
 import { Component, effect, inject, OnDestroy, signal } from '@angular/core';
 import { ArcadeBackButton, ArcadeGamepadEvent, ArcadeTouchGamepad } from '@app/shared';
+import { ArcadeMusicService } from '@core/music/services/arcade-music.service';
 import { RiverStrikeEnemies } from '@feature/river-strike/components/river-strike-enemies/river-strike-enemies';
 import { RiverStrikeHud } from '@feature/river-strike/components/river-strike-hud/river-strike-hud';
 import { RiverStrikeOverlay } from '@feature/river-strike/components/river-strike-overlay/river-strike-overlay';
@@ -31,6 +32,7 @@ import { RssMediaFeature, RssMediaQueryService } from '@rssbr/media-query';
 })
 export class RiverStrikeBoard implements OnDestroy {
   protected readonly engine = inject(RiverStrikeEngineService);
+  private readonly music = inject(ArcadeMusicService);
   private readonly mediaQuery = inject(RssMediaQueryService);
   private readonly isTouchOrMobile = this.mediaQuery.matches([
     RssMediaFeature.Touch,
@@ -45,9 +47,17 @@ export class RiverStrikeBoard implements OnDestroy {
       this.mediaQuery.snapshot();
       this.updateViewportScale();
     });
+    effect(() => {
+      if (this.engine.status() === 'PLAYING') {
+        this.music.play('river-strike', this.engine.stageNumber());
+      } else {
+        this.music.stop();
+      }
+    });
   }
 
   public ngOnDestroy(): void {
+    this.music.stop();
     this.engine.stopGame();
   }
 

@@ -37,6 +37,12 @@ export const routes: Routes = [
       import('@feature/cave-rescue/cave-rescue.routes').then((m) => m.CAVE_RESCUE_ROUTES),
   },
   {
+    path: 'turbo-horizon',
+    title: 'Turbo Horizon | RSS Arcade',
+    loadChildren: () =>
+      import('@feature/turbo-horizon/turbo-horizon.routes').then((m) => m.TURBO_HORIZON_ROUTES),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

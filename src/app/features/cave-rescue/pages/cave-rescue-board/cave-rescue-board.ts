@@ -3,12 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   OnDestroy,
   viewChild,
 } from '@angular/core';
 import { ArcadeBackButton, ArcadeGamepadEvent, ArcadeTouchGamepad } from '@app/shared';
+import { ArcadeMusicService } from '@core/music/services/arcade-music.service';
 import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { RssMediaIfDirective } from '@rssbr/media-query';
 import { CaveRescueDifficultiesData } from '../../data/cave-rescue-difficulties.data';
@@ -33,7 +35,18 @@ import { CaveRescueRendererService } from '../../services/renderer/cave-rescue-r
 export class CaveRescueBoard implements AfterViewInit, OnDestroy {
   protected readonly engine = inject(CaveRescueEngineService);
   private readonly i18n = inject(RssI18nTranslateService);
+  private readonly music = inject(ArcadeMusicService);
   private readonly renderer = inject(CaveRescueRendererService);
+
+  public constructor() {
+    effect(() => {
+      if (this.engine.status() === 'playing') {
+        this.music.play('cave-rescue', this.engine.stageNumber());
+      } else {
+        this.music.stop();
+      }
+    });
+  }
 
   protected readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('gameCanvas');
   protected readonly canvasWidth = CaveRescueConstants.WIDTH;
@@ -71,6 +84,7 @@ export class CaveRescueBoard implements AfterViewInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
+    this.music.stop();
     this.engine.registerFrameCallback(null);
     this.engine.stopGame();
   }

@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2027-01-02
+
 ### Changed
 - **Renamed River Raid to River Strike** across the entire codebase, routes (`/river-strike`), state store (`RIVER_STRIKE`), i18n dictionaries, assets (`docs/prints/river-strike.png`), `package.json`, and documentation.
 
 ### Added
+- **Global synthesized background music (BGM)** (`ArcadeMusicService` + `ArcadeMusicTracksData`) with **42 distinct looping chiptune tracks** (10 per stage for River Strike, Jungle Pit, Cave Rescue, and Turbo Horizon, plus dedicated tracks for Snake and Checkers) and a persistent top-bar **Music ON/OFF** toggle (`🎵` / `🔇`).
+- **Dynamic car engine sound in Turbo Horizon** responding continuously to speed, turbo boost, and off-road driving.
+- **Turbo Horizon** (`/turbo-horizon`): Enduro-inspired pseudo-3D HTML5 Canvas endurance racer with **10 stages**, **3 persisted difficulties** (Easy, Medium, Hard), dynamic day/sunset/night/snow/fog/dawn weather cycles, headlights, snow grip physics, turbo boost & braking, synthesized Web Audio SFX (`@rssbr/audio`), unlocked-stage selector, and mobile touch controls.
 - **3 persisted difficulty levels in Jungle Pit** (Easy, Medium, Hard) scaling lives, time limit, log/enemy speeds, and score multiplier.
 - **Cave Rescue** (`/cave-rescue`): H.E.R.O.-inspired HTML5 Canvas underground rescue game with **10 multi-room cavern stages**, **3 persisted difficulties** (Easy, Medium, Hard), jetpack flight, laser visor, TNT wall blasting, destructible lanterns & dark headlamp spotlight rooms, magma/water hazards, 4 animated enemy types, synthesized Web Audio SFX (`@rssbr/audio`), unlocked-stage selector, and mobile touch controls.
 - **10-stage River Strike campaign** with progressive river biomes, central islands, crossing enemy jets, armored bridges with HP bars, throttle controls (`↑`/`↓`), unlocked-stage selector, stage-clear bonus overlay, victory finale, and new synth SFX (`hit`, `stageClear`, `victory`).
@@ -90,7 +95,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release of **Rodrigo's Arcade** with **Snake Classic**, **River Raid (Atari Tribute)**, Arcade/Dark/Light theme switcher, audio engine, and retro dashboard.
 
-[Unreleased]: https://github.com/rodrigossbr/rss-arcade/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/rodrigossbr/rss-arcade/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/rodrigossbr/rss-arcade/compare/v1.2.0...v1.4.0
 [1.2.0]: https://github.com/rodrigossbr/rss-arcade/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rodrigossbr/rss-arcade/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rodrigossbr/rss-arcade/releases/tag/v1.0.0

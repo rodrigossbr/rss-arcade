@@ -32,7 +32,7 @@ describe('HomeComponent', () => {
     const cards = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('app-card-game'),
     );
-    expect(cards).toHaveLength(6);
+    expect(cards).toHaveLength(7);
 
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('RSS Arcade');
@@ -41,6 +41,7 @@ describe('HomeComponent', () => {
     expect(text).not.toContain('River Raid');
     expect(text).toContain('Jungle Pit');
     expect(text).toContain('Cave Rescue');
+    expect(text).toContain('Turbo Horizon');
     expect(text).toContain('Damas');
     expect(text).toContain('Em Breve');
     expect(text).toContain('Tetris');

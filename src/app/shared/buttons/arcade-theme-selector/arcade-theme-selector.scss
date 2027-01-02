@@ -55,6 +55,33 @@
     background: var(--border-ui);
   }
 
+  .music-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-500);
+      outline-offset: 2px;
+    }
+
+    &:hover {
+      transform: scale(1.12);
+    }
+
+    &.muted {
+      opacity: 0.52;
+    }
+  }
+
   .theme-item {
     position: relative;
     cursor: pointer;

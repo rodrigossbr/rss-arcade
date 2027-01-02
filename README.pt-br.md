@@ -5,7 +5,7 @@
 
   <p><a href="./README.md">Read in English</a></p>
 
-  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.3.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.4.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=pt)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -84,7 +84,13 @@ Um jogo de resgate subterrâneo em HTML5 Canvas a 60 FPS inspirado no *H.E.R.O.*
   - Transições contínuas entre salas `20×11` com passagens alinhadas, barra de energia, explosões com screen shake e efeitos sonoros sintetizados via `@rssbr/audio`.
   - Recorde, fases desbloqueadas e dificuldade persistidos via `@rssbr/state-store`, além de controles responsivos para desktop e touch mobile.
 
-### 5. Damas (Damas Brasileiras) ♟️
+### 5. Turbo Horizon (Inspirado no Enduro — 10 Etapas, 3 Dificuldades) 🏎️
+Um jogo de corrida pseudo-3D em HTML5 Canvas a 60 FPS inspirado no *Enduro* do Atari 2600, com **10 etapas progressivas**, ciclo dinâmico de clima/horário e **3 níveis de dificuldade persistidos** (Fácil, Médio e Difícil).
+- **Mecânica:** Curvas em perspectiva, velocidade de cruzeiro com turbo e freio, física de aderência na neve, faróis acesos à noite com lanternas traseiras brilhantes, neblina densa no horizonte, meta de ultrapassagens e penalidade fora da pista.
+- **Destaques Técnicos:**
+  - Renderizador em faixas de perspectiva com céu/sol/estrelas/montanhas em paralaxe, spawn justo de tráfego, áudio retrô sintetizado (`@rssbr/audio`), progresso persistido (`@rssbr/state-store`) e controles touch mobile.
+
+### 6. Damas (Damas Brasileiras) ♟️
 Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Minimax com Poda Alfa-Beta** e modo local para 2 jogadores.
 - **Regras:** Captura obrigatória com lei da maioria, captura para trás com pedras comuns, capturas múltiplas em cadeia, Dama longa (voadora) e empate por 40 lances sem progresso.
 - **Destaques Técnicos:**
@@ -95,7 +101,7 @@ Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Mi
   <img src="./docs/prints/checkers.png" alt="Gameplay do jogo de Damas" width="800">
 </div>
 
-### 6. Tetris 🧱 *(Em Desenvolvimento)*
+### 7. Tetris 🧱 *(Em Desenvolvimento)*
 - **Foco:** Rotação de tetrominós, pontuação por linhas eliminadas, curva de gravidade progressiva e controles responsivos.
 
 ---
@@ -120,6 +126,7 @@ src/
     │   ├── river-strike/  # Combate aéreo de 10 fases, áudio sintetizado e UI do River Strike
     │   ├── jungle-pit/    # Platformer 2D Canvas de 10 fases, renderizador, áudio e UI
     │   ├── cave-rescue/   # Resgate subterrâneo multi-salas de 10 fases, renderizador, áudio e UI
+    │   ├── turbo-horizon/ # Corrida pseudo-3D de resistência de 10 etapas, renderizador, áudio e UI
     │   └── checkers/      # Regras de Damas Brasileiras, IA Minimax, áudio sintetizado e UI
     └── shared/            # Componentes e diretivas reutilizáveis (Botão Voltar, Seletor de Tema, Tooltip)
 ```

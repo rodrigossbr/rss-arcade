@@ -1,5 +1,6 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, effect, inject, OnDestroy } from '@angular/core';
 import { ArcadeBackButton, ArcadeGamepadEvent, ArcadeTouchGamepad } from '@app/shared';
+import { ArcadeMusicService } from '@core/music/services/arcade-music.service';
 import { SnakeGameControlsHint } from '@feature/snake-game/components/snake-game-controls-hint/snake-game-controls-hint';
 import { SnakeGameHud } from '@feature/snake-game/components/snake-game-hud/snake-game-hud';
 import { SnakeGridBoard } from '@feature/snake-game/components/snake-grid-board/snake-grid-board';
@@ -28,9 +29,21 @@ export class SnakeGameBoard implements OnDestroy {
   private static readonly SWIPE_THRESHOLD_PX = 24;
 
   protected readonly game = inject(SnakeGameEngineService);
+  private readonly music = inject(ArcadeMusicService);
   private swipeStart: { readonly x: number; readonly y: number } | null = null;
 
+  public constructor() {
+    effect(() => {
+      if (this.game.status() === 'PLAYING') {
+        this.music.play('snake', 1);
+      } else {
+        this.music.stop();
+      }
+    });
+  }
+
   public ngOnDestroy(): void {
+    this.music.stop();
     this.game.stopGame();
   }
 

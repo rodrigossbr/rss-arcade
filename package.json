@@ -1,6 +1,6 @@
 {
   "name": "rss-arcade",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "Rodrigo S. Santos <rodrigoss.br@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-arcade#readme",
@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-arcade/issues"
   },
-  "description": "RSS Arcade — coletânea interativa de jogos clássicos (Snake, River Strike, Jungle Pit, Cave Rescue e Damas com IA Minimax) desenvolvida em Angular com identidade visual RSS e temas dinâmicos.",
+  "description": "RSS Arcade — coletânea interativa de jogos clássicos (Snake, River Strike, Jungle Pit, Cave Rescue, Turbo Horizon e Damas com IA Minimax) desenvolvida em Angular com identidade visual RSS e temas dinâmicos.",
   "keywords": [
     "angular-games",
     "retro-gaming",

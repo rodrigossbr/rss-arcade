@@ -18,6 +18,23 @@
 
   <span class="selector-divider" aria-hidden="true"></span>
 
+  <button
+    type="button"
+    class="music-btn"
+    [class.muted]="!music.enabled()"
+    [attr.aria-pressed]="music.enabled()"
+    [attr.aria-label]="
+      (music.enabled() ? 'musicToggleOnAria' : 'musicToggleOffAria') | i18nTranslate
+    "
+    [rss-tooltip]="(music.enabled() ? 'musicToggleOnTitle' : 'musicToggleOffTitle') | i18nTranslate"
+    rss-tooltip-pos="bottom"
+    (click)="toggleMusic()"
+  >
+    {{ music.enabled() ? '🎵' : '🔇' }}
+  </button>
+
+  <span class="selector-divider" aria-hidden="true"></span>
+
   @let currentTheme = (currentTheme$ | async)?.current;
   @for (theme of themes(); track theme.id) {
     <button

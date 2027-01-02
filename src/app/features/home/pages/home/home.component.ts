@@ -65,6 +65,15 @@ export class HomeComponent {
         routerLink: '/cave-rescue',
       },
       {
+        key: 'turbo-horizon',
+        title: this.i18n.t('home.cards.turboHorizonTitle'),
+        description: this.i18n.t('home.cards.turboHorizonDesc'),
+        icon: '🏎️',
+        badge: isPt ? '10 FASES' : '10 STAGES',
+        variant: 'turbo-horizon-card',
+        routerLink: '/turbo-horizon',
+      },
+      {
         key: 'checkers',
         title: this.i18n.t('home.cards.checkersTitle'),
         description: this.i18n.t('home.cards.checkersDesc'),

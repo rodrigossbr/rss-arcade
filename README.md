@@ -5,7 +5,7 @@
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-  [![Version](https://img.shields.io/badge/Version-1.3.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/Version-1.4.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=en)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -84,7 +84,13 @@ A 60 FPS HTML5 Canvas underground rescue game inspired by Atari 2600's *H.E.R.O.
   - Seamless multi-room transitions across aligned `20×11` cavern grids, power gauge management, screen-shake explosions, and synthesized Web Audio SFX (`@rssbr/audio`).
   - Persistent high score, unlocked stages, and difficulty via `@rssbr/state-store`, plus responsive desktop + mobile touch controls.
 
-### 5. Checkers (Damas Brasileiras) ♟️
+### 5. Turbo Horizon (Enduro-inspired — 10 Stages, 3 Difficulties) 🏎️
+A 60 FPS pseudo-3D HTML5 Canvas endurance racer inspired by Atari 2600's *Enduro*, featuring **10 progressive stages**, dynamic weather/time-of-day cycling, and **3 persisted difficulty levels** (Easy, Medium, Hard).
+- **Mechanics:** Smooth perspective curves, auto-cruise with turbo boost & braking, snow grip physics, night headlights & glowing rival taillights, dense horizon fog, overtaking targets, and off-road slowdown.
+- **Engineering Highlights:**
+  - Perspective road-strip renderer with sky/sun/stars/parallax hills, anti-block rival spawning, synthesized Web Audio SFX (`@rssbr/audio`), persisted progress (`@rssbr/state-store`), and responsive mobile touch controls.
+
+### 6. Checkers (Damas Brasileiras) ♟️
 Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta Pruning** and a local 2-player mode.
 - **Rules:** Mandatory capture with majority rule, backward captures for regular pieces, multi-jump chains, flying kings, and 40-move draw detection.
 - **Engineering Highlights:**
@@ -95,7 +101,7 @@ Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta 
   <img src="./docs/prints/checkers.png" alt="Checkers Gameplay" width="800">
 </div>
 
-### 6. Tetris 🧱 *(In Development)*
+### 7. Tetris 🧱 *(In Development)*
 - **Focus:** Tetromino rotation, line-clear scoring, progressive gravity curve, and responsive controls.
 
 ---
@@ -120,6 +126,7 @@ src/
     │   ├── river-strike/  # 10-stage aerial combat engine, synth audio, and River Strike UI
     │   ├── jungle-pit/    # 10-stage Canvas platformer engine, renderer, synth audio, and UI
     │   ├── cave-rescue/   # 10-stage multi-room jetpack rescue engine, renderer, synth audio, and UI
+    │   ├── turbo-horizon/ # 10-stage pseudo-3D endurance racing engine, renderer, synth audio, and UI
     │   └── checkers/      # Brazilian Checkers rules, Minimax AI, synth audio, and UI
     └── shared/            # Reusable components & directives (Back button, Theme selector, Tooltip)
 ```

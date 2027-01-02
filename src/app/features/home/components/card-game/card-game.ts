@@ -7,6 +7,7 @@ export type CardGameVariant =
   | 'checkers-card'
   | 'jungle-pit-card'
   | 'cave-rescue-card'
+  | 'turbo-horizon-card'
   | 'space-invaders-card';
 
 @Component({

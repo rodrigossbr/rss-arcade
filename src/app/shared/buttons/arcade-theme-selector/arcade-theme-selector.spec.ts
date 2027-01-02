@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ARCADE_I18N_CONFIG } from '@core/i18n/arcade-i18n.config';
+import { ArcadeMusicService } from '@core/music/services/arcade-music.service';
 import { ThemeEnum } from '@core/theme/models/theme-state.model';
 import { ThemeService } from '@core/theme/services/theme/theme-service';
 import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
@@ -50,5 +51,13 @@ describe('ArcadeThemeSelector', () => {
 
     langBtn.click();
     expect(i18n.lang()).toBe('pt');
+
+    const music = TestBed.inject(ArcadeMusicService);
+    const musicBtn = fixture.nativeElement.querySelector('button.music-btn') as HTMLButtonElement;
+    expect(music.enabled()).toBe(true);
+    musicBtn.click();
+    expect(music.enabled()).toBe(false);
+    musicBtn.click();
+    expect(music.enabled()).toBe(true);
   });
 });

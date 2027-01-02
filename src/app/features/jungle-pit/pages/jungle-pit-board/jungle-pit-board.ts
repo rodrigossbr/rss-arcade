@@ -3,12 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   OnDestroy,
   viewChild,
 } from '@angular/core';
 import { ArcadeBackButton, ArcadeGamepadEvent, ArcadeTouchGamepad } from '@app/shared';
+import { ArcadeMusicService } from '@core/music/services/arcade-music.service';
 import { RssI18nKey, RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { RssMediaIfDirective } from '@rssbr/media-query';
 import { JunglePitDifficultiesData } from '../../data/jungle-pit-difficulties.data';
@@ -44,7 +46,18 @@ export class JunglePitBoard implements AfterViewInit, OnDestroy {
 
   protected readonly engine = inject(JunglePitEngineService);
   protected readonly i18n = inject(RssI18nTranslateService);
+  private readonly music = inject(ArcadeMusicService);
   private readonly renderer = inject(JunglePitRendererService);
+
+  public constructor() {
+    effect(() => {
+      if (this.engine.status() === 'playing') {
+        this.music.play('jungle-pit', this.engine.stageNumber());
+      } else {
+        this.music.stop();
+      }
+    });
+  }
 
   protected readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('gameCanvas');
   protected readonly canvasWidth = JunglePitConstants.WIDTH;
@@ -87,6 +100,7 @@ export class JunglePitBoard implements AfterViewInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
+    this.music.stop();
     this.engine.registerFrameCallback(null);
     this.engine.stopGame();
   }

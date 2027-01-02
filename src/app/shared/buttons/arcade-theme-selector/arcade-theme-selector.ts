@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { TooltipDirective } from '@app/shared';
+import { ArcadeMusicService } from '@core/music/services/arcade-music.service';
 import { ThemeEnum } from '@core/theme/models/theme-state.model';
 import { ThemeService } from '@core/theme/services/theme/theme-service';
 import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
@@ -13,6 +14,7 @@ import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-trans
 })
 export class ArcadeThemeSelector {
   private readonly themeService = inject(ThemeService);
+  protected readonly music = inject(ArcadeMusicService);
   protected readonly i18n = inject(RssI18nTranslateService);
 
   protected readonly themes = computed(() => [
@@ -29,5 +31,9 @@ export class ArcadeThemeSelector {
 
   protected toggleLanguage(): void {
     void this.i18n.toggleLang('pt', 'en');
+  }
+
+  protected toggleMusic(): void {
+    this.music.toggleEnabled();
   }
 }

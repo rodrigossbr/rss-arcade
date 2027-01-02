@@ -1,0 +1,31 @@
+<div class="hud-container">
+  <div class="hud-panel stage-panel">
+    <span class="label">{{ 'riverStrike.stage' | i18nTranslate }}</span>
+    <span class="stage-value">{{ engine.stageNumber() }}/{{ totalStages }}</span>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="engine.stageProgress()"></div>
+    </div>
+  </div>
+
+  <div class="hud-panel">
+    <span class="label">{{ 'riverStrike.score' | i18nTranslate }}</span>
+    <span class="value">{{ formattedScore() }}</span>
+  </div>
+
+  <div class="hud-panel">
+    <span class="label">{{ 'riverStrike.highScore' | i18nTranslate }}</span>
+    <span class="value">{{ formattedHighScore() }}</span>
+  </div>
+
+  <div class="fuel-panel">
+    <span class="label">{{ 'riverStrike.fuel' | i18nTranslate }}</span>
+    <div class="fuel-gauge-border">
+      <div
+        class="fuel-bar"
+        [style.width.%]="engine.fuel()"
+        [style.background-color]="fuelColor()"
+        [class.critical]="isFuelCritical()"
+      ></div>
+    </div>
+  </div>
+</div>

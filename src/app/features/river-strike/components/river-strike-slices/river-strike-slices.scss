@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-color: var(--rs-water, var(--neutral-50));
+  transition: background-color 0.5s ease;
+
+  .river-slice {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    will-change: transform;
+
+    .bank,
+    .island {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      box-sizing: border-box;
+      background-color: var(--rs-bank, var(--success-500));
+      border-left: 4px solid var(--rs-bank-dark, var(--success-700));
+      border-right: 4px solid var(--rs-bank-dark, var(--success-700));
+      box-shadow: inset 0 0 12px rgba(var(--success-700-rgb), 0.28);
+      transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease;
+    }
+
+    .bank.left {
+      left: 0;
+      border-left: none;
+      border-right-color: var(--rs-bank-light, var(--success-300));
+    }
+
+    .bank.right {
+      right: 0;
+      border-right: none;
+      border-left-color: var(--rs-bank-light, var(--success-300));
+    }
+
+    .island {
+      border-color: var(--rs-bank-light, var(--success-300));
+      border-radius: 2px;
+    }
+
+    &.bridge-row .bank {
+      background-color: var(--neutral-700);
+    }
+  }
+}
+
+:host-context(body.arcade-theme) {
+  .bank,
+  .island {
+    filter: drop-shadow(0 0 4px rgba(var(--success-500-rgb), 0.35));
+  }
+}

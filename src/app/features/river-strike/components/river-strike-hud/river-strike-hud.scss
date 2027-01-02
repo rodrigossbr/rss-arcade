@@ -1,0 +1,127 @@
+:host {
+  display: block;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+
+  .hud-container {
+    background-color: var(--neutral-50);
+    border-top: 4px solid var(--neutral-300);
+    height: 82px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 20px;
+    color: var(--neutral-900);
+    font-family: var(--font-main), monospace;
+    font-weight: bold;
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  .hud-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .label {
+      font-size: 0.68rem;
+      color: var(--neutral-500);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .value {
+      font-size: 1.45rem;
+      color: var(--primary-500);
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .stage-panel {
+    min-width: 82px;
+
+    .stage-value {
+      font-size: 1.25rem;
+      color: var(--accent-500);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 78px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--neutral-200);
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-500), var(--accent-500));
+      transition: width 0.2s linear;
+    }
+  }
+
+  .fuel-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 155px;
+
+    .label {
+      font-size: 0.68rem;
+      color: var(--neutral-500);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .fuel-gauge-border {
+      width: 100%;
+      height: 20px;
+      box-sizing: border-box;
+      border: 2px solid var(--neutral-300);
+      background: var(--neutral-100);
+      padding: 2px;
+      border-radius: 4px;
+    }
+
+    .fuel-bar {
+      height: 100%;
+      transition:
+        width 0.2s linear,
+        background-color 0.4s;
+
+      &.critical {
+        background-color: var(--warn-500);
+        animation: blink-fuel 0.5s infinite;
+      }
+    }
+  }
+}
+
+@keyframes blink-fuel {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+:host-context(body.arcade-theme) {
+  .hud-container {
+    background-color: rgba(var(--neutral-50-rgb), 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .hud-panel .value {
+    text-shadow: var(--glow-primary);
+  }
+}

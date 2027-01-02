@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Renamed River Raid to River Strike** across the entire codebase, routes (`/river-strike`), state store (`RIVER_STRIKE`), i18n dictionaries, assets (`docs/prints/river-strike.png`), `package.json`, and documentation.
+
+### Added
+- **10-stage River Strike campaign** with progressive river biomes, central islands, crossing enemy jets, armored bridges with HP bars, throttle controls (`↑`/`↓`), unlocked-stage selector, stage-clear bonus overlay, victory finale, and new synth SFX (`hit`, `stageClear`, `victory`).
+
+### Fixed
+- **Ghost collision bugs in River Strike**: moved `float-heli` keyframe animation off `.entity` onto `.sprite.heli` so helicopters are no longer stuck visually at `(0, 0)`, added `box-sizing: border-box` and `top: 0` on river slices/banks/islands, bounded helicopter patrols inside the active river channel (avoiding islands), moved the viewport border outside `.game-viewport`, and distinguished `OUT_OF_FUEL` vs. `COLLISION` Game Over messages.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

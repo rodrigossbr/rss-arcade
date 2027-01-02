@@ -37,7 +37,8 @@ describe('HomeComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('RSS Arcade');
     expect(text).toContain('Snake Game');
-    expect(text).toContain('River Raid Game');
+    expect(text).toContain('River Strike');
+    expect(text).not.toContain('River Raid');
     expect(text).toContain('Jungle Pit');
     expect(text).toContain('Damas');
     expect(text).toContain('Em Breve');

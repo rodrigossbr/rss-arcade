@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+
+  .controls-hint {
+    margin-top: 20px;
+    padding-top: 14px;
+    color: var(--neutral-500);
+    border-top: 1px solid var(--neutral-300);
+    font-size: 0.82rem;
+    font-family: var(--font-main), monospace;
+    text-align: center;
+    letter-spacing: 0.6px;
+    line-height: 1.5;
+
+    p {
+      margin: 4px 0;
+    }
+  }
+}
+
+:host-context(body.arcade-theme) .controls-hint {
+  border-top-style: dashed;
+  color: var(--neutral-700);
+}

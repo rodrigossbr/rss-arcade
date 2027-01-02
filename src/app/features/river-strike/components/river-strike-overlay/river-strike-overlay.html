@@ -1,0 +1,144 @@
+@if (engine.status() !== 'PLAYING') {
+  <div class="overlay">
+    <div class="message-box">
+      @if (engine.status() === 'IDLE') {
+        <h1 class="title-neon">RIVER STRIKE</h1>
+        <p class="subtitle">{{ 'riverStrike.subtitle' | i18nTranslate }}</p>
+
+        <div class="stage-picker">
+          <span class="picker-label">
+            {{ 'riverStrike.selectStage' | i18nTranslate }}:
+            <strong>{{ engine.stageNumber() }}. {{ currentStageName() }}</strong>
+          </span>
+          <div class="stage-grid">
+            @for (num of stageNumbers; track num) {
+              <button
+                type="button"
+                class="stage-chip"
+                [class.active]="engine.stageNumber() === num"
+                [disabled]="num > engine.maxUnlockedStage()"
+                (click)="engine.selectPreviewStage(num)"
+              >
+                {{ num > engine.maxUnlockedStage() ? '🔒' : num }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div
+          class="difficulty-picker"
+          role="group"
+          [attr.aria-label]="'riverStrike.difficultyGroupAria' | i18nTranslate"
+        >
+          @for (item of difficulties; track item.id) {
+            <button
+              type="button"
+              class="diff-chip"
+              [class.active]="engine.difficulty() === item.id"
+              [attr.aria-pressed]="engine.difficulty() === item.id"
+              (click)="engine.setDifficulty(item.id)"
+            >
+              {{ item.labelKey | i18nTranslate }}
+            </button>
+          }
+        </div>
+
+        <div class="overlay-actions">
+          <button
+            #btnAction
+            type="button"
+            class="btn-start"
+            (click)="engine.startGame(engine.stageNumber(), true)"
+          >
+            {{
+              engine.stageNumber() === 1
+                ? ('riverStrike.startMission' | i18nTranslate)
+                : ('riverStrike.playStage' | i18nTranslate) + ' ' + engine.stageNumber()
+            }}
+          </button>
+
+          <button
+            type="button"
+            class="btn-sound"
+            [class.muted]="engine.isMuted()"
+            [attr.aria-pressed]="engine.isMuted()"
+            (click)="engine.toggleMute()"
+          >
+            {{ 'riverStrike.sound' | i18nTranslate }}: {{ engine.isMuted() ? 'OFF' : 'ON' }}
+          </button>
+        </div>
+
+        <app-river-strike-controls-hint />
+      } @else if (engine.status() === 'STAGE_CLEAR') {
+        <h1 class="title-neon">{{ 'riverStrike.stageCleared' | i18nTranslate }}</h1>
+        <p class="subtitle">
+          {{ engine.stageNumber() }}. {{ currentStageName() }} &bull;
+          {{ 'riverStrike.stageBonus' | i18nTranslate }}: +{{ engine.lastStageBonus() }}
+        </p>
+        <div class="final-score">
+          <small>{{ 'riverStrike.score' | i18nTranslate }}</small>
+          <span>{{ engine.score() }}</span>
+        </div>
+        <button #btnAction type="button" class="btn-start" (click)="engine.nextStage()">
+          {{ 'riverStrike.nextStage' | i18nTranslate }}
+        </button>
+      } @else if (engine.status() === 'GAME_OVER') {
+        <h1 class="title-crash">
+          {{
+            (engine.gameOverReason() === 'OUT_OF_FUEL'
+              ? 'riverStrike.outOfFuel'
+              : 'riverStrike.destroyed'
+            ) | i18nTranslate
+          }}
+        </h1>
+        <div class="final-score">
+          <small>{{ 'riverStrike.finalScore' | i18nTranslate }}</small>
+          <span>{{ engine.score() }}</span>
+          <small>{{ 'riverStrike.highScore' | i18nTranslate }}: {{ engine.highScore() }}</small>
+        </div>
+        <div
+          class="difficulty-picker"
+          role="group"
+          [attr.aria-label]="'riverStrike.difficultyGroupAria' | i18nTranslate"
+        >
+          @for (item of difficulties; track item.id) {
+            <button
+              type="button"
+              class="diff-chip"
+              [class.active]="engine.difficulty() === item.id"
+              [attr.aria-pressed]="engine.difficulty() === item.id"
+              (click)="engine.setDifficulty(item.id)"
+            >
+              {{ item.labelKey | i18nTranslate }}
+            </button>
+          }
+        </div>
+        <div class="overlay-actions">
+          <button #btnAction type="button" class="btn-start" (click)="engine.retryCurrentStage()">
+            {{ 'riverStrike.tryAgain' | i18nTranslate }}
+          </button>
+          <button
+            type="button"
+            class="btn-sound"
+            [class.muted]="engine.isMuted()"
+            [attr.aria-pressed]="engine.isMuted()"
+            (click)="engine.toggleMute()"
+          >
+            {{ 'riverStrike.sound' | i18nTranslate }}: {{ engine.isMuted() ? 'OFF' : 'ON' }}
+          </button>
+        </div>
+      } @else if (engine.status() === 'VICTORY') {
+        <h1 class="title-gold">🏆 {{ 'riverStrike.victoryTitle' | i18nTranslate }}</h1>
+        <p class="subtitle">{{ 'riverStrike.victorySubtitle' | i18nTranslate }}</p>
+        <div class="final-score">
+          <small>{{ 'riverStrike.finalScore' | i18nTranslate }}</small>
+          <span>{{ engine.score() }}</span>
+          <small>{{ 'riverStrike.highScore' | i18nTranslate }}: {{ engine.highScore() }}</small>
+        </div>
+        <button #btnAction type="button" class="btn-start" (click)="engine.startNewCampaign()">
+          {{ 'riverStrike.playAgain' | i18nTranslate }}
+        </button>
+      }
+    </div>
+  </div>
+}

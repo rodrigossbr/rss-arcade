@@ -1,0 +1,28 @@
+@for (entity of engine.enemies(); track entity.id) {
+  <div
+    [class]="'entity ' + entity.type"
+    [style.width.px]="entity.width"
+    [style.height.px]="entity.height"
+    [style.transform]="'translate(' + entity.x + 'px, ' + entity.y + 'px)'"
+  >
+    @if (entity.type === 'ENEMY_SHIP') {
+      <span class="sprite ship" aria-hidden="true">🚢</span>
+    } @else if (entity.type === 'ENEMY_HELI') {
+      <span class="sprite heli" aria-hidden="true">🚁</span>
+    } @else if (entity.type === 'ENEMY_JET') {
+      <span class="sprite jet" [class.face-left]="entity.speedX < 0" aria-hidden="true">🛩️</span>
+    } @else if (entity.type === 'FUEL') {
+      <div class="sprite fuel-tank">
+        <span class="fuel-label">FUEL</span>
+      </div>
+    } @else if (entity.type === 'BRIDGE') {
+      <div class="sprite bridge-span">
+        @if (entity.maxHp > 1) {
+          <div class="bridge-hp-track">
+            <div class="bridge-hp-fill" [style.width.%]="(entity.hp / entity.maxHp) * 100"></div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

@@ -8,10 +8,10 @@ export const routes: Routes = [
     title: 'RSS Arcade',
   },
   {
-    path: 'river-raid',
-    title: 'River Raid | RSS Arcade',
+    path: 'river-strike',
+    title: 'River Strike | RSS Arcade',
     loadChildren: () =>
-      import('@feature/river-raid/river-raid.routes').then((m) => m.RIVER_RAID_ROUTES),
+      import('@feature/river-strike/river-strike.routes').then((m) => m.RIVER_STRIKE_ROUTES),
   },
   {
     path: 'snake',

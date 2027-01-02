@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 export type CardGameVariant =
-  'snake-card' | 'river-raid-card' | 'checkers-card' | 'jungle-pit-card' | 'space-invaders-card';
+  'snake-card' | 'river-strike-card' | 'checkers-card' | 'jungle-pit-card' | 'space-invaders-card';
 
 @Component({
   selector: 'app-card-game',

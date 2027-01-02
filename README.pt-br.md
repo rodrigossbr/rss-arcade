@@ -57,17 +57,17 @@ O clássico jogo da cobrinha, reimaginado com uma arquitetura baseada em grid, e
   <img src="./docs/prints/snake.png" alt="Gameplay do Snake" width="800">
 </div>
 
-### 2. River Raid (Atari Tribute) ✈️
-Um motor de física contínua com rolagem vertical infinita inspirado no clássico do Atari 2600.
-- **Mecânica:** Geração procedural do mapa (o rio nunca se repete) e sistema de auto-fire contínuo.
+### 2. River Strike (10 Fases) ✈️
+Um motor de combate aéreo com rolagem vertical em **10 fases progressivas**, biomas distintos, ilhas centrais, helicópteros patrulhando dentro das margens, jatos inimigos e pontes blindadas ao final de cada setor.
+- **Mecânica:** Geração procedural de rio e ilhas, gestão de combustível com reposição garantida, controle de velocidade (`↑`/`↓`), disparo contínuo, seletor de fases desbloqueadas e feedback claro de colisão vs. falta de combustível.
 - **Destaques Técnicos:**
   - Loop a 60 FPS independente de taxa de atualização com `requestAnimationFrame` + delta time (`dt`) em **Angular Zoneless + Signals** (mesma velocidade em monitores 60Hz, 120Hz e 144Hz).
-  - Recorde persistido via `@rssbr/state-store` e efeitos sonoros retrô sintetizados via Web Audio.
-  - Sistema de colisão AABB com *Hitbox Padding* para uma experiência de jogo mais justa e fluida.
-  - Sistema modular de entidades (Inimigos, Combustível, Projéteis) e animações otimizadas via GPU (`will-change: transform`).
+  - Recorde e progresso de fases desbloqueadas persistidos via `@rssbr/state-store` e efeitos sonoros retrô sintetizados via Web Audio (`shoot`, `hit`, `explode`, `refuel`, `lowFuel`, `crash`, `stageClear`, `victory`).
+  - Sistema de colisão AABB alinhado pixel a pixel com `border-box` nas margens/ilhas, patrulha de helicópteros limitada ao canal do rio e animações isoladas do `transform` de posicionamento.
+  - Sistema modular de entidades (Navios, Helicópteros, Jatos, Pontes, Combustível, Projéteis) e renderização otimizada via GPU (`will-change: transform`).
 
 <div align="center">
-  <img src="./docs/prints/river-raid.png" alt="Gameplay do River Raid" width="800">
+  <img src="./docs/prints/river-strike.png" alt="Gameplay do River Strike" width="800">
 </div>
 
 ### 3. Jungle Pit (Tributo ao Pitfall do Atari — 10 Fases) 🌴
@@ -110,7 +110,7 @@ src/
     ├── features/          # Módulos independentes carregados sob demanda
     │   ├── home/          # Dashboard do RSS Arcade e cards de jogos
     │   ├── snake-game/    # Engine de Grid, áudio e UI do Snake
-    │   ├── river-raid/    # Engine de Física, áudio sintetizado e UI do River Raid
+    │   ├── river-strike/  # Combate aéreo de 10 fases, áudio sintetizado e UI do River Strike
     │   ├── jungle-pit/    # Platformer 2D Canvas de 10 fases, renderizador, áudio e UI
     │   └── checkers/      # Regras de Damas Brasileiras, IA Minimax, áudio sintetizado e UI
     └── shared/            # Componentes e diretivas reutilizáveis (Botão Voltar, Seletor de Tema, Tooltip)

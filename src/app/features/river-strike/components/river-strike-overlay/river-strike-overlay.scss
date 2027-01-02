@@ -1,0 +1,215 @@
+:host {
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(var(--neutral-50-rgb, 0, 0, 0), 0.88);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .message-box {
+    width: 100%;
+    max-width: 470px;
+    text-align: center;
+    color: var(--neutral-900);
+    font-family: var(--font-main), monospace;
+    animation: pop-in 0.25s ease-out;
+  }
+
+  h1 {
+    font-size: 2.55rem;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+
+    &.title-neon {
+      color: var(--success-500);
+      text-shadow: 0 0 18px rgba(var(--success-500-rgb), 0.45);
+    }
+
+    &.title-crash {
+      color: var(--warn-500);
+      text-shadow: 0 0 18px rgba(var(--warn-500-rgb), 0.45);
+      animation: shake 0.45s;
+    }
+
+    &.title-gold {
+      color: #f59e0b;
+      text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+    }
+  }
+
+  .subtitle {
+    margin: 0 0 18px;
+    color: var(--neutral-500);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .stage-picker {
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid var(--neutral-300);
+    border-radius: 10px;
+    background: rgba(var(--neutral-100-rgb), 0.72);
+  }
+
+  .picker-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--neutral-500);
+    margin-bottom: 10px;
+
+    strong {
+      color: var(--neutral-900);
+    }
+  }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .difficulty-picker {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .diff-chip {
+    min-width: 88px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--neutral-300);
+    background: transparent;
+    color: var(--neutral-500);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    font-family: inherit;
+
+    &.active {
+      border-color: var(--primary-500);
+      color: var(--primary-500);
+      background: rgba(var(--primary-500-rgb), 0.14);
+    }
+  }
+
+  .stage-chip {
+    padding: 8px 4px;
+    border-radius: 8px;
+    border: 1px solid var(--neutral-300);
+    background: var(--neutral-50);
+    color: var(--neutral-900);
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+
+    &.active {
+      background: var(--brand-gradient);
+      color: var(--primary-contrast);
+      border-color: transparent;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .final-score {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    small {
+      color: var(--neutral-500);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    span {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary-500);
+    }
+  }
+
+  .overlay-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-start {
+    background: var(--brand-gradient);
+    color: var(--primary-contrast);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 10px;
+    font-family: inherit;
+    box-shadow: 0 6px 18px rgba(var(--primary-500-rgb), 0.35);
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: scale(1.04);
+    }
+  }
+
+  .btn-sound {
+    background: transparent;
+    color: var(--neutral-700);
+    border: 1px solid var(--neutral-300);
+    padding: 7px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 6px;
+    font-family: inherit;
+
+    &.muted {
+      border-color: var(--warn-500);
+      color: var(--warn-500);
+    }
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}

@@ -57,17 +57,17 @@ The classic snake game, reimagined with a grid-based architecture, audio feedbac
   <img src="./docs/prints/snake.png" alt="Snake Gameplay" width="800">
 </div>
 
-### 2. River Raid (Atari Tribute) ✈️
-A continuous physics engine with infinite vertical scrolling inspired by the Atari 2600 classic.
-- **Mechanics:** Procedural river/map generation (never repeats) and continuous auto-fire system.
+### 2. River Strike (10 Stages) ✈️
+A continuous vertical-scrolling aerial combat engine across **10 progressive stages** with distinct river biomes, central islands, patrolling helicopters, crossing enemy jets, and armored bridges at the end of every sector.
+- **Mechanics:** Procedural river & island generation, fuel management with guaranteed depot pacing, throttle control (`↑`/`↓`), continuous auto-fire, unlocked-stage selector, and distinct collision vs. out-of-fuel feedback.
 - **Engineering Highlights:**
   - Frame-rate-independent 60 FPS loop using `requestAnimationFrame` + delta time (`dt`) on **Zoneless Angular + Signals** (consistent speed on 60Hz, 120Hz, and 144Hz monitors).
-  - Persistent high score via `@rssbr/state-store` and retro Web Audio synthesizer SFX.
-  - AABB collision detection with *Hitbox Padding* for fairer and smoother gameplay.
-  - Modular entity system (Enemies, Fuel, Projectiles) and GPU-optimized animations (`will-change: transform`).
+  - Persistent high score & unlocked stage progress via `@rssbr/state-store` and retro Web Audio synthesizer SFX (`shoot`, `hit`, `explode`, `refuel`, `lowFuel`, `crash`, `stageClear`, `victory`).
+  - Pixel-accurate AABB collision detection with `border-box` river banks/islands, river-bounded helicopter patrol logic, and visual animations isolated from transform positioning.
+  - Modular entity system (Enemies, Jets, Bridges, Fuel, Projectiles) and GPU-optimized rendering (`will-change: transform`).
 
 <div align="center">
-  <img src="./docs/prints/river-raid.png" alt="River Raid Gameplay" width="800">
+  <img src="./docs/prints/river-strike.png" alt="River Strike Gameplay" width="800">
 </div>
 
 ### 3. Jungle Pit (Atari Pitfall Tribute — 10 Stages) 🌴
@@ -110,7 +110,7 @@ src/
     ├── features/          # Independent lazy-loaded game modules
     │   ├── home/          # RSS Arcade Dashboard & game cards
     │   ├── snake-game/    # Grid engine, audio, and Snake UI
-    │   ├── river-raid/    # Physics engine, synth audio, and River Raid UI
+    │   ├── river-strike/  # 10-stage aerial combat engine, synth audio, and River Strike UI
     │   ├── jungle-pit/    # 10-stage Canvas platformer engine, renderer, synth audio, and UI
     │   └── checkers/      # Brazilian Checkers rules, Minimax AI, synth audio, and UI
     └── shared/            # Reusable components & directives (Back button, Theme selector, Tooltip)

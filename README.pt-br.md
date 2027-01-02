@@ -69,7 +69,7 @@ Um motor de combate aéreo com rolagem vertical em **10 fases progressivas**, bi
   - Sistema modular de entidades (Navios, Helicópteros, Jatos, Pontes, Combustível, Projéteis) e renderização otimizada via GPU (`will-change: transform`).
 
 <div align="center">
-  <img src="./docs/prints/river-strike.png" alt="Gameplay do River Strike" width="800">
+  <img src="./docs/prints/river-strike.jpg" alt="Gameplay do River Strike" width="800">
 </div>
 
 ### 3. Jungle Pit (Tributo ao Pitfall do Atari — 10 Fases) 🌴
@@ -79,6 +79,10 @@ Um platformer 2D retrô-moderno em HTML5 Canvas a 60 FPS inspirado no clássico 
   - Loop a 60 FPS em Canvas (`requestAnimationFrame` + `dt`) com *coyote time*, *jump buffer* e *hitbox padding*.
   - Progresso de fases desbloqueadas, dificuldade (Fácil / Médio / Difícil) e recorde persistidos via `@rssbr/state-store`, efeitos sonoros sintetizados via Web Audio (incluindo grito retrô no cipó) e controles para teclado e touch mobile.
 
+<div align="center">
+  <img src="./docs/prints/jungle-pit.png" alt="Gameplay do Jungle Pit" width="800">
+</div>
+
 ### 4. Cave Rescue (Inspirado no H.E.R.O. — 10 Fases, 3 Dificuldades) ⛑️
 Um jogo de resgate subterrâneo em HTML5 Canvas a 60 FPS inspirado no *H.E.R.O.* do Atari 2600, com **10 fases multi-salas** e **3 níveis de dificuldade persistidos** (Fácil, Médio e Difícil).
 - **Mecânica:** Voo com jetpack/hélice, laser no visor, dinamite (TNT) para abrir barreiras (com dano progressivo por laser para evitar bloqueios), lanternas que apagam e ativam modo escuro com holofote, paredes de magma, água subterrânea, morcegos, aranhas, cobras, besouros e mineiros presos.
@@ -86,11 +90,19 @@ Um jogo de resgate subterrâneo em HTML5 Canvas a 60 FPS inspirado no *H.E.R.O.*
   - Transições contínuas entre salas `20×11` com passagens alinhadas, barra de energia, explosões com screen shake e efeitos sonoros sintetizados via `@rssbr/audio`.
   - Recorde, fases desbloqueadas e dificuldade persistidos via `@rssbr/state-store`, além de controles responsivos para desktop e touch mobile.
 
+<div align="center">
+  <img src="./docs/prints/cave-rescue.png" alt="Gameplay do Cave Rescue" width="800">
+</div>
+
 ### 5. Turbo Horizon (Inspirado no Enduro — 10 Etapas, 3 Dificuldades) 🏎️
 Um jogo de corrida pseudo-3D em HTML5 Canvas a 60 FPS inspirado no *Enduro* do Atari 2600, com **10 etapas progressivas**, ciclo dinâmico de clima/horário e **3 níveis de dificuldade persistidos** (Fácil, Médio e Difícil).
 - **Mecânica:** Curvas em perspectiva, velocidade de cruzeiro com turbo e freio, física de aderência na neve, faróis acesos à noite com lanternas traseiras brilhantes, neblina densa no horizonte, meta de ultrapassagens e penalidade fora da pista.
 - **Destaques Técnicos:**
   - Renderizador em faixas de perspectiva com céu/sol/estrelas/montanhas em paralaxe, spawn justo de tráfego, áudio retrô sintetizado (`@rssbr/audio`), progresso persistido (`@rssbr/state-store`) e controles touch mobile.
+
+<div align="center">
+  <img src="./docs/prints/turbo-horizon.png" alt="Gameplay do Turbo Horizon" width="800">
+</div>
 
 ### 6. Cyber Maze (Inspirado no Pac-Man — 10 Fases, 3 Dificuldades) 👾
 Um arcade de labirinto neon em HTML5 Canvas a 60 FPS com **10 fases simétricas desenhadas à mão**, **4 fantasmas com personalidades distintas**, **3 níveis de dificuldade persistidos** (Fácil, Médio e Difícil) e **10 músicas chiptune exclusivas**.
@@ -98,6 +110,10 @@ Um arcade de labirinto neon em HTML5 Canvas a 60 FPS com **10 fases simétricas 
 - **Destaques Técnicos:**
   - Todas as 10 fases comprovadas 100% alcançáveis por BFS nos testes unitários.
   - Recorde, fases desbloqueadas e dificuldade persistidos via `@rssbr/state-store`, efeitos sonoros sintetizados via `@rssbr/audio` e D-pad touch mobile (`@rssbr/media-query`).
+
+<div align="center">
+  <img src="./docs/prints/cyber-maze.jpg" alt="Gameplay do Cyber Maze" width="800">
+</div>
 
 ### 7. Damas (Damas Brasileiras) ♟️
 Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Minimax com Poda Alfa-Beta** e modo local para 2 jogadores.

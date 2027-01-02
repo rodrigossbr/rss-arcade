@@ -69,7 +69,7 @@ A continuous vertical-scrolling aerial combat engine across **10 progressive sta
   - Modular entity system (Enemies, Jets, Bridges, Fuel, Projectiles) and GPU-optimized rendering (`will-change: transform`).
 
 <div align="center">
-  <img src="./docs/prints/river-strike.png" alt="River Strike Gameplay" width="800">
+  <img src="./docs/prints/river-strike.jpg" alt="River Strike Gameplay" width="800">
 </div>
 
 ### 3. Jungle Pit (Atari Pitfall Tribute — 10 Stages) 🌴
@@ -79,6 +79,10 @@ A 60 FPS HTML5 Canvas retro-modern 2D platformer inspired by Atari 2600's *Pitfa
   - Frame-rate-independent 60 FPS Canvas loop (`requestAnimationFrame` + `dt`) with coyote time, jump buffering, and AABB hitbox padding.
   - Persistent unlocked stages, difficulty (Easy / Medium / Hard), & high score via `@rssbr/state-store`, synthesized Web Audio SFX (including retro vine yell), and responsive desktop + mobile touch controls.
 
+<div align="center">
+  <img src="./docs/prints/jungle-pit.png" alt="Jungle Pit Gameplay" width="800">
+</div>
+
 ### 4. Cave Rescue (H.E.R.O.-inspired — 10 Stages, 3 Difficulties) ⛑️
 A 60 FPS HTML5 Canvas underground rescue game inspired by Atari 2600's *H.E.R.O.*, featuring **10 multi-room cavern stages** and **3 persisted difficulty levels** (Easy, Medium, Hard).
 - **Mechanics:** Jetpack/rotor flight, visor laser beam, TNT dynamite wall blasting (with laser barrier chipping to prevent softlocks), hanging lanterns that plunge rooms into headlamp darkness, magma walls, underground water, bats, spiders, snakes, beetles, and trapped miners.
@@ -86,11 +90,19 @@ A 60 FPS HTML5 Canvas underground rescue game inspired by Atari 2600's *H.E.R.O.
   - Seamless multi-room transitions across aligned `20×11` cavern grids, power gauge management, screen-shake explosions, and synthesized Web Audio SFX (`@rssbr/audio`).
   - Persistent high score, unlocked stages, and difficulty via `@rssbr/state-store`, plus responsive desktop + mobile touch controls.
 
+<div align="center">
+  <img src="./docs/prints/cave-rescue.png" alt="Cave Rescue Gameplay" width="800">
+</div>
+
 ### 5. Turbo Horizon (Enduro-inspired — 10 Stages, 3 Difficulties) 🏎️
 A 60 FPS pseudo-3D HTML5 Canvas endurance racer inspired by Atari 2600's *Enduro*, featuring **10 progressive stages**, dynamic weather/time-of-day cycling, and **3 persisted difficulty levels** (Easy, Medium, Hard).
 - **Mechanics:** Smooth perspective curves, auto-cruise with turbo boost & braking, snow grip physics, night headlights & glowing rival taillights, dense horizon fog, overtaking targets, and off-road slowdown.
 - **Engineering Highlights:**
   - Perspective road-strip renderer with sky/sun/stars/parallax hills, anti-block rival spawning, synthesized Web Audio SFX (`@rssbr/audio`), persisted progress (`@rssbr/state-store`), and responsive mobile touch controls.
+
+<div align="center">
+  <img src="./docs/prints/turbo-horizon.png" alt="Turbo Horizon Gameplay" width="800">
+</div>
 
 ### 6. Cyber Maze (Pac-Man-inspired — 10 Stages, 3 Difficulties) 👾
 A 60 FPS HTML5 Canvas neon maze arcade game featuring **10 symmetric handcrafted mazes**, **4 distinct ghost AI personalities**, **3 persisted difficulty levels** (Easy, Medium, Hard), and **10 stage-specific chiptune BGMs**.
@@ -98,6 +110,10 @@ A 60 FPS HTML5 Canvas neon maze arcade game featuring **10 symmetric handcrafted
 - **Engineering Highlights:**
   - All 10 mazes mathematically proven 100% reachable via BFS in unit tests.
   - Persistent high score, unlocked stages, & difficulty via `@rssbr/state-store`, synthesized Web Audio SFX (`@rssbr/audio`), and responsive mobile D-pad touch controls (`@rssbr/media-query`).
+
+<div align="center">
+  <img src="./docs/prints/cyber-maze.jpg" alt="Cyber Maze Gameplay" width="800">
+</div>
 
 ### 7. Checkers (Damas Brasileiras) ♟️
 Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta Pruning** and a local 2-player mode.

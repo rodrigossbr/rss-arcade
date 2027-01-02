@@ -74,6 +74,15 @@ export class HomeComponent {
         routerLink: '/turbo-horizon',
       },
       {
+        key: 'cyber-maze',
+        title: this.i18n.t('home.cards.cyberMazeTitle'),
+        description: this.i18n.t('home.cards.cyberMazeDesc'),
+        icon: '👾',
+        badge: isPt ? '10 FASES' : '10 STAGES',
+        variant: 'cyber-maze-card',
+        routerLink: '/cyber-maze',
+      },
+      {
         key: 'checkers',
         title: this.i18n.t('home.cards.checkersTitle'),
         description: this.i18n.t('home.cards.checkersDesc'),

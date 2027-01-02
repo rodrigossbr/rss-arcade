@@ -5,12 +5,12 @@
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-  [![Version](https://img.shields.io/badge/Version-1.4.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/Version-1.5.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=en)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![SCSS](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com/)
-  [![Vitest](https://img.shields.io/badge/Vitest-4%20(97%25%20cov)-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+  [![Vitest](https://img.shields.io/badge/Vitest-4%20(146%20tests)-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
   [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 </div>
 
@@ -40,9 +40,11 @@ Play directly in your browser on **GitHub Pages**:
 | **Framework** | [Angular](https://angular.dev/) (Standalone, Zoneless, Signals, Lazy Loading) | `22.3` |
 | **State Management** | [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store) (Open-source reactive state library) | `2.0.0` |
 | **Audio Engine** | [`@rssbr/audio`](https://www.npmjs.com/package/@rssbr/audio) (Zero-dependency Web Audio API synthesizer & SFX library) | `1.0.3` |
+| **i18n** | [`@rssbr/i18n-translate`](https://www.npmjs.com/package/@rssbr/i18n-translate) (Typed dictionary classes & pluralization) | `1.0.1` |
+| **Responsive Media** | [`@rssbr/media-query`](https://www.npmjs.com/package/@rssbr/media-query) (Native `matchMedia` Signals & directives) | `1.0.0` |
 | **Language** | TypeScript (`strict`) | `6.0` |
 | **Styling & Identity** | SCSS (Dynamic **Arcade** / **Dark** / **Light** palettes with RSS Cobalt → Cyan → Emerald tokens) | — |
-| **Quality & Testing** | Vitest + V8 Coverage (**97%+ lines**, 93 tests), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
+| **Quality & Testing** | Vitest + V8 Coverage (**62 test files, 146 tests**), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
 | **CI / Deployment** | GitHub Actions (CI + automatic GitHub Pages deploy on `master`) | — |
 
 ---
@@ -90,7 +92,14 @@ A 60 FPS pseudo-3D HTML5 Canvas endurance racer inspired by Atari 2600's *Enduro
 - **Engineering Highlights:**
   - Perspective road-strip renderer with sky/sun/stars/parallax hills, anti-block rival spawning, synthesized Web Audio SFX (`@rssbr/audio`), persisted progress (`@rssbr/state-store`), and responsive mobile touch controls.
 
-### 6. Checkers (Damas Brasileiras) ♟️
+### 6. Cyber Maze (Pac-Man-inspired — 10 Stages, 3 Difficulties) 👾
+A 60 FPS HTML5 Canvas neon maze arcade game featuring **10 symmetric handcrafted mazes**, **4 distinct ghost AI personalities**, **3 persisted difficulty levels** (Easy, Medium, Hard), and **10 stage-specific chiptune BGMs**.
+- **Mechanics:** Corner-buffered smooth turning, horizontal warp tunnels, 4 Power Cores (frightened mode + combo scoring `200 → 400 → 800 → 1600`), ghost house regeneration (no infinite farming), bonus cyber-fruits (at 35% & 70% dots eaten), and sub-stepped collision accuracy.
+- **Engineering Highlights:**
+  - All 10 mazes mathematically proven 100% reachable via BFS in unit tests.
+  - Persistent high score, unlocked stages, & difficulty via `@rssbr/state-store`, synthesized Web Audio SFX (`@rssbr/audio`), and responsive mobile D-pad touch controls (`@rssbr/media-query`).
+
+### 7. Checkers (Damas Brasileiras) ♟️
 Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta Pruning** and a local 2-player mode.
 - **Rules:** Mandatory capture with majority rule, backward captures for regular pieces, multi-jump chains, flying kings, and 40-move draw detection.
 - **Engineering Highlights:**
@@ -101,7 +110,7 @@ Classic Brazilian Checkers featuring an AI powered by **Minimax with Alpha-Beta 
   <img src="./docs/prints/checkers.png" alt="Checkers Gameplay" width="800">
 </div>
 
-### 7. Tetris 🧱 *(In Development)*
+### 8. Tetris 🧱 *(In Development)*
 - **Focus:** Tetromino rotation, line-clear scoring, progressive gravity curve, and responsive controls.
 
 ---
@@ -127,6 +136,7 @@ src/
     │   ├── jungle-pit/    # 10-stage Canvas platformer engine, renderer, synth audio, and UI
     │   ├── cave-rescue/   # 10-stage multi-room jetpack rescue engine, renderer, synth audio, and UI
     │   ├── turbo-horizon/ # 10-stage pseudo-3D endurance racing engine, renderer, synth audio, and UI
+    │   ├── cyber-maze/    # 10-stage neon maze game, ghost AI, renderer, synth audio, and UI
     │   └── checkers/      # Brazilian Checkers rules, Minimax AI, synth audio, and UI
     └── shared/            # Reusable components & directives (Back button, Theme selector, Tooltip)
 ```

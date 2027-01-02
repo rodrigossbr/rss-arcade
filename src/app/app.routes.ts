@@ -43,6 +43,12 @@ export const routes: Routes = [
       import('@feature/turbo-horizon/turbo-horizon.routes').then((m) => m.TURBO_HORIZON_ROUTES),
   },
   {
+    path: 'cyber-maze',
+    title: 'Cyber Maze | RSS Arcade',
+    loadChildren: () =>
+      import('@feature/cyber-maze/cyber-maze.routes').then((m) => m.CYBER_MAZE_ROUTES),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -5,12 +5,12 @@
 
   <p><a href="./README.md">Read in English</a></p>
 
-  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.4.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.5.0-brightgreen?style=flat-square)](./CHANGELOG.md)
   [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-arcade/?lang=pt)
   [![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![SCSS](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com/)
-  [![Vitest](https://img.shields.io/badge/Vitest-4%20(97%25%20cov)-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+  [![Vitest](https://img.shields.io/badge/Vitest-4%20(146%20testes)-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
   [![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow.svg?style=flat-square)](./LICENSE)
 </div>
 
@@ -40,9 +40,11 @@ Jogue diretamente no navegador pelo **GitHub Pages**:
 | **Framework** | [Angular](https://angular.dev/) (Standalone, Zoneless, Signals, Lazy Loading) | `22.3` |
 | **Gerenciamento de Estado** | [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store) (Biblioteca open-source de estado reativo) | `2.0.0` |
 | **Motor de Áudio** | [`@rssbr/audio`](https://www.npmjs.com/package/@rssbr/audio) (Biblioteca zero-dependency de áudio e sintetizador Web Audio API) | `1.0.3` |
+| **i18n** | [`@rssbr/i18n-translate`](https://www.npmjs.com/package/@rssbr/i18n-translate) (Dicionários tipados em classes e pluralização) | `1.0.1` |
+| **Responsividade** | [`@rssbr/media-query`](https://www.npmjs.com/package/@rssbr/media-query) (`matchMedia` nativo com Signals e diretivas) | `1.0.0` |
 | **Linguagem** | TypeScript (`strict`) | `6.0` |
 | **Estilização & Identidade** | SCSS (Paletas dinâmicas **Arcade** / **Escuro** / **Claro** com tokens RSS Cobalto → Ciano → Esmeralda) | — |
-| **Qualidade & Testes** | Vitest + Cobertura V8 (**97%+ linhas**, 93 testes), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
+| **Qualidade & Testes** | Vitest + Cobertura V8 (**62 arquivos, 146 testes**), ESLint 10 (`angular-eslint`), Stylelint 18, Prettier 3 | `4.0` |
 | **CI / Deploy** | GitHub Actions (CI + deploy automático no GitHub Pages na branch `master`) | — |
 
 ---
@@ -90,7 +92,14 @@ Um jogo de corrida pseudo-3D em HTML5 Canvas a 60 FPS inspirado no *Enduro* do A
 - **Destaques Técnicos:**
   - Renderizador em faixas de perspectiva com céu/sol/estrelas/montanhas em paralaxe, spawn justo de tráfego, áudio retrô sintetizado (`@rssbr/audio`), progresso persistido (`@rssbr/state-store`) e controles touch mobile.
 
-### 6. Damas (Damas Brasileiras) ♟️
+### 6. Cyber Maze (Inspirado no Pac-Man — 10 Fases, 3 Dificuldades) 👾
+Um arcade de labirinto neon em HTML5 Canvas a 60 FPS com **10 fases simétricas desenhadas à mão**, **4 fantasmas com personalidades distintas**, **3 níveis de dificuldade persistidos** (Fácil, Médio e Difícil) e **10 músicas chiptune exclusivas**.
+- **Mecânica:** Buffer de curva suave nas esquinas, túneis de teletransporte laterais, 4 pastilhas de poder (modo assustado + combo `200 → 400 → 800 → 1600`), regeneração dos fantasmas sem farm infinito, frutas bônus (em 35% e 70% da fase) e física em sub-steps para precisão em altas velocidades.
+- **Destaques Técnicos:**
+  - Todas as 10 fases comprovadas 100% alcançáveis por BFS nos testes unitários.
+  - Recorde, fases desbloqueadas e dificuldade persistidos via `@rssbr/state-store`, efeitos sonoros sintetizados via `@rssbr/audio` e D-pad touch mobile (`@rssbr/media-query`).
+
+### 7. Damas (Damas Brasileiras) ♟️
 Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Minimax com Poda Alfa-Beta** e modo local para 2 jogadores.
 - **Regras:** Captura obrigatória com lei da maioria, captura para trás com pedras comuns, capturas múltiplas em cadeia, Dama longa (voadora) e empate por 40 lances sem progresso.
 - **Destaques Técnicos:**
@@ -101,7 +110,7 @@ Jogo clássico de Damas Brasileiras com Inteligência Artificial baseada em **Mi
   <img src="./docs/prints/checkers.png" alt="Gameplay do jogo de Damas" width="800">
 </div>
 
-### 7. Tetris 🧱 *(Em Desenvolvimento)*
+### 8. Tetris 🧱 *(Em Desenvolvimento)*
 - **Foco:** Rotação de tetrominós, pontuação por linhas eliminadas, curva de gravidade progressiva e controles responsivos.
 
 ---
@@ -127,6 +136,7 @@ src/
     │   ├── jungle-pit/    # Platformer 2D Canvas de 10 fases, renderizador, áudio e UI
     │   ├── cave-rescue/   # Resgate subterrâneo multi-salas de 10 fases, renderizador, áudio e UI
     │   ├── turbo-horizon/ # Corrida pseudo-3D de resistência de 10 etapas, renderizador, áudio e UI
+    │   ├── cyber-maze/    # Labirinto neon de 10 fases, IA dos fantasmas, renderizador, áudio e UI
     │   └── checkers/      # Regras de Damas Brasileiras, IA Minimax, áudio sintetizado e UI
     └── shared/            # Componentes e diretivas reutilizáveis (Botão Voltar, Seletor de Tema, Tooltip)
 ```

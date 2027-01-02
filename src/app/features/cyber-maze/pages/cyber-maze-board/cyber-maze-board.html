@@ -1,0 +1,194 @@
+<app-arcade-back-button (backClick)="engine.stopGame()" />
+
+<div class="maze-shell">
+  <div class="arcade-cabinet">
+    <header class="hud-bar">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'cyberMaze.stage' | i18nTranslate }}</span>
+          <strong>{{ engine.stageNumber() }}/{{ totalStages }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'cyberMaze.dots' | i18nTranslate }}</span>
+          <strong>{{ engine.dotsRemaining() }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'cyberMaze.lives' | i18nTranslate }}</span>
+          <strong>{{ engine.lives() }}</strong>
+        </div>
+        <div class="hud-pill" [class.hud-power]="engine.frightenedRemaining() > 0">
+          <span class="hud-label">{{ 'cyberMaze.power' | i18nTranslate }}</span>
+          <strong>{{ powerSeconds() }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'cyberMaze.score' | i18nTranslate }}</span>
+          <strong>{{ engine.score() }}</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">{{ 'cyberMaze.highScore' | i18nTranslate }}</span>
+          <strong>{{ engine.highScore() }}</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        @if (engine.status() === 'playing' || engine.status() === 'paused') {
+          <button type="button" class="hud-btn" (click)="engine.togglePause()">
+            {{
+              (engine.status() === 'paused' ? 'cyberMaze.resume' : 'cyberMaze.pause')
+                | i18nTranslate
+            }}
+          </button>
+        }
+        <button type="button" class="hud-btn" (click)="engine.toggleMute()">
+          {{ (engine.isMuted() ? 'cyberMaze.soundOff' : 'cyberMaze.soundOn') | i18nTranslate }}
+        </button>
+      </div>
+    </header>
+
+    <div class="viewport-stage">
+      <canvas
+        #gameCanvas
+        class="game-canvas"
+        [width]="canvasWidth"
+        [height]="canvasHeight"
+        role="img"
+        [attr.aria-label]="'cyberMaze.canvasAria' | i18nTranslate"
+      ></canvas>
+
+      @if (engine.status() === 'idle') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'cyberMaze.title' | i18nTranslate"
+        >
+          <h1 class="overlay-title">{{ 'cyberMaze.title' | i18nTranslate }}</h1>
+          <p class="overlay-subtitle">{{ 'cyberMaze.subtitle' | i18nTranslate }}</p>
+
+          <div class="stage-picker">
+            <span class="picker-label">
+              {{ 'cyberMaze.selectStage' | i18nTranslate }}:
+              <strong>{{ engine.stageNumber() }}. {{ currentStageName() }}</strong>
+            </span>
+            <div class="stage-grid">
+              @for (num of stageNumbers; track num) {
+                <button
+                  type="button"
+                  class="stage-chip"
+                  [class.active]="engine.stageNumber() === num"
+                  [disabled]="num > engine.maxUnlockedStage()"
+                  (click)="engine.selectPreviewStage(num)"
+                >
+                  {{ num > engine.maxUnlockedStage() ? '🔒' : num }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div
+            class="diff-row"
+            role="group"
+            [attr.aria-label]="'cyberMaze.difficultyGroupAria' | i18nTranslate"
+          >
+            @for (item of difficulties; track item.id) {
+              <button
+                type="button"
+                class="diff-chip"
+                [class.active]="engine.difficulty() === item.id"
+                [attr.aria-pressed]="engine.difficulty() === item.id"
+                (click)="engine.setDifficulty(item.id)"
+              >
+                {{ item.labelKey | i18nTranslate }}
+              </button>
+            }
+          </div>
+
+          <button type="button" class="btn-neon" (click)="engine.startStage(engine.stageNumber())">
+            {{
+              engine.stageNumber() === 1
+                ? ('cyberMaze.startGame' | i18nTranslate)
+                : ('cyberMaze.playStage' | i18nTranslate) + ' ' + engine.stageNumber()
+            }}
+          </button>
+        </div>
+      }
+
+      @if (engine.status() === 'paused') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'cyberMaze.paused' | i18nTranslate"
+        >
+          <h2 class="overlay-title">{{ 'cyberMaze.paused' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">{{ engine.stageNumber() }}. {{ currentStageName() }}</p>
+          <div class="overlay-actions">
+            <button type="button" class="btn-neon" (click)="engine.togglePause()">
+              {{ 'cyberMaze.resume' | i18nTranslate }}
+            </button>
+            <button type="button" class="hud-btn" (click)="engine.retryCurrentStage()">
+              {{ 'cyberMaze.retryStage' | i18nTranslate }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (engine.status() === 'stage-clear') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'cyberMaze.stageCleared' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-cyan">{{ 'cyberMaze.stageCleared' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">{{ engine.stageNumber() }}. {{ currentStageName() }}</p>
+          <p class="overlay-score">
+            {{ 'cyberMaze.stageBonus' | i18nTranslate }}: +{{ engine.lastStageBonus() }}
+          </p>
+          <button type="button" class="btn-neon" (click)="engine.nextStage()">
+            {{ 'cyberMaze.nextStage' | i18nTranslate }}
+          </button>
+        </div>
+      }
+
+      @if (engine.status() === 'game-over') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'cyberMaze.gameOver' | i18nTranslate"
+        >
+          <h2 class="overlay-title neon-red">{{ 'cyberMaze.gameOver' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">
+            {{ 'cyberMaze.finalScore' | i18nTranslate }}: {{ engine.score() }}
+          </p>
+          <button type="button" class="btn-neon" (click)="engine.retryCurrentStage()">
+            {{ 'cyberMaze.tryAgain' | i18nTranslate }}
+          </button>
+        </div>
+      }
+
+      @if (engine.status() === 'victory') {
+        <div
+          class="overlay-card"
+          role="dialog"
+          [attr.aria-label]="'cyberMaze.victoryTitle' | i18nTranslate"
+        >
+          <h2 class="overlay-title">🏆 {{ 'cyberMaze.victoryTitle' | i18nTranslate }}</h2>
+          <p class="overlay-subtitle">{{ 'cyberMaze.victorySubtitle' | i18nTranslate }}</p>
+          <p class="overlay-score">
+            {{ 'cyberMaze.finalScore' | i18nTranslate }}: {{ engine.score() }}
+          </p>
+          <button type="button" class="btn-neon" (click)="engine.startNewRun()">
+            {{ 'cyberMaze.playAgain' | i18nTranslate }}
+          </button>
+        </div>
+      }
+    </div>
+
+    <footer class="controls-bar">
+      <div class="desktop-hints" *rssMediaIf="'desktop'">
+        <span>{{ 'cyberMaze.controlsDesktop' | i18nTranslate }}</span>
+        <span class="hint-muted">{{ 'cyberMaze.controlsShortcuts' | i18nTranslate }}</span>
+      </div>
+
+      <app-arcade-touch-gamepad mode="dpad" (controlChange)="onGamepadControl($event)" />
+    </footer>
+  </div>
+</div>

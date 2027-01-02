@@ -50,6 +50,13 @@ export class ArcadeMusicTracksData {
     [0, 10, 7, 12, 15, 12, 10, 7, 3, 7, 10, 15, 14, 10, 7, 3],
   ];
 
+  private static readonly CYBER_MAZE_LEAD: readonly (readonly number[])[] = [
+    [0, 12, 7, 4, 12, 7, 8, 0, 2, 14, 9, 6, 14, 9, 10, 0],
+    [0, 4, 7, 12, 7, 4, 0, 10, 0, 5, 8, 12, 8, 5, 3, 0],
+    [0, 12, 11, 10, 7, 5, 7, 12, 0, 10, 9, 7, 5, 3, 5, 7],
+    [0, 7, 10, 12, 15, 12, 10, 7, 3, 7, 10, 14, 12, 10, 7, 3],
+  ];
+
   public static getTrack(gameId: ArcadeMusicGameId, stageNumber = 1): ArcadeMusicTrack {
     if (gameId === 'snake') {
       return this.SNAKE_TRACK;
@@ -98,6 +105,15 @@ export class ArcadeMusicTracksData {
           leadNotes: this.transpose(this.TURBO_HORIZON_LEAD[idx % 4], root),
           bassNotes: this.buildDrivingBass(bassRoot, idx + 1),
           volume: 0.034,
+        };
+      case 'cyber-maze':
+        return {
+          tempoBpm: 132 + idx * 3.6,
+          leadWave: 'square',
+          bassWave: 'triangle',
+          leadNotes: this.transpose(this.CYBER_MAZE_LEAD[idx % 4], root),
+          bassNotes: this.buildSyncBass(bassRoot, idx + 2),
+          volume: 0.035,
         };
     }
   }

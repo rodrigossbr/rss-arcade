@@ -17,7 +17,13 @@ describe('ArcadeMusicService', () => {
   });
 
   it('should provide distinct tracks for every stage of each multi-stage game plus Snake and Checkers', () => {
-    for (const gameId of ['river-strike', 'jungle-pit', 'cave-rescue', 'turbo-horizon'] as const) {
+    for (const gameId of [
+      'river-strike',
+      'jungle-pit',
+      'cave-rescue',
+      'turbo-horizon',
+      'cyber-maze',
+    ] as const) {
       const signatures = new Set<string>();
       for (let stage = 1; stage <= 10; stage++) {
         const track = ArcadeMusicTracksData.getTrack(gameId, stage);

@@ -49,43 +49,13 @@
     }
   }
 
-  &.snake-card {
-    --card-neon: #34d399;
-    --card-neon-rgb: 52, 211, 153;
-    --card-bg: radial-gradient(circle at 30% 20%, #10b981, #065f46 58%, #022c22);
-  }
-  &.river-strike-card {
-    --card-neon: #38bdf8;
-    --card-neon-rgb: 56, 189, 248;
-    --card-bg: radial-gradient(circle at 30% 20%, #0ea5e9, #1d4ed8 58%, #0b1636);
-  }
-  &.checkers-card {
-    --card-neon: #a78bfa;
-    --card-neon-rgb: 167, 139, 250;
-    --card-bg: radial-gradient(circle at 30% 20%, #8b5cf6, #3730a3 58%, #141236);
-  }
-  &.jungle-pit-card {
-    --card-neon: #fbbf24;
-    --card-neon-rgb: 251, 191, 36;
-    --card-bg: radial-gradient(circle at 30% 20%, #f59e0b, #15803d 56%, #052e16);
-  }
-  &.cave-rescue-card {
-    --card-neon: #fb923c;
-    --card-neon-rgb: 251, 146, 60;
-    --card-bg: radial-gradient(circle at 30% 20%, #f97316, #991b1b 56%, #1c1917);
-  }
-  &.turbo-horizon-card {
-    --card-neon: #fb7185;
-    --card-neon-rgb: 251, 113, 133;
-    --card-bg: radial-gradient(circle at 30% 20%, #f43f5e, #c2410c 56%, #1e1b4b);
-  }
-
   &.locked {
     --card-neon: #94a3b8;
     --card-neon-rgb: 148, 163, 184;
     opacity: 0.68;
     cursor: not-allowed;
-    border: 1.5px dashed var(--border-ui);
+    border-style: dashed;
+    border-color: var(--border-ui);
     background: var(--neutral-100);
     box-shadow: none;
 
@@ -102,6 +72,62 @@
   }
 }
 
+.snake-card {
+  --card-neon: #34d399;
+  --card-neon-rgb: 52, 211, 153;
+  --bg-a: #10b981;
+  --bg-b: #065f46;
+  --bg-c: #022c22;
+}
+
+.river-strike-card {
+  --card-neon: #38bdf8;
+  --card-neon-rgb: 56, 189, 248;
+  --bg-a: #0ea5e9;
+  --bg-b: #1d4ed8;
+  --bg-c: #0b1636;
+}
+
+.checkers-card {
+  --card-neon: #a78bfa;
+  --card-neon-rgb: 167, 139, 250;
+  --bg-a: #8b5cf6;
+  --bg-b: #3730a3;
+  --bg-c: #141236;
+}
+
+.jungle-pit-card {
+  --card-neon: #fbbf24;
+  --card-neon-rgb: 251, 191, 36;
+  --bg-a: #f59e0b;
+  --bg-b: #15803d;
+  --bg-c: #052e16;
+}
+
+.cave-rescue-card {
+  --card-neon: #fb923c;
+  --card-neon-rgb: 251, 146, 60;
+  --bg-a: #f97316;
+  --bg-b: #991b1b;
+  --bg-c: #1c1917;
+}
+
+.turbo-horizon-card {
+  --card-neon: #fb7185;
+  --card-neon-rgb: 251, 113, 133;
+  --bg-a: #f43f5e;
+  --bg-b: #c2410c;
+  --bg-c: #1e1b4b;
+}
+
+.cyber-maze-card {
+  --card-neon: #facc15;
+  --card-neon-rgb: 250, 204, 21;
+  --bg-a: #eab308;
+  --bg-b: #1d4ed8;
+  --bg-c: #060a14;
+}
+
 .card-preview {
   position: relative;
   height: 146px;
@@ -109,9 +135,9 @@
   align-items: center;
   justify-content: center;
   font-size: 3.6rem;
-  background: var(--card-bg);
+  background: radial-gradient(circle at 30% 20%, var(--bg-a), var(--bg-b) 58%, var(--bg-c));
   border-bottom: 1px solid rgba(var(--card-neon-rgb), 0.35);
-  transition: filter 0.25s ease;
+  transition: filter 0.25s;
   overflow: hidden;
 
   &::after {
@@ -187,11 +213,12 @@
   font-weight: 800;
   color: var(--card-neon);
   opacity: 0.78;
-  transition: transform 0.22s ease;
+  transition: transform 0.22s;
 }
 
 :host-context(body.light-theme) .game-card:not(.locked) {
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+
   &:hover,
   &:focus-visible {
     box-shadow:

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2027-01-02
+
+### Added
+- **Cyber Maze** (`/cyber-maze`): Pac-Man-inspired neon arcade game featuring **10 symmetric `19×21` mazes** with unique visual themes, progressive speeds, warp tunnels, **4 power cores**, and bonus cyber-fruits spawning at 35% and 70% dots eaten.
+- **4 distinct ghost AI personalities** (`blinky`, `pinky`, `inky`, `clyde`) with scatter/chase cycles, frightened mode, combo scoring, and respawn logic inside the ghost house.
+- **3 persisted difficulty levels** (Easy, Medium, Hard) via `CyberMazeSettingsStore` (`@rssbr/state-store`).
+- **10 stage-specific chiptune BGM tracks** and synthesized Web Audio SFX (`@rssbr/audio`), **mobile D-pad touch controls** (`@rssbr/media-query`), **PT/EN i18n** (`@rssbr/i18n-translate`), and Home card (`cyber-maze-card`).
+- **Expanded Vitest suite** covering Cyber Maze stages (with BFS reachability proof for all 10 mazes), engine, renderer, audio, settings store, and board component (**62 test files, 146 passing tests**).
+
+### Fixed
+- **Sub-stepped physics and edge-case hardening in Cyber Maze**: added `MAX_SUBSTEP_SEC = 0.016` sub-stepping, widened eaten-ghost gate capture with snap-to-door, prevented infinite power-core combo farming (`regeneratedGhosts`), and improved viewport fit (`max-width: min(520px, 74vh)`).
+
 ## [1.4.0] - 2027-01-02
 
 ### Changed
